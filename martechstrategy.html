@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarTech Strategy · TaskPilot Sample Playbook</title>
+<style>
+:root,[data-theme="light"]{--bg:#f6f7fb;--surface:#fff;--surface2:#f1f3f9;--ink:#0f172a;--muted:#5b6478;--line:#e3e7ef;--brand:#4f46e5;--brand-soft:#eef0ff;--accent:#0ea5a4;--accent-soft:#e6f7f6;--warn:#d97706;--warn-soft:#fff7e6;--rose:#e11d48;--rose-soft:#ffe8ee;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06)}
+[data-theme="medium"]{--bg:#e7eaf0;--surface:#f4f6f9;--surface2:#dfe3ea;--ink:#1e2533;--muted:#4c5566;--line:#cfd5df;--brand:#4338ca;--brand-soft:#dfe1fb;--accent:#0f8b8a;--accent-soft:#d5eeee;--warn:#b26d0a;--warn-soft:#f6ead2;--rose:#be123c;--rose-soft:#f6dbe2;--shadow:0 1px 2px rgba(30,37,51,.08),0 8px 22px rgba(30,37,51,.08)}
+[data-theme="dark"]{--bg:#0b1020;--surface:#131a2e;--surface2:#1b2440;--ink:#e6e9f2;--muted:#9aa4bd;--line:#263152;--brand:#8b8cff;--brand-soft:#232a52;--accent:#2dd4bf;--accent-soft:#12343a;--warn:#fbbf24;--warn-soft:#3a2e12;--rose:#fb7185;--rose-soft:#3b1a26;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .25s,color .25s}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px 24px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-style:normal}
+.grow{flex:1}.overall{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.overall .track{width:130px;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}.overall .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--brand));transition:width .4s}
+.themes{display:flex;background:var(--surface2);padding:4px;border-radius:12px;gap:2px}
+.themes button{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:9px;font-weight:600;font-size:.85rem;cursor:pointer}
+.themes button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer}.menu-btn{display:none}
+.layout{display:grid;grid-template-columns:260px 1fr;max-width:1340px;margin:0 auto}
+aside{position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:18px 14px;border-right:1px solid var(--line)}
+aside h6{margin:14px 10px 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+aside a{display:flex;gap:10px;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.9rem}
+aside a:hover{background:var(--surface2)}aside a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}aside a span{width:22px;text-align:center}
+main{padding:32px 40px 80px;min-width:0}
+.hero{background:linear-gradient(135deg,#0ea5a4,#4f46e5 60%,#7c3aed);color:#fff;border-radius:22px;padding:44px;margin-bottom:28px;box-shadow:var(--shadow)}
+.hero .eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;opacity:.85;font-weight:700}
+.hero h1{font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.15;margin:10px 0 12px}.hero p{max-width:740px;margin:0;opacity:.95}
+.hero .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}.hero .stats b{display:block;font-size:1.5rem}.hero .stats small{opacity:.85}
+section{margin-bottom:54px}.sec-head{margin-bottom:16px}.sec-head h2{margin:0;font-size:1.5rem}.sec-head p{margin:4px 0 0;color:var(--muted)}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:1.06rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.grid-2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.muted{color:var(--muted)}
+.usecase,.tip,.strat{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.93rem}
+.usecase{background:var(--accent-soft);border-left:4px solid var(--accent)}.tip{background:var(--warn-soft);border-left:4px solid var(--warn)}.strat{background:var(--brand-soft);border-left:4px solid var(--brand)}
+.usecase b:first-child,.strat b:first-child{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.usecase b:first-child{color:var(--accent)}.strat b:first-child{color:var(--brand)}.tip b:first-child{color:var(--warn)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;margin:0 6px 6px 0;background:var(--brand-soft);color:var(--brand)}
+.tag.g{background:var(--accent-soft);color:var(--accent)}.tag.o{background:var(--warn-soft);color:var(--warn)}.tag.r{background:var(--rose-soft);color:var(--rose)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.91rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--surface2);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}tr.hl td{background:var(--accent-soft)}.table-wrap{overflow-x:auto}
+code{font-size:.85rem;background:var(--surface2);padding:1px 6px;border-radius:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.93rem}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0}.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.mini{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:8px 0 6px}.mini div{height:100%;width:0;background:var(--accent);transition:width .35s}
+.stack{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface2)}
+.layer b{font-size:.9rem}.layer .tools{display:flex;flex-wrap:wrap;gap:6px}
+.layer .tools span{background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:8px;font-size:.84rem}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .n{background:var(--brand);color:#fff;padding:8px 12px;border-radius:10px;font-size:.85rem;font-weight:700}
+.flow .n.alt{background:var(--accent)}.flow .ar{color:var(--muted);font-weight:800}
+.assess{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.assess label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;color:var(--muted)}
+select{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.9rem}
+.result{display:flex;gap:18px;align-items:center;margin-top:16px;padding:16px;border-radius:14px;background:var(--surface2);flex-wrap:wrap}
+.lvl{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.5rem;color:#fff;background:var(--brand)}
+.phase{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.phase .card{border-top:4px solid var(--brand)}.phase .card:nth-child(2){border-top-color:var(--accent)}.phase .card:nth-child(3){border-top-color:var(--warn)}.phase .card:nth-child(4){border-top-color:var(--rose)}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.kpi small{color:var(--muted);font-size:.75rem;text-transform:uppercase;font-weight:700}
+.kpi b{display:block;font-size:1.4rem;margin:2px 0}.kpi span{font-size:.8rem;color:var(--accent);font-weight:700}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media(max-width:960px){.layout{grid-template-columns:1fr}aside{position:fixed;left:0;top:61px;width:280px;background:var(--surface);z-index:40;transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow)}aside.open{transform:none}.menu-btn{display:inline-block}main{padding:22px 16px 60px}.overall{display:none}.hero{padding:30px 22px}.layer{grid-template-columns:1fr}}
+@media print{.topbar,aside{display:none}.layout{display:block}main{padding:0}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="logo"><i>🛠️</i> MarTech Strategy</div><div class="grow"></div>
+  <div class="overall"><span>Progress</span><div class="track"><div class="fill" id="overallFill"></div></div><b id="overallPct">0%</b></div>
+  <div class="themes"><button data-theme-btn="light">☀️ Light</button><button data-theme-btn="medium">⛅ Medium</button><button data-theme-btn="dark">🌙 Dark</button></div>
+  <button class="btn" onclick="window.print()">🖨️ Print</button>
+</div>
+<div class="layout">
+<aside id="side">
+  <h6>Foundations</h6>
+  <a href="#overview"><span>👋</span>Overview</a>
+  <a href="#maturity"><span>📶</span>Maturity Assessment</a>
+  <a href="#audit"><span>🔍</span>Current-State Audit</a>
+  <a href="#architecture"><span>🏗️</span>Stack Architecture</a>
+  <a href="#selection"><span>⚖️</span>Tool Selection</a>
+  <h6>Data & Process</h6>
+  <a href="#data"><span>🗄️</span>Data & Privacy</a>
+  <a href="#integration"><span>🔗</span>Integration & Data Flow</a>
+  <a href="#lifecycle"><span>🎯</span>Lead Lifecycle & Scoring</a>
+  <a href="#tracking"><span>📍</span>Tracking & Attribution</a>
+  <a href="#deliverability"><span>📬</span>Email Deliverability</a>
+  <a href="#ai"><span>🤖</span>AI in MarTech</a>
+  <h6>Run & Grow</h6>
+  <a href="#dashboards"><span>📊</span>Dashboards</a>
+  <a href="#governance"><span>👥</span>Team & Governance</a>
+  <a href="#budget"><span>💰</span>Stack Budget & ROI</a>
+  <a href="#roadmap"><span>🗺️</span>Roadmap</a>
+  <a href="#kpis"><span>📈</span>MarTech KPIs</a>
+</aside>
+<main>
+
+<section id="overview">
+  <div class="hero">
+    <div class="eyebrow">MarTech Strategy</div>
+    <h1>The engine behind every campaign.</h1>
+    <p>MarTech (marketing technology) is the set of tools and data that lets you find, track, nurture and convert customers automatically. A good stack is like plumbing: when it works, nobody notices, and when it breaks, leads leak everywhere.</p>
+    <div class="stats"><div><b>6</b><small>stack layers</small></div><div><b>$24k</b><small>year-1 stack cost</small></div><div><b>10</b><small>MarTech KPIs</small></div><div><b>4</b><small>roadmap phases</small></div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><span class="kicker">Sample company</span><h3>TaskPilot</h3><p>An AI project management tool for marketing agencies with 10–200 staff, launching on Tuesday, April 13, 2027. Its marketing team has 4 people, a $60k launch budget and no martech today beyond a website and spreadsheets.</p>
+      <div class="usecase"><b>Use case</b>Before this strategy, website leads went into a shared inbox and 30% were never followed up. Fixing that leak was goal number one.</div></div>
+    <div class="card"><span class="kicker">Strategy goals</span><h3>What the stack must do</h3>
+      <ol style="padding-left:20px;margin:6px 0 0"><li>Capture every lead and never lose one</li><li>Know who is a good fit (ICP) and who is ready to buy</li><li>Automate nurture and hand-offs to sales</li><li>Prove which campaigns create revenue</li><li>Respect privacy and consent everywhere</li><li>Keep costs under 10% of the marketing budget</li></ol>
+      <div class="tip"><b>Mentor tip:</b> Start with the process, then pick the tool. A great tool on a broken process just breaks things faster.</div></div>
+  </div>
+</section>
+
+<section id="maturity">
+  <div class="sec-head"><span class="kicker">Where are you today?</span><h2>MarTech Maturity Self-Assessment</h2><p>Answer six questions to see your maturity level.</p></div>
+  <div class="card">
+    <div class="assess" id="assess">
+      <label>Where do leads live?<select><option value="1">Spreadsheets / inbox</option><option value="2">Basic CRM</option><option value="3">CRM linked to email tool</option><option value="4">CRM + automation + enrichment</option><option value="5">Unified customer data platform</option></select></label>
+      <label>How do you send emails?<select><option value="1">Manually</option><option value="2">Newsletter tool</option><option value="3">Automated nurture flows</option><option value="4">Persona-based journeys</option><option value="5">AI-personalised journeys</option></select></label>
+      <label>How do you qualify leads?<select><option value="1">Gut feeling</option><option value="2">Simple rules</option><option value="3">Lead scoring</option><option value="4">Fit + engagement + intent scoring</option><option value="5">Predictive AI scoring</option></select></label>
+      <label>How do you measure results?<select><option value="1">We don't</option><option value="2">Channel reports only</option><option value="3">Shared dashboard</option><option value="4">Multi-touch attribution</option><option value="5">Revenue forecasting from marketing data</option></select></label>
+      <label>How connected are tools?<select><option value="1">Not connected</option><option value="2">Some manual exports</option><option value="3">Key tools integrated</option><option value="4">Everything syncs both ways</option><option value="5">Real-time data across the business</option></select></label>
+      <label>Data quality & privacy?<select><option value="1">No rules</option><option value="2">Occasional clean-ups</option><option value="3">Rules + consent tracking</option><option value="4">Automated governance</option><option value="5">Audited and fully compliant</option></select></label>
+    </div>
+    <div class="result"><div class="lvl" id="lvlNum">1</div><div><b id="lvlName" style="font-size:1.1rem"></b><div class="muted" id="lvlText"></div></div></div>
+    <div class="table-wrap" style="margin-top:16px"><table>
+      <tr><th>Level</th><th>Name</th><th>What it looks like</th></tr>
+      <tr><td>1</td><td>Basic</td><td>Spreadsheets, manual emails, no tracking</td></tr>
+      <tr><td>2</td><td>Connected</td><td>CRM and email tool, some reports</td></tr>
+      <tr><td>3</td><td>Automated</td><td>Nurture flows, scoring, shared dashboards</td></tr>
+      <tr><td>4</td><td>Data-driven</td><td>Full integration, attribution, intent data</td></tr>
+      <tr><td>5</td><td>Predictive</td><td>AI scoring, personalisation, revenue forecasting</td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>TaskPilot scored Level 1 in January. The goal was Level 3 by launch day and Level 4 within six months. Don't try to jump straight to Level 5.</div>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="sec-head"><span class="kicker">Know what you have</span><h2>Current-State Audit</h2><p>List every tool, who owns it, what it costs and whether it's really used.</p></div>
+  <div class="card">
+    <div class="table-wrap"><table>
+      <tr><th>Tool</th><th>Purpose</th><th>Owner</th><th>Cost / yr</th><th>Usage</th><th>Integrated?</th><th>Decision</th></tr>
+      <tr><td>Google Sheets</td><td>Lead list</td><td>Marketing</td><td>$0</td><td>Daily</td><td>No</td><td><span class="tag r">Replace</span> with CRM</td></tr>
+      <tr><td>Mailchimp Free</td><td>Newsletter</td><td>Marketing</td><td>$0</td><td>Monthly</td><td>No</td><td><span class="tag r">Retire</span> after migration</td></tr>
+      <tr><td>WordPress</td><td>Website</td><td>Marketing</td><td>$600</td><td>Daily</td><td>Partly</td><td><span class="tag g">Keep</span> + connect forms</td></tr>
+      <tr><td>Google Analytics 4</td><td>Web analytics</td><td>Marketing</td><td>$0</td><td>Weekly</td><td>No goals set</td><td><span class="tag o">Fix</span> event tracking</td></tr>
+      <tr><td>Zoom (basic)</td><td>Meetings</td><td>All</td><td>$0</td><td>Daily</td><td>No</td><td><span class="tag o">Upgrade</span> or add webinar tool</td></tr>
+      <tr><td>3 unused SaaS trials</td><td>Various</td><td>Unknown</td><td>$1,100</td><td>None</td><td>No</td><td><span class="tag r">Cancel</span></td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>The audit found $1,100 a year in forgotten subscriptions and showed that no tool knew which leads came from which campaign.</div>
+  </div>
+  <div class="card check" data-group="audit"><h3>✅ Audit checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Every tool listed with owner, cost, renewal date</span></label>
+    <label><input type="checkbox"><span>Usage checked (logins in last 30 days)</span></label>
+    <label><input type="checkbox"><span>Data flows between tools mapped</span></label>
+    <label><input type="checkbox"><span>Gaps and duplicates identified</span></label>
+    <label><input type="checkbox"><span>Keep / fix / replace / retire decision for each tool</span></label>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="sec-head"><span class="kicker">The blueprint</span><h2>Target Stack Architecture</h2><p>Think in layers. Data sits at the bottom, and everything else plugs into it.</p></div>
+  <div class="card">
+    <div class="stack">
+      <div class="layer"><b>🤖 6 · AI & intelligence</b><div class="tools"><span>Predictive scoring</span><span>AI content assistant</span><span>Chatbot</span><span>Intent data (Apollo / 6sense)</span></div></div>
+      <div class="layer"><b>📊 5 · Analytics & reporting</b><div class="tools"><span>Google Analytics 4</span><span>Looker Studio</span><span>CRM attribution reports</span></div></div>
+      <div class="layer"><b>📣 4 · Engagement</b><div class="tools"><span>Email & nurture (HubSpot)</span><span>Ads (LinkedIn, Google)</span><span>Webinars (Livestorm)</span><span>Social (Buffer)</span><span>Live chat (Intercom)</span><span>Surveys (Typeform)</span></div></div>
+      <div class="layer"><b>🌐 3 · Experience</b><div class="tools"><span>Website / CMS (WordPress)</span><span>Landing pages</span><span>Forms</span><span>Product (in-app)</span></div></div>
+      <div class="layer"><b>💼 2 · Sales & revenue</b><div class="tools"><span>Sales pipeline (HubSpot Sales)</span><span>E-signature (PandaDoc)</span><span>Billing (Stripe)</span><span>Accounting (QuickBooks)</span></div></div>
+      <div class="layer" style="background:var(--brand-soft)"><b>🗄️ 1 · Data foundation</b><div class="tools"><span>CRM = single source of truth</span><span>Enrichment (Apollo)</span><span>Consent records</span><span>Data warehouse (Phase 4)</span></div></div>
+    </div>
+    <div class="strat"><b>Strategist recommendation</b>For a small team, use an <b>all-in-one platform</b> (CRM + automation + sales on one system) as the core, and plug best-of-breed tools around it. Fewer integrations means fewer breakages. Move to a data warehouse or customer data platform (CDP) only when you have more than ~5 data sources.</div>
+    <div class="usecase"><b>Use case</b>TaskPilot chose HubSpot as its core because marketing, sales pipeline and reporting live together, and its 4-person team can manage it without an engineer.</div>
+  </div>
+</section>
+
+<section id="selection">
+  <div class="sec-head"><span class="kicker">Choose wisely</span><h2>Tool Selection Framework</h2></div>
+  <div class="card">
+    <h3>⚖️ Weighted vendor scorecard (marketing automation example)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Criteria</th><th>Weight</th><th>Vendor A (all-in-one)</th><th>Vendor B (enterprise)</th><th>Vendor C (low-cost)</th></tr>
+      <tr><td>Fits our process & use cases</td><td>25%</td><td>5</td><td>5</td><td>3</td></tr>
+      <tr><td>Ease of use for a small team</td><td>20%</td><td>5</td><td>2</td><td>4</td></tr>
+      <tr><td>Integrations (CRM, ads, webinar, billing)</td><td>20%</td><td>5</td><td>4</td><td>2</td></tr>
+      <tr><td>Total cost (licence + setup + people)</td><td>15%</td><td>3</td><td>2</td><td>5</td></tr>
+      <tr><td>Scalability (next 3 years)</td><td>10%</td><td>4</td><td>5</td><td>2</td></tr>
+      <tr><td>Security & compliance</td><td>10%</td><td>5</td><td>5</td><td>3</td></tr>
+      <tr class="hl"><td><b>Weighted score (out of 5)</b></td><td>100%</td><td><b>4.65</b></td><td>3.75</td><td>3.20</td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>Vendor C was cheapest, but it couldn't sync webinar attendees or billing data. The scorecard made the choice clear and easy to explain to the CEO.</div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>Build vs buy</h3>
+      <div class="table-wrap"><table><tr><th>Buy when…</th><th>Build when…</th></tr>
+      <tr><td>It's a common need (email, CRM, ads)</td><td>It's your unique advantage</td></tr>
+      <tr><td>You need it in weeks</td><td>No tool fits and you have engineers</td></tr>
+      <tr><td>You have no engineers to maintain it</td><td>The data is too sensitive to share</td></tr></table></div>
+      <div class="usecase"><b>Use case</b>TaskPilot bought every tool except one: a small in-app script that sends "project imported" events to the CRM, which took engineering one day to build.</div></div>
+    <div class="card check" data-group="select"><h3>✅ Selection checklist</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>Write use cases before seeing demos</span></label>
+      <label><input type="checkbox"><span>Shortlist 3 vendors maximum</span></label>
+      <label><input type="checkbox"><span>Run a real trial with your data</span></label>
+      <label><input type="checkbox"><span>Check references from similar companies</span></label>
+      <label><input type="checkbox"><span>Review contract, data terms (DPA) and exit options</span></label>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="sec-head"><span class="kicker">Clean data = trusted results</span><h2>Data Strategy & Privacy</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>🗄️ Core data model</h3>
+      <div class="table-wrap"><table><tr><th>Object</th><th>What it holds</th><th>Key fields</th></tr>
+      <tr><td>Contact</td><td>A person</td><td>Email, job title, persona, lifecycle stage, lead score, consent</td></tr>
+      <tr><td>Account</td><td>A company</td><td>Industry, employees, country, tier (A/B/C), fit score</td></tr>
+      <tr><td>Opportunity</td><td>A possible deal</td><td>Stage, amount, plan, close date, source campaign</td></tr>
+      <tr><td>Campaign</td><td>A marketing activity</td><td>Name, type, cost, dates, members</td></tr>
+      <tr><td>Subscription</td><td>A paying customer</td><td>Plan, seats, MRR, renewal date, invoice status</td></tr></table></div></div>
+    <div class="card"><h3>🧹 Data quality rules</h3>
+      <ul style="padding-left:18px;margin:6px 0"><li><b>Required fields</b> on forms: email, company, job title</li><li><b>Picklists, not free text</b> for industry, country, persona</li><li><b>Auto-enrich</b> company size and industry on creation</li><li><b>Dedupe</b> weekly by email and company domain</li><li><b>Standard formats</b> for phone numbers, countries, states</li><li><b>Quarterly clean-up</b> of bounced and inactive contacts</li></ul>
+      <div class="usecase"><b>Use case</b>Switching "Industry" from free text to a picklist turned 47 spellings of "agency" into one value, and ICP reports finally worked.</div></div>
+  </div>
+  <div class="card"><h3>🔐 Consent & privacy</h3>
+    <div class="table-wrap"><table><tr><th>Rule</th><th>What it means</th><th>How the stack handles it</th></tr>
+    <tr><td>GDPR (EU/UK)</td><td>Clear consent and a lawful basis to email; right to access or delete data</td><td>Consent checkbox + stored timestamp; deletion workflow</td></tr>
+    <tr><td>CCPA/CPRA (California)</td><td>Right to know and opt out of data selling</td><td>"Do not sell" link; privacy policy</td></tr>
+    <tr><td>CAN-SPAM (US)</td><td>Honest subject lines, address, easy unsubscribe</td><td>Footer template + one-click unsubscribe</td></tr>
+    <tr><td>Cookie consent</td><td>Ask before tracking cookies in many regions</td><td>Consent banner linked to GA4 and ad pixels</td></tr></table></div>
+    <div class="tip"><b>Mentor tip:</b> This is a simple guide, not legal advice. Have your legal adviser review consent wording and policies before launch.</div></div>
+  <div class="card check" data-group="data"><h3>✅ Data & privacy checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Data dictionary written (every field, its meaning and owner)</span></label>
+    <label><input type="checkbox"><span>Forms use picklists for key fields</span></label>
+    <label><input type="checkbox"><span>Enrichment and dedupe running</span></label>
+    <label><input type="checkbox"><span>Consent captured and stored with a timestamp</span></label>
+    <label><input type="checkbox"><span>Cookie banner controls analytics and ad pixels</span></label>
+    <label><input type="checkbox"><span>Deletion / access request process tested</span></label>
+  </div>
+</section>
+
+<section id="integration">
+  <div class="sec-head"><span class="kicker">How tools talk</span><h2>Integration & Data Flow</h2><p>Follow one lead from the website form all the way to the invoice.</p></div>
+  <div class="card">
+    <div class="flow">
+      <span class="n">Website form</span><span class="ar">→</span><span class="n">CRM contact</span><span class="ar">→</span><span class="n alt">Enrichment</span><span class="ar">→</span><span class="n alt">Fit + engagement score</span><span class="ar">→</span><span class="n">Nurture flow</span><span class="ar">→</span><span class="n alt">MQL → routed</span><span class="ar">→</span><span class="n">Sales demo</span><span class="ar">→</span><span class="n">Quote & e-sign</span><span class="ar">→</span><span class="n alt">Stripe invoice</span><span class="ar">→</span><span class="n">Onboarding</span>
+    </div>
+    <div class="table-wrap" style="margin-top:16px"><table>
+      <tr><th>Integration</th><th>Direction</th><th>What syncs</th><th>Frequency</th></tr>
+      <tr><td>Website forms → CRM</td><td>One way</td><td>Contact, UTM source, consent</td><td>Real time</td></tr>
+      <tr><td>Product app ↔ CRM</td><td>Two way</td><td>Trial started, users invited, projects imported (for PQLs)</td><td>Real time</td></tr>
+      <tr><td>Webinar tool → CRM</td><td>One way</td><td>Registered, attended, minutes watched, poll answers</td><td>Hourly</td></tr>
+      <tr><td>Ad platforms ↔ CRM</td><td>Two way</td><td>Lead-gen forms in; customer lists out (for lookalikes/exclusions)</td><td>Daily</td></tr>
+      <tr><td>CRM → Stripe</td><td>One way</td><td>Closed-won deal creates subscription + invoice</td><td>Real time</td></tr>
+      <tr><td>Stripe → CRM</td><td>One way</td><td>Payment status, MRR, churn</td><td>Real time</td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>Before launch, TaskPilot sent one fake lead ("Test Tina") through every step. The test showed the Stripe sync didn't carry the discount code, and it was fixed 2 weeks before launch.</div>
+  </div>
+</section>
+
+<section id="lifecycle">
+  <div class="sec-head"><span class="kicker">From stranger to customer</span><h2>Lead Lifecycle, Scoring & Routing</h2></div>
+  <div class="card"><h3>🔄 Lifecycle stages (agree these with sales)</h3>
+    <div class="table-wrap"><table><tr><th>Stage</th><th>Definition</th><th>TaskPilot entry rule</th></tr>
+    <tr><td>Subscriber</td><td>Opted in to content</td><td>Blog newsletter sign-up</td></tr>
+    <tr><td>Lead</td><td>Gave details, shown some interest</td><td>Downloaded eBook or registered for webinar</td></tr>
+    <tr><td>MQL</td><td>Marketing qualified lead</td><td>Total score ≥ 50</td></tr>
+    <tr><td>PQL</td><td>Product qualified lead</td><td>Trial with 5+ users invited or 3+ projects imported</td></tr>
+    <tr><td>SAL</td><td>Sales accepted lead</td><td>Sales accepts within 48 hours</td></tr>
+    <tr><td>SQL</td><td>Sales qualified lead</td><td>Passed discovery call (BANT)</td></tr>
+    <tr><td>Opportunity</td><td>Active deal</td><td>Demo done + proposal requested</td></tr>
+    <tr><td>Customer</td><td>Paying</td><td>Invoice paid</td></tr>
+    <tr><td>Advocate</td><td>Promotes you</td><td>NPS 9–10, review or referral</td></tr></table></div></div>
+  <div class="grid-2">
+    <div class="card"><h3>🎯 Lead scoring model (max 100)</h3>
+      <div class="table-wrap"><table><tr><th>Fit (who they are) · max 50</th><th>Pts</th></tr>
+      <tr><td>Industry = agency</td><td>+15</td></tr><tr><td>25–200 employees</td><td>+15</td></tr><tr><td>Title = Owner / Ops / Delivery</td><td>+10</td></tr><tr><td>US / UK / EU</td><td>+5</td></tr><tr><td>Uses HubSpot or Asana</td><td>+5</td></tr>
+      <tr><th>Engagement (what they do) · max 50</th><th>Pts</th></tr>
+      <tr><td>Visited pricing page (each, max 2)</td><td>+15</td></tr><tr><td>Attended webinar</td><td>+10</td></tr><tr><td>Downloaded eBook / data sheet</td><td>+5</td></tr><tr><td>Email clicks (max 3)</td><td>+3 each</td></tr>
+      <tr><th>Negative</th><th>Pts</th></tr>
+      <tr><td>Student / competitor domain</td><td>−50</td></tr><tr><td>No activity for 30 days</td><td>−10</td></tr><tr><td>Unsubscribed</td><td>−20</td></tr></table></div>
+      <div class="usecase"><b>Use case</b>An Ops Head at a 60-person agency (fit 45) attended the webinar and visited pricing (engagement 25), for a score of 70. The lead became an MQL and was routed to a named rep.</div></div>
+    <div class="card"><h3>🚦 Routing rules & SLA</h3>
+      <div class="table-wrap"><table><tr><th>If…</th><th>Then route to</th><th>Response SLA</th></tr>
+      <tr><td>Tier A account</td><td>Named account executive</td><td>1 hour</td></tr>
+      <tr><td>MQL, Tier B</td><td>SDR round-robin</td><td>24 hours</td></tr>
+      <tr><td>PQL (product signals)</td><td>Inside sales</td><td>4 hours</td></tr>
+      <tr><td>Demo request</td><td>Next available AE + calendar link</td><td>Instant booking</td></tr>
+      <tr><td>Tier C / low score</td><td>Automated nurture</td><td>—</td></tr></table></div>
+      <div class="tip"><b>Mentor tip:</b> Speed matters. A lead contacted within an hour is far more likely to convert than one contacted the next day. Put the SLA on the dashboard.</div>
+      <div class="usecase"><b>Use case</b>Average speed-to-lead dropped from 2 days to 47 minutes after routing was automated.</div></div>
+  </div>
+</section>
+
+<section id="tracking">
+  <div class="sec-head"><span class="kicker">Know what works</span><h2>Tracking, Naming & Attribution</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>🏷️ UTM convention</h3>
+      <div class="table-wrap"><table><tr><th>Parameter</th><th>Rule</th><th>Example</th></tr>
+      <tr><td>utm_source</td><td>Platform, lowercase</td><td><code>linkedin</code></td></tr>
+      <tr><td>utm_medium</td><td>Channel type</td><td><code>paid-social</code></td></tr>
+      <tr><td>utm_campaign</td><td>YYYY-MM_name</td><td><code>2027-04_launch-v1</code></td></tr>
+      <tr><td>utm_content</td><td>Creative + persona</td><td><code>video15_owner</code></td></tr>
+      <tr><td>utm_term</td><td>Keyword (search only)</td><td><code>asana-alternative</code></td></tr></table></div>
+      <p class="muted" style="font-size:.88rem">Campaign names in CRM: <code>2027-04_WEB_OnTimeAgencies_NA</code> (date_type_name_region).</p>
+      <div class="usecase"><b>Use case</b>Because every link used the same rules, the team could see that "video15_owner" beat "carousel_ops" by 2.3× on demo bookings.</div></div>
+    <div class="card"><h3>📍 Event tracking plan</h3>
+      <div class="table-wrap"><table><tr><th>Event</th><th>Fires when</th><th>Sent to</th></tr>
+      <tr><td><code>pricing_viewed</code></td><td>Pricing page loads</td><td>GA4, CRM</td></tr>
+      <tr><td><code>demo_requested</code></td><td>Demo form submitted</td><td>GA4, CRM, ads</td></tr>
+      <tr><td><code>trial_started</code></td><td>Account created</td><td>GA4, CRM, ads</td></tr>
+      <tr><td><code>project_imported</code></td><td>First project imported</td><td>CRM (PQL)</td></tr>
+      <tr><td><code>forecast_viewed</code></td><td>First AI forecast seen ("aha")</td><td>CRM, product analytics</td></tr>
+      <tr><td><code>purchase</code></td><td>Payment succeeds</td><td>GA4, CRM, ads</td></tr></table></div></div>
+  </div>
+  <div class="card"><h3>🧮 Attribution models: who gets credit for a sale?</h3>
+    <div class="table-wrap"><table><tr><th>Model</th><th>How credit is shared</th><th>Good for</th><th>Watch out</th></tr>
+    <tr><td>First-touch</td><td>100% to the first interaction</td><td>Seeing what creates awareness</td><td>Ignores what closed the deal</td></tr>
+    <tr><td>Last-touch</td><td>100% to the final interaction</td><td>Simple, quick</td><td>Overvalues retargeting and branded search</td></tr>
+    <tr><td>Linear</td><td>Equal split across all touches</td><td>Fair overview</td><td>Treats small touches as equal</td></tr>
+    <tr><td>U-shaped</td><td>40% first, 40% lead creation, 20% middle</td><td>Lead-gen focus</td><td>Ignores the closing touch</td></tr>
+    <tr class="hl"><td><b>W-shaped</b></td><td>30% first, 30% lead, 30% opportunity, 10% rest</td><td>B2B with sales teams</td><td>Needs clean CRM data</td></tr>
+    <tr><td>Data-driven</td><td>Algorithm decides</td><td>Large data volumes</td><td>Needs lots of conversions</td></tr></table></div>
+    <div class="strat"><b>Strategist recommendation</b>Use <b>W-shaped</b> attribution in the CRM, plus a <b>"How did you hear about us?"</b> field on the demo form. Software can't see podcasts, word of mouth or AI-assistant answers, but customers can tell you.</div>
+    <div class="usecase"><b>Use case</b>Software credited LinkedIn for most deals, but 22% of buyers wrote "podcast" or "ChatGPT" in the self-reported field. The team kept investing in podcasts and GEO as a result.</div></div>
+</section>
+
+<section id="deliverability">
+  <div class="sec-head"><span class="kicker">Land in the inbox</span><h2>Email Deliverability</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>📬 The setup</h3>
+      <div class="table-wrap"><table><tr><th>Item</th><th>Plain meaning</th></tr>
+      <tr><td>SPF</td><td>A list of servers allowed to send email for your domain</td></tr>
+      <tr><td>DKIM</td><td>A digital signature proving the email wasn't changed</td></tr>
+      <tr><td>DMARC</td><td>Tells inboxes what to do if SPF/DKIM fail, and sends you reports</td></tr>
+      <tr><td>Sending subdomain</td><td>e.g. <code>mail.taskpilot.example</code>, which protects your main domain</td></tr>
+      <tr><td>Domain warm-up</td><td>Start with small volumes to engaged contacts and grow slowly</td></tr></table></div>
+      <div class="usecase"><b>Use case</b>TaskPilot warmed up its new subdomain over 3 weeks (200 → 8,000 emails). The launch email reached 97% inbox placement.</div></div>
+    <div class="card check" data-group="deliv"><h3>✅ Deliverability checklist</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>SPF, DKIM and DMARC set up and passing</span></label>
+      <label><input type="checkbox"><span>Separate sending subdomain</span></label>
+      <label><input type="checkbox"><span>Warm-up plan before launch</span></label>
+      <label><input type="checkbox"><span>Never buy email lists</span></label>
+      <label><input type="checkbox"><span>Remove bounces and 6-month inactive contacts</span></label>
+      <label><input type="checkbox"><span>Bounce rate under 2%, spam complaints under 0.1%</span></label>
+      <label><input type="checkbox"><span>One-click unsubscribe in every email</span></label>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="sec-head"><span class="kicker">Work smarter</span><h2>AI in the MarTech Stack</h2></div>
+  <div class="card">
+    <div class="table-wrap"><table><tr><th>AI use case</th><th>What it does</th><th>TaskPilot use case</th><th>Phase</th></tr>
+    <tr><td>Content assistant</td><td>Drafts emails, ads, blog outlines</td><td>40 ad variations drafted in an hour, then edited by humans</td><td>1</td></tr>
+    <tr><td>Chatbot qualification</td><td>Answers questions, books demos 24/7</td><td>Booked 60 demos outside office hours</td><td>2</td></tr>
+    <tr><td>Send-time optimisation</td><td>Sends when each person usually opens</td><td>Open rate +4 points</td><td>2</td></tr>
+    <tr><td>Predictive lead scoring</td><td>Learns which leads actually buy</td><td>Planned once 300+ deals are closed</td><td>4</td></tr>
+    <tr><td>Website personalisation</td><td>Changes headlines by industry or persona</td><td>"For agencies like yours" for Tier A visitors</td><td>4</td></tr>
+    <tr><td>Call & meeting insights</td><td>Summarises sales calls, spots objections</td><td>Top objection, "setup time", fed to product</td><td>3</td></tr></table></div>
+    <div class="tip"><b>AI guardrails:</b> a human reviews every customer-facing output; follow brand and claim rules; never paste personal or customer data into public AI tools; check vendors' data terms (DPA); label AI chat clearly as AI.</div>
+  </div>
+</section>
+
+<section id="dashboards">
+  <div class="sec-head"><span class="kicker">See it at a glance</span><h2>Dashboards by Audience</h2></div>
+  <div class="card"><div class="table-wrap"><table><tr><th>Dashboard</th><th>Audience</th><th>Shows</th><th>Refresh</th></tr>
+  <tr><td>Executive revenue</td><td>CEO, board</td><td>Pipeline, new ARR, CAC, LTV:CAC, marketing ROI</td><td>Monthly</td></tr>
+  <tr><td>Funnel health</td><td>Marketing + sales leads</td><td>Visitors → MQL → SQL → won, conversion rates, speed-to-lead</td><td>Weekly</td></tr>
+  <tr><td>Campaign performance</td><td>Marketing team</td><td>Spend, leads, CPL, attributed pipeline by campaign</td><td>Daily</td></tr>
+  <tr><td>Launch day live</td><td>War room</td><td>Sign-ups per hour, uptime, mentions, trials</td><td>Real time</td></tr>
+  <tr><td>Data health</td><td>Marketing ops</td><td>Completeness, duplicates, sync errors, bounce rate</td><td>Weekly</td></tr></table></div>
+  <div class="usecase"><b>Use case</b>The funnel dashboard showed a drop at SAL. Sales was ignoring Tier C MQLs, so Tier C was moved to automated nurture and sales time was protected.</div></div>
+</section>
+
+<section id="governance">
+  <div class="sec-head"><span class="kicker">People make tools work</span><h2>Team, Roles & Governance</h2></div>
+  <div class="grid-2">
+    <div class="card"><h3>👥 Roles</h3>
+      <div class="table-wrap"><table><tr><th>Role</th><th>Responsibility</th></tr>
+      <tr><td>Marketing Ops Manager</td><td>Owns the stack, roadmap, data rules</td></tr>
+      <tr><td>CRM / Automation admin</td><td>Builds flows, scoring, fields, integrations</td></tr>
+      <tr><td>Marketing analyst</td><td>Dashboards, attribution, insights</td></tr>
+      <tr><td>Sales Ops (RevOps)</td><td>Pipeline stages, routing, quotes, billing link</td></tr>
+      <tr><td>Data protection lead</td><td>Consent, privacy requests, vendor DPAs</td></tr></table></div>
+      <div class="usecase"><b>Use case</b>At TaskPilot one person (the Marketing Ops Manager) covered the first three roles, with 2 days a month of help from a freelance HubSpot consultant.</div></div>
+    <div class="card"><h3>📋 RACI for key processes</h3>
+      <div class="table-wrap"><table><tr><th>Process</th><th>Responsible</th><th>Accountable</th><th>Consulted</th><th>Informed</th></tr>
+      <tr><td>Lead scoring changes</td><td>MOps</td><td>Head of Marketing</td><td>Sales</td><td>SDRs</td></tr>
+      <tr><td>New tool purchase</td><td>MOps</td><td>CMO/CEO</td><td>IT, Finance, Legal</td><td>Team</td></tr>
+      <tr><td>Lifecycle stage rules</td><td>MOps + RevOps</td><td>CRO</td><td>Marketing</td><td>All</td></tr>
+      <tr><td>Privacy requests</td><td>DP lead</td><td>CEO</td><td>MOps</td><td>Support</td></tr></table></div>
+      <p class="muted" style="font-size:.88rem"><b>RACI</b> means Responsible (does it), Accountable (signs it off), Consulted (gives input), Informed (gets told).</p></div>
+  </div>
+  <div class="card check" data-group="gov"><h3>✅ Governance checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Change-request form for new fields, flows or tools</span></label>
+    <label><input type="checkbox"><span>Documentation for every workflow and integration</span></label>
+    <label><input type="checkbox"><span>Admin access limited and reviewed quarterly</span></label>
+    <label><input type="checkbox"><span>Monthly stack review meeting</span></label>
+    <label><input type="checkbox"><span>Training for every new user</span></label>
+  </div>
+</section>
+
+<section id="budget">
+  <div class="sec-head"><span class="kicker">Spend smart</span><h2>Stack Budget & ROI</h2></div>
+  <div class="card"><div class="table-wrap"><table><tr><th>Tool</th><th>Layer</th><th>Year-1 cost</th></tr>
+  <tr><td>HubSpot Marketing + Sales (core CRM & automation)</td><td>Data / Engagement / Sales</td><td>$14,400</td></tr>
+  <tr><td>Apollo (enrichment & intent)</td><td>Data / AI</td><td>$2,400</td></tr>
+  <tr><td>Intercom (live chat & bot)</td><td>Engagement</td><td>$1,800</td></tr>
+  <tr><td>Semrush (SEO / AEO / GEO)</td><td>Analytics</td><td>$1,500</td></tr>
+  <tr><td>Livestorm (webinars)</td><td>Engagement</td><td>$1,200</td></tr>
+  <tr><td>QuickBooks (accounting)</td><td>Revenue</td><td>$900</td></tr>
+  <tr><td>Typeform (surveys)</td><td>Engagement</td><td>$600</td></tr>
+  <tr><td>PandaDoc (e-signature)</td><td>Sales</td><td>$600</td></tr>
+  <tr><td>Brand24 (social listening)</td><td>Analytics</td><td>$600</td></tr>
+  <tr><td>GA4 + Looker Studio</td><td>Analytics</td><td>$0</td></tr>
+  <tr><td>Stripe (billing)</td><td>Revenue</td><td>Per-transaction fees</td></tr>
+  <tr class="hl"><td><b>Total</b></td><td></td><td><b>$24,000 / year (≈ $2,000 / month)</b></td></tr></table></div>
+  <div class="usecase"><b>Use case</b>The launch quarter's stack cost ($6,000) is 10% of the $60k launch budget. With 1,900 MQLs in that quarter, the stack cost about $3.16 per lead, and automated routing alone recovered leads that had been lost in the old shared inbox.</div>
+  <div class="tip"><b>Mentor tip:</b> Count people's time too. A cheap tool that needs 10 hours of manual work each week isn't cheap.</div></div>
+</section>
+
+<section id="roadmap">
+  <div class="sec-head"><span class="kicker">Build in phases</span><h2>Implementation Roadmap</h2></div>
+  <div class="phase">
+    <div class="card"><span class="tag">Phase 1 · Weeks 1–3</span><h3>Foundation</h3><ul style="padding-left:18px;margin:6px 0"><li>CRM set up, data model, picklists</li><li>Forms connected, consent captured</li><li>GA4 events, UTMs, pixels</li><li>Email authentication + warm-up</li></ul><div class="usecase"><b>Use case</b>All leads in one place by week 3.</div></div>
+    <div class="card"><span class="tag g">Phase 2 · Weeks 4–6</span><h3>Automation</h3><ul style="padding-left:18px;margin:6px 0"><li>Lead scoring + routing + SLA</li><li>Persona nurture flows</li><li>Webinar and product integrations</li><li>CRM → Stripe invoicing</li></ul><div class="usecase"><b>Use case</b>"Test Tina" passed end to end in week 6.</div></div>
+    <div class="card"><span class="tag o">Phase 3 · Weeks 7–12</span><h3>Launch & optimise</h3><ul style="padding-left:18px;margin:6px 0"><li>Launch-day live dashboard</li><li>W-shaped attribution</li><li>A/B tests on emails and pages</li><li>Chatbot + send-time optimisation</li></ul><div class="usecase"><b>Use case</b>Reached Level 3 maturity on launch day.</div></div>
+    <div class="card"><span class="tag r">Phase 4 · Months 4–6</span><h3>Intelligence</h3><ul style="padding-left:18px;margin:6px 0"><li>Predictive scoring</li><li>Website personalisation</li><li>Data warehouse if 5+ sources</li><li>Revenue forecasting</li></ul><div class="usecase"><b>Use case</b>Target: Level 4 by month 6.</div></div>
+  </div>
+</section>
+
+<section id="kpis">
+  <div class="sec-head"><span class="kicker">Is the engine healthy?</span><h2>MarTech KPIs</h2></div>
+  <div class="kpis">
+    <div class="kpi"><small>ICP data completeness</small><b>92%</b><span>Target 90%+</span></div>
+    <div class="kpi"><small>Duplicate rate</small><b>1.4%</b><span>Target under 2%</span></div>
+    <div class="kpi"><small>Sync error rate</small><b>0.3%</b><span>Target under 0.5%</span></div>
+    <div class="kpi"><small>Speed to lead</small><b>47 min</b><span>Target under 1 hr</span></div>
+    <div class="kpi"><small>Inbox placement</small><b>97%</b><span>Target 95%+</span></div>
+    <div class="kpi"><small>Bounce rate</small><b>0.8%</b><span>Target under 2%</span></div>
+    <div class="kpi"><small>Tool adoption</small><b>88%</b><span>Active ÷ licensed users</span></div>
+    <div class="kpi"><small>Attribution coverage</small><b>95%</b><span>Deals with a known source</span></div>
+    <div class="kpi"><small>Stack cost per lead</small><b>$3.16</b><span>$6k ÷ 1,900 MQLs</span></div>
+    <div class="kpi"><small>Maturity level</small><b>3 → 4</b><span>Launch → month 6</span></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="tip"><b>Final word from your mentor:</b> MarTech is never "finished". Review it monthly, keep it simple, and remember that the goal isn't more tools. The goal is more customers with less manual work. 💪</div></div>
+</section>
+
+</main></div>
+<footer>MarTech Strategy · Companion to the GTM Strategy · "TaskPilot" and all figures are fictional samples. Tool names are examples, not endorsements.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const lv=[["Basic","Start with a CRM and connect your website forms."],["Connected","Add automation, lead scoring and a shared dashboard."],["Automated","Add full integrations, intent data and multi-touch attribution."],["Data-driven","Add predictive scoring, personalisation and forecasting."],["Predictive","Keep optimising, and keep governance strong."]];
+function assess(){const s=[...document.querySelectorAll('#assess select')].map(x=>+x.value);const a=Math.round(s.reduce((p,c)=>p+c,0)/s.length);$('lvlNum').textContent=a;$('lvlName').textContent='Level '+a+' · '+lv[a-1][0];$('lvlText').textContent='Next step: '+lv[a-1][1];}
+document.querySelectorAll('#assess select').forEach(s=>s.onchange=assess);assess();
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('mt-theme',t);document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('on',b.dataset.themeBtn===t));}
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeBtn));setTheme(localStorage.getItem('mt-theme')||'light');
+function upd(){let a=0,d=0;document.querySelectorAll('.check').forEach(g=>{const b=g.querySelectorAll('input'),c=g.querySelectorAll('input:checked').length;a+=b.length;d+=c;g.querySelector('.mini div').style.width=(c/b.length*100)+'%';});const p=a?Math.round(d/a*100):0;$('overallFill').style.width=p+'%';$('overallPct').textContent=p+'%';}
+document.querySelectorAll('.check').forEach(g=>{const k='mt-'+g.dataset.group,s=JSON.parse(localStorage.getItem(k)||'[]'),b=g.querySelectorAll('input');b.forEach((x,i)=>{x.checked=!!s[i];x.onchange=()=>{localStorage.setItem(k,JSON.stringify([...b].map(y=>y.checked)));upd();};});});upd();
+const links=[...document.querySelectorAll('aside a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+$('menuBtn').onclick=()=>$('side').classList.toggle('open');links.forEach(l=>l.onclick=()=>$('side').classList.remove('open'));
+</script>
+</body>
+</html>
