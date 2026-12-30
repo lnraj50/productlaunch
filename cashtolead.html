@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connected Lead-to-Cash Platform — Vision, Canonical Flows & Revenue Data Model</title>
+<style>
+:root{--radius:14px;--font:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="light"]{--bg:#f7f8fb;--surface:#ffffff;--surface2:#f1f3f8;--text:#111827;--muted:#5b6473;--border:#e3e7ef;--accent:#4f46e5;--accent2:#0ea5e9;--ok:#059669;--warn:#d97706;--bad:#dc2626;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06)}
+[data-theme="medium"]{--bg:#e9ecf2;--surface:#f6f7fa;--surface2:#dfe3eb;--text:#1b2230;--muted:#4c5566;--border:#cdd3de;--accent:#4338ca;--accent2:#0369a1;--ok:#047857;--warn:#b45309;--bad:#b91c1c;--shadow:0 2px 10px rgba(16,24,40,.10)}
+[data-theme="dark"]{--bg:#0b0f17;--surface:#121826;--surface2:#1a2233;--text:#e6e9f0;--muted:#9aa4b5;--border:#263047;--accent:#818cf8;--accent2:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--shadow:0 2px 14px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--surface);padding:8px 12px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:10px 20px}
+.brand{font-weight:800;letter-spacing:-.02em}.brand span{color:var(--accent)}
+.spacer{flex:1}.prog{font-size:13px;color:var(--muted)}
+.themes{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.themes button{border:0;background:transparent;color:var(--text);padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.themes button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 12px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px}
+.menu{display:none}
+.layout{display:grid;grid-template-columns:270px 1fr;max-width:1400px;margin:0 auto}
+nav.side{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;padding:18px 12px;border-right:1px solid var(--border)}
+nav.side a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:13.5px}
+nav.side a:hover{background:var(--surface2);color:var(--text)}
+nav.side a.active{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+nav.side .grp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 10px 4px;font-weight:700}
+main{padding:28px 32px 80px;min-width:0}
+section{margin-bottom:56px;scroll-margin-top:72px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px}
+h2{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}h3{font-size:17px;margin:18px 0 8px}
+.lead{color:var(--muted);font-size:16.5px;max-width:860px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);margin:2px 4px 2px 0}
+.sys-hs{background:#ff7a5922;color:#e8603c;border-color:#ff7a5955}.sys-el{background:#c7463622;color:#c74636;border-color:#c7463655}
+.sys-sf{background:#00a1e022;color:#0089c0;border-color:#00a1e055}.sys-zu{background:#22c55e22;color:#15803d;border-color:#22c55e55}
+.sys-st{background:#635bff22;color:#635bff;border-color:#635bff55}.sys-ip{background:#f59e0b22;color:#b45309;border-color:#f59e0b55}.sys-fin{background:#64748b22;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface2);font-weight:700;position:sticky;top:0}
+.tbl{overflow:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);max-height:620px}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.step{position:relative;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.step b{display:block;font-size:14px}.step small{color:var(--muted)}
+.step .n{font-size:11px;font-weight:800;color:var(--accent)}
+.step.start{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.step.end{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.flowsteps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.flowsteps li{display:grid;grid-template-columns:34px 130px 1fr 220px;gap:10px;align-items:start;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface2)}
+.flowsteps .num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.ev{font-family:var(--mono);font-size:12px;color:var(--accent2)}
+.callout{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));padding:12px 16px;border-radius:10px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--surface))}
+.callout.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
+.kpi{padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em}.kpi .l{font-size:12.5px;color:var(--muted)}
+input[type=search],input[type=number],select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--border)}
+.check input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px}
+.bar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.arch{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;align-items:stretch}
+.arch .col{display:grid;gap:10px}
+.node{padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);text-align:center}
+.node b{display:block}.node small{color:var(--muted)}
+.hub{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),color-mix(in srgb,var(--accent2) 14%,var(--surface)));display:grid;align-content:center;gap:8px}
+.muted{color:var(--muted)}.small{font-size:13px}
+ul.tight{margin:6px 0;padding-left:18px}ul.tight li{margin:3px 0}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);padding-top:16px}
+@media (max-width:980px){.layout{grid-template-columns:1fr}nav.side{position:fixed;left:0;top:57px;width:280px;background:var(--surface);z-index:30;transform:translateX(-100%);transition:.25s;box-shadow:var(--shadow)}nav.side.open{transform:none}.menu{display:inline-block}main{padding:20px 16px 60px}.flowsteps li{grid-template-columns:30px 1fr}.flowsteps li>*:nth-child(n+3){grid-column:2}.arch{grid-template-columns:1fr}}
+@media print{header.top,nav.side,.noprint{display:none!important}.layout{display:block}main{padding:0}.card,.tbl{box-shadow:none;max-height:none}section{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="btn menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <div class="brand">Lead<span>→</span>Cash Platform</div>
+  <div class="spacer"></div>
+  <div class="prog noprint" id="progText">Readiness 0%</div>
+  <div class="themes noprint" role="group" aria-label="Theme">
+    <button data-t="light">Light</button><button data-t="medium">Medium</button><button data-t="dark">Dark</button>
+  </div>
+  <button class="btn noprint" onclick="window.print()">Print</button>
+</header>
+
+<div class="layout">
+<nav class="side" id="side" aria-label="Sections">
+  <div class="grp">Orientation</div>
+  <a href="#overview">Overview</a><a href="#journey">Start → End journey</a><a href="#vision">Vision & North Star</a><a href="#maturity">Maturity assessment</a>
+  <div class="grp">Design</div>
+  <a href="#landscape">System landscape</a><a href="#flows">Canonical commercial flows</a><a href="#datamodel">Shared revenue data model</a><a href="#identity">Identity & ID strategy</a><a href="#architecture">Integration architecture</a><a href="#events">Event catalogue</a>
+  <div class="grp">Workflows</div>
+  <a href="#m2s">Marketing → Sales</a><a href="#s2b">Sales → Billing</a><a href="#cash">Billing → Cash & Revenue</a>
+  <div class="grp">Operate</div>
+  <a href="#controls">Controls & compliance</a><a href="#governance">Governance & RACI</a><a href="#leakage">Revenue leakage calculator</a><a href="#roadmap">Roadmap 2027</a><a href="#plan90">30-60-90 for the owner</a><a href="#kpis">KPI scorecard</a><a href="#checklist">Readiness checklist</a>
+</nav>
+
+<main id="main">
+
+<section id="overview">
+  <div class="eyebrow">Platform strategy · Example company: TaskPilot (fictional B2B SaaS)</div>
+  <h1>Connected Lead-to-Cash Platform</h1>
+  <p class="lead">One vision, one set of canonical commercial flows, and one shared revenue data model that connect <b>HubSpot</b>, <b>Eloqua</b>, <b>Salesforce</b>, <b>Zuora</b> and <b>Stripe</b> — so every lead can be traced to an invoice, a payment, recognised revenue and back to the campaign that created it.</p>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="kpi"><div class="l">Mandate 1</div><div class="v" style="font-size:17px">Own the vision & roadmap</div><div class="l">Platform charter, north star, quarterly roadmap</div></div>
+    <div class="kpi"><div class="l">Mandate 2</div><div class="v" style="font-size:17px">Canonical flows + data model</div><div class="l">8 flows, 16 entities, one ID spine</div></div>
+    <div class="kpi"><div class="l">Mandate 3</div><div class="v" style="font-size:17px">Lead M2S & S2B workflows</div><div class="l">HubSpot/Eloqua → Salesforce → Zuora/Stripe</div></div>
+    <div class="kpi"><div class="l">Outcome</div><div class="v" style="font-size:17px">Closed loop</div><div class="l">Lead → Opp → Contract → Invoice → Cash → Attribution</div></div>
+  </div>
+  <div class="callout small"><b>TaskPilot context:</b> two motions. <b>Self-serve (PLG)</b>: inbound/SMB marketing in HubSpot, card payments and subscriptions in Stripe. <b>Sales-led enterprise</b>: ABM and nurture in Eloqua, opportunities and CPQ in Salesforce, subscriptions, invoicing and revenue in Zuora. All figures on this page are illustrative.</div>
+</section>
+
+<section id="journey">
+  <h2>Where to start and where to end</h2>
+  <p class="lead">Start with a charter and a current-state audit, never with tools. The programme ends only when every deal is <b>cash-applied, revenue-recognised and attributed back to marketing</b> — and the loop runs as business as usual.</p>
+  <div class="journey" id="journeyGrid"></div>
+</section>
+
+<section id="vision">
+  <h2>Vision, principles & north star</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Vision statement</h3><p>“Every commercial event — from first touch to cash collected — flows through one governed model, with one owner per data point, so Marketing, Sales, Billing and Finance act on the same truth in near real time.”</p>
+    <h3>North-star metric</h3><p><b>Touchless Lead-to-Cash Rate</b> = % of closed-won deals that reach invoiced + paid with zero manual re-keying or sync exceptions. <span class="pill">TaskPilot baseline 38% → target 85% by Q4 2027</span></p></div>
+    <div class="card"><h3 style="margin-top:0">Design principles</h3><ol class="small" style="padding-left:18px;margin:0">
+      <li><b>One master per attribute</b> — every field has a single system of record; everyone else subscribes.</li>
+      <li><b>Canonical first, connector second</b> — map systems to the canonical model, never system-to-system point mappings.</li>
+      <li><b>Events over batches</b> — business milestones publish events; batch only for reconciliation.</li>
+      <li><b>Idempotent & replayable</b> — every message has an ID and can be retried safely.</li>
+      <li><b>Gate at handoffs</b> — validate data before it crosses a boundary (MQL, Closed-Won, Order).</li>
+      <li><b>Finance-grade controls</b> — audit trail, segregation of duties, ASC 606 alignment.</li>
+      <li><b>Consent travels with the person</b> — opt-outs propagate everywhere within 1 hour (target).</li>
+    </ol></div>
+  </div>
+  <h3>Supporting KPIs</h3>
+  <div class="grid g4">
+    <div class="kpi"><div class="v">&lt; 5 min</div><div class="l">Speed-to-lead (MQL → owner assigned)</div></div>
+    <div class="kpi"><div class="v">&lt; 24 h</div><div class="l">Closed-won → subscription active</div></div>
+    <div class="kpi"><div class="v">≥ 99.5%</div><div class="l">Invoice accuracy (no credit/rebill)</div></div>
+    <div class="kpi"><div class="v">&lt; 0.5%</div><div class="l">Sync exception rate per 1,000 events</div></div>
+    <div class="kpi"><div class="v">-8 days</div><div class="l">DSO reduction</div></div>
+  </div>
+</section>
+
+<section id="maturity">
+  <h2>Lead-to-cash maturity self-assessment</h2>
+  <p class="lead">Rate each dimension 1 (ad hoc) to 5 (optimised). Use this in your first 30 days to find where to start.</p>
+  <div class="card"><div class="grid g2" id="matGrid"></div>
+  <div style="margin-top:14px"><b>Overall score: <span id="matScore">—</span> / 5</b> · <span id="matLabel" class="muted"></span><div class="bar" style="margin-top:6px"><i id="matBar" style="width:0"></i></div><p class="small muted" id="matAdvice"></p></div></div>
+</section>
+
+<section id="landscape">
+  <h2>System landscape — who does what</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>System</th><th>Role in lead-to-cash</th><th>System of record for</th><th>Motion</th><th>Must not do</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill sys-hs">HubSpot</span></td><td>Inbound, SMB & PLG marketing, forms, nurture, product-signal scoring</td><td>Pre-MQL person data, web behaviour, consent (for its segment)</td><td>Self-serve / SMB</td><td>Own opportunities or pricing; create accounts in billing</td></tr>
+      <tr><td><span class="pill sys-el">Eloqua</span></td><td>Enterprise ABM, multi-touch nurture, event & webinar programmes, lead scoring</td><td>Pre-MQL person data, engagement, consent (for its segment)</td><td>Sales-led enterprise</td><td>Duplicate HubSpot contacts; overwrite Salesforce owner fields</td></tr>
+      <tr><td><span class="pill sys-sf">Salesforce</span></td><td>CRM, routing, opportunity, CPQ/quote, contract, customer 360 mirror</td><td>Account, contact (post-MQL), opportunity, quote, contract, ownership</td><td>Both</td><td>Calculate invoices; store card data</td></tr>
+      <tr><td><span class="pill sys-zu">Zuora</span></td><td>Product catalogue, subscriptions, invoicing, usage rating, collections, revenue</td><td>Billing account, subscription, invoice, payment application, revenue schedules (enterprise)</td><td>Sales-led enterprise</td><td>Create customers without a Salesforce account ID</td></tr>
+      <tr><td><span class="pill sys-st">Stripe</span></td><td>Checkout, card/wallet payments, self-serve subscriptions, dunning</td><td>Self-serve customer, subscription, invoice, payment</td><td>Self-serve / PLG</td><td>Hold enterprise contracts with negotiated terms</td></tr>
+      <tr><td><span class="pill sys-ip">Integration layer</span></td><td>iPaaS / event bus (e.g. MuleSoft, Workato, Boomi), ID registry, error queue</td><td>Canonical IDs, cross-reference table, event log</td><td>Both</td><td>Contain business logic that belongs in a system of record</td></tr>
+      <tr><td><span class="pill sys-fin">ERP / Data warehouse</span></td><td>GL, cash reconciliation, reporting & attribution</td><td>General ledger, consolidated reporting</td><td>Both</td><td>Become a write-back source for operational systems</td></tr>
+    </tbody></table></div>
+  <div class="callout warn small"><b>HubSpot + Eloqua coexistence rule:</b> each person has one <code>map_of_record</code> (HubSpot or Eloqua), set by account segment. Named or enterprise accounts (≥ 500 employees or on the ABM list) go to Eloqua, everyone else to HubSpot. Consent and global suppressions sync to <i>both</i> through the integration layer, so an opt-out in one system is honoured in the other.</div>
+</section>
+
+<section id="flows">
+  <h2>Canonical commercial flows</h2>
+  <p class="lead">Eight flows cover every commercial path. Each has a defined trigger, start state, end state, gates and events. Select a flow:</p>
+  <div class="tabs" role="tablist" id="flowTabs"></div>
+  <div class="card" id="flowDetail" role="tabpanel"></div>
+</section>
+
+<section id="datamodel">
+  <h2>Shared revenue data model</h2>
+  <p class="lead">Sixteen canonical entities. Each row shows the canonical object, its master system and how it is represented in every platform. Object names are typical; confirm them against your org's configuration.</p>
+  <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+    <input type="search" id="dmSearch" placeholder="Search entity, field or system…" style="flex:1;min-width:220px" aria-label="Search data model">
+    <select id="dmDomain" aria-label="Filter domain"><option value="">All domains</option><option>Party</option><option>Demand</option><option>Commercial</option><option>Billing</option><option>Cash & Revenue</option></select>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Canonical entity</th><th>Domain</th><th>Master</th><th>HubSpot</th><th>Eloqua</th><th>Salesforce</th><th>Zuora</th><th>Stripe</th><th>Key canonical fields</th></tr></thead><tbody id="dmBody"></tbody></table></div>
+  <h3>Relationship spine</h3>
+  <div class="card mono small" style="overflow:auto;white-space:pre">Party (Account) ─┬─ Person (Lead/Contact) ── Consent
+                  │        └── Touch ── Campaign
+                  ├─ Opportunity ── Quote ── Quote Line ── Product/Plan/Price
+                  │        └── Contract ── Order ── Subscription ─┬─ Usage
+                  │                                                └─ Invoice ── Payment ── Credit/Refund
+                  └─ Billing Account ──────────────────────────────── Revenue Schedule ── GL Journal</div>
+</section>
+
+<section id="identity">
+  <h2>Identity & ID strategy</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">The ID spine</h3>
+      <ul class="tight small">
+        <li><code>party_id</code>: a UUID minted by the integration layer the first time an account is qualified. It's stored as an external ID in every system.</li>
+        <li><code>person_id</code>: one per human, matched on normalised email plus domain. It survives Lead → Contact conversion.</li>
+        <li><code>deal_id</code>: Salesforce Opportunity ID, passed onto Quote, Contract and Order.</li>
+        <li><code>subscription_ref</code>: the Zuora subscription number or Stripe <code>sub_</code> ID, always linked back to <code>deal_id</code> and <code>party_id</code>.</li>
+        <li>A cross-reference (xref) table in the integration layer holds every system ID per canonical record.</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">Matching & survivorship rules</h3>
+      <ol class="small" style="padding-left:18px;margin:0">
+        <li>Exact match on <code>party_id</code> or <code>person_id</code> if one is present.</li>
+        <li>Normalised email (lower-case, trimmed, plus-alias removed) → person.</li>
+        <li>Email domain + company name fuzzy match ≥ 0.9 → party (personal domains like gmail are excluded).</li>
+        <li>No match → create a new record and send it to the steward queue if the confidence is 0.7–0.9.</li>
+        <li>Survivorship: the master system wins. If it has no value, the most recent verified value wins and the source is logged.</li>
+      </ol></div>
+  </div>
+  <div class="callout small"><b>TaskPilot example:</b> Priya signs up for self-serve with priya@northwind.io. Stripe creates <code>cus_…</code>, and the integration layer mints <code>person_id</code> and matches the domain to the existing Northwind <code>party_id</code> that Eloqua is nurturing. Salesforce links Priya as a contact on the Northwind account, and the AE sees a PQL alert instead of a duplicate lead.</div>
+</section>
+
+<section id="architecture">
+  <h2>Integration architecture</h2>
+  <div class="arch">
+    <div class="col">
+      <div class="node"><span class="pill sys-hs">HubSpot</span><small>Native Salesforce sync for its segment, plus webhooks</small></div>
+      <div class="node"><span class="pill sys-el">Eloqua</span><small>Native CRM integration (auto-synch), plus a Bulk API for consent</small></div>
+      <div class="node"><span class="pill sys-st">Stripe</span><small>Webhooks: checkout, subscription, invoice, payment</small></div>
+    </div>
+    <div class="node hub"><b>Integration layer / event bus</b>
+      <small>Canonical model · ID registry/xref · validation rules · idempotency keys · retry plus a dead-letter queue (for failed messages) · observability</small>
+      <div><span class="pill">Event log</span><span class="pill">Steward queue</span><span class="pill">Replay</span><span class="pill">Alerting</span></div></div>
+    <div class="col">
+      <div class="node"><span class="pill sys-sf">Salesforce</span><small>CRM plus CPQ; Platform Events/CDC out, REST in</small></div>
+      <div class="node"><span class="pill sys-zu">Zuora</span><small>Orders API, callouts/notifications, Salesforce connector (e.g. Zuora 360)</small></div>
+      <div class="node"><span class="pill sys-fin">ERP + Warehouse</span><small>GL journals, cash reconciliation, attribution</small></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card small"><b>Use native connectors when…</b> the sync is a simple 1:1 within one domain (for example HubSpot ↔ Salesforce contact fields). Keep the field mappings documented against the canonical model.</div>
+    <div class="card small"><b>Use the integration layer when…</b> a flow crosses domains (Opportunity → Billing), needs validation or ID minting, or touches more than two systems.</div>
+    <div class="card small"><b>Never…</b> run the same object through both a native connector and the iPaaS. Two writers means overwrite loops.</div>
+  </div>
+</section>
+
+<section id="events">
+  <h2>Event catalogue</h2>
+  <p class="small muted">Every event carries <code>event_id</code>, <code>occurred_at</code>, <code>source</code>, <code>party_id</code>, <code>correlation_id</code> (the deal or signup), and a versioned payload schema.</p>
+  <div class="tbl"><table><thead><tr><th>Event</th><th>Producer</th><th>Consumers</th><th>Business meaning</th></tr></thead><tbody id="evBody"></tbody></table></div>
+</section>
+
+<section id="m2s">
+  <h2>Marketing → Sales workflow</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Unified lifecycle (shared by HubSpot & Eloqua)</h3>
+      <p class="small">Subscriber → Engaged → <b>MQL</b> / <b>PQL</b> → SAL (accepted) → SQL → Opportunity → Customer → Expansion. Recycled = back to Engaged with a reason code.</p>
+      <h3>Unified scoring framework</h3>
+      <ul class="tight small"><li><b>Fit (0–50):</b> ICP firmographics, role, region. Same rules in both MAPs.</li><li><b>Engagement (0–50):</b> pricing page, demo request, webinar attendance, email clicks (with decay after 30 days).</li><li><b>Product signals (PQL):</b> from product usage, e.g. 3+ seats invited or hitting a plan limit.</li><li>MQL threshold: Fit ≥ 30 AND total ≥ 65, or a hand-raiser (demo/contact).</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Handoff gate (MQL → Salesforce)</h3>
+      <ul class="tight small"><li>Required: email, company, country, consent status, <code>map_of_record</code>, lead source, original campaign.</li><li>Dedupe against the Salesforce Contact first, then Lead. Attach to an existing account if <code>party_id</code> matches.</li><li>Routing: named account → account owner; else territory + round robin; PQL → assisted-sales pod.</li><li><b>SLA:</b> first touch in under 4 business hours; accept or recycle within 48 h.</li><li>Recycle reasons return to the MAP to trigger the right nurture.</li></ul></div>
+  </div>
+  <div class="callout ok small"><b>Use case:</b> Northwind's IT director attends an Eloqua webinar and then visits pricing twice, reaching a score of 72. Eloqua sets MQL and the integration layer validates it and matches it to Northwind's <code>party_id</code>. Salesforce routes it to the named AE, who accepts it in 2 hours. The Opportunity inherits the primary campaign, so the webinar gets closed-loop credit.</div>
+</section>
+
+<section id="s2b">
+  <h2>Sales → Billing workflow</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-top:0">Closed-won gate (enforced in Salesforce)</h3>
+      <ul class="tight small"><li>Primary quote approved and its lines match the Zuora catalogue (SKU and rate-plan IDs).</li><li>Signed order form or contract attached; start date, term, billing frequency and payment terms set.</li><li>Bill-to and sold-to contacts are valid, and the tax/VAT ID is checked where needed.</li><li>Discount above the threshold has documented approval.</li><li>Billing route: <b>Zuora</b> for invoiced or contracted deals; <b>Stripe</b> for card self-serve only.</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Automated provisioning sequence</h3>
+      <ol class="small" style="padding-left:18px;margin:0"><li>Salesforce publishes <code>opportunity.closed_won</code>.</li><li>The integration layer validates it and creates or links the Zuora account (CRM ID = Salesforce Account ID).</li><li>The Zuora Orders API creates the subscription from the quote lines.</li><li>Zuora sends back <code>subscription.activated</code>. Salesforce updates the Contract or Asset and the product grants entitlements.</li><li>The first invoice is posted; Salesforce shows it read-only.</li><li>Any failure goes to the exception queue with the owner (Billing Ops) and a 4-hour SLA.</li></ol></div>
+  </div>
+  <div class="callout ok small"><b>Use case:</b> Northwind signs a 200-seat annual Enterprise deal at $96k with net-30 terms. Closed-won passes the gate, the Zuora subscription is active in 11 minutes, and the invoice is emailed by Zuora. Entitlements switch on the same day, with no re-keying.</div>
+</section>
+
+<section id="cash">
+  <h2>Billing → Cash & Revenue</h2>
+  <div class="grid g3">
+    <div class="card small"><b>Collections</b><ul class="tight"><li>Zuora: invoice reminders at day -7, +1, +15 and +30, with escalation to the CSM and AE.</li><li>Stripe: smart retries plus dunning emails; card update via a hosted link.</li><li>Payment status mirrored to Salesforce so CS can see account health.</li></ul></div>
+    <div class="card small"><b>Cash application</b><ul class="tight"><li>Bank or lockbox payments matched to invoices by reference.</li><li>Stripe payouts reconciled against the balance transactions.</li><li>Unapplied cash older than 5 days goes to the AR queue.</li></ul></div>
+    <div class="card small"><b>Revenue</b><ul class="tight"><li>Revenue schedules follow ASC 606 / IFRS 15 performance obligations.</li><li>Stripe revenue feeds the same revenue model (via Stripe's revenue reporting or a warehouse).</li><li>Month-end close: subledger → GL journal, plus a reconciliation report.</li></ul></div>
+  </div>
+  <div class="callout small"><b>Closing the loop:</b> <code>payment.succeeded</code> and <code>revenue.recognized</code> are joined in the warehouse to <code>deal_id</code> → primary campaign → touches. That gives marketing <i>cash-based</i> ROI rather than pipeline-only ROI.</div>
+</section>
+
+<section id="controls">
+  <h2>Controls & compliance</h2>
+  <div class="tbl"><table><thead><tr><th>Area</th><th>Requirement</th><th>Platform control</th></tr></thead><tbody>
+    <tr><td>SOX / ICFR (internal financial controls)</td><td>Changes to pricing, billing configuration and integrations are controlled and auditable</td><td>Change advisory board, separate deploy approvers, field history on financial fields, quarterly access reviews</td></tr>
+    <tr><td>ASC 606 / IFRS 15 (revenue recognition)</td><td>Revenue recognised by performance obligation</td><td>Catalogue charge models mapped to revenue rules; contract modifications through amendments, never deletes</td></tr>
+    <tr><td>PCI DSS (card data)</td><td>No raw card data in CRM or marketing systems</td><td>Tokenised payment methods in Stripe or the Zuora gateway only; payment links, never card fields on forms</td></tr>
+    <tr><td>GDPR / UK GDPR / CCPA-CPRA (privacy)</td><td>Lawful basis, consent and deletion rights</td><td>Central consent ledger; opt-out propagated to HubSpot, Eloqua and Salesforce within 1 h (target); deletion requests sent through every system, keeping financial records as the law requires</td></tr>
+    <tr><td>CAN-SPAM / CASL (email)</td><td>Unsubscribe honoured, sender identified</td><td>Global suppression synced across both marketing tools</td></tr>
+    <tr><td>Tax</td><td>Correct sales tax and VAT</td><td>Tax engine connected to Zuora and Stripe Tax; address validation at the closed-won gate</td></tr>
+    <tr><td>Audit trail</td><td>Full traceability from lead to cash</td><td>Immutable event log with a correlation ID; 7-year retention for financial events (confirm with Finance)</td></tr>
+  </tbody></table></div>
+  <p class="small muted">This is guidance only, not legal or accounting advice. Confirm the details with Legal, Finance and your auditors.</p>
+</section>
+
+<section id="governance">
+  <h2>Governance & RACI</h2>
+  <p class="small muted">R = does the work · A = makes the final decision · C = consulted · I = kept informed.</p>
+  <div class="tbl"><table><thead><tr><th>Decision / activity</th><th>L2C Platform Owner</th><th>Marketing Ops</th><th>Sales / RevOps</th><th>Billing Ops</th><th>Finance / Rev Acct</th><th>IT / Integration</th><th>Security / Legal</th></tr></thead><tbody>
+    <tr><td>Vision, roadmap, prioritisation</td><td>A/R</td><td>C</td><td>C</td><td>C</td><td>C</td><td>C</td><td>I</td></tr>
+    <tr><td>Canonical data model changes</td><td>A</td><td>C</td><td>C</td><td>C</td><td>C</td><td>R</td><td>C</td></tr>
+    <tr><td>Lead scoring & lifecycle</td><td>A</td><td>R</td><td>C</td><td>I</td><td>I</td><td>I</td><td>I</td></tr>
+    <tr><td>Routing & SLAs</td><td>C</td><td>C</td><td>A/R</td><td>I</td><td>I</td><td>C</td><td>I</td></tr>
+    <tr><td>Product catalogue & pricing</td><td>C</td><td>I</td><td>C</td><td>R</td><td>A</td><td>C</td><td>I</td></tr>
+    <tr><td>Closed-won gate rules</td><td>A</td><td>I</td><td>R</td><td>C</td><td>C</td><td>C</td><td>I</td></tr>
+    <tr><td>Integration build & monitoring</td><td>A</td><td>I</td><td>I</td><td>C</td><td>I</td><td>R</td><td>C</td></tr>
+    <tr><td>Consent & privacy rules</td><td>C</td><td>R</td><td>I</td><td>I</td><td>I</td><td>C</td><td>A</td></tr>
+    <tr><td>Revenue recognition rules</td><td>I</td><td>I</td><td>I</td><td>C</td><td>A/R</td><td>C</td><td>C</td></tr>
+  </tbody></table></div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card small"><b>Cadence</b><br>Weekly L2C stand-up (exceptions, SLAs) · bi-weekly backlog review · monthly steering committee · quarterly roadmap review.</div>
+    <div class="card small"><b>Data stewardship</b><br>Named steward per domain (Party, Demand, Commercial, Billing, Cash). The steward queue is cleared within 2 business days.</div>
+    <div class="card small"><b>Change control</b><br>Any field added to the canonical model needs: owner, master system, definition, mapping and a downstream impact check.</div>
+  </div>
+</section>
+
+<section id="leakage">
+  <h2>Revenue leakage calculator</h2>
+  <p class="lead">Estimate the business case for the platform. Change the inputs to match your numbers.</p>
+  <div class="card"><div class="grid g4">
+    <label class="small">Annual billed revenue ($)<br><input type="number" id="lkArr" value="24000000" step="100000"></label>
+    <label class="small">Billing error rate (%)<br><input type="number" id="lkErr" value="1.5" step="0.1"></label>
+    <label class="small">Failed payment rate (%)<br><input type="number" id="lkFail" value="6" step="0.5"></label>
+    <label class="small">Recovery rate today (%)<br><input type="number" id="lkRec" value="45" step="1"></label>
+    <label class="small">Recovery rate target (%)<br><input type="number" id="lkRecT" value="70" step="1"></label>
+    <label class="small">Unbilled / late-billed deals (%)<br><input type="number" id="lkUnb" value="1" step="0.1"></label>
+    <label class="small">Manual touches per deal<br><input type="number" id="lkTouch" value="6" step="1"></label>
+    <label class="small">Deals per year<br><input type="number" id="lkDeals" value="1800" step="50"></label>
+  </div>
+  <div class="grid g4" style="margin-top:14px" id="lkOut"></div>
+  <p class="small muted">Assumes 60% of billing errors are written off, unbilled deals are fully recoverable, and 15 minutes at $55/h per manual touch. All figures are illustrative.</p></div>
+</section>
+
+<section id="roadmap">
+  <h2>Roadmap 2027</h2>
+  <div class="tabs" role="tablist" id="rmTabs"></div>
+  <div class="card" id="rmDetail"></div>
+</section>
+
+<section id="plan90">
+  <h2>30-60-90 plan for the platform owner</h2>
+  <div class="grid g3">
+    <div class="card"><span class="pill">Days 1–30 · Listen & map</span><ul class="tight small"><li>Interview Marketing Ops, Sales Ops, Billing, Finance, CS and IT (15+ conversations).</li><li>Map today's flows end to end and count manual touches and exceptions.</li><li>Inventory integrations, field mappings and duplicate writers.</li><li>Run the maturity assessment and set the north-star baseline.</li><li>Pull 20 recent deals and trace them lead → cash.</li></ul></div>
+    <div class="card"><span class="pill">Days 31–60 · Design & align</span><ul class="tight small"><li>Publish v1 of the canonical flows and data model.</li><li>Agree master-of-record per attribute (signed off by the steering committee).</li><li>Define the MQL and closed-won gates, and the event catalogue.</li><li>Choose integration patterns and pick a quick win (e.g. the closed-won → Zuora gate).</li><li>Present the roadmap and business case using the leakage calculator.</li></ul></div>
+    <div class="card"><span class="pill">Days 61–90 · Deliver & prove</span><ul class="tight small"><li>Ship the ID spine (<code>party_id</code>, xref table) and the exception dashboard.</li><li>Launch the unified lifecycle and scoring across HubSpot and Eloqua.</li><li>Pilot automated closed-won → subscription for one segment.</li><li>Set up governance cadence and the stewardship queue.</li><li>Report first results against the north-star baseline.</li></ul></div>
+  </div>
+</section>
+
+<section id="kpis">
+  <h2>KPI scorecard</h2>
+  <div class="tbl"><table><thead><tr><th>Stage</th><th>KPI</th><th>Formula</th><th>TaskPilot baseline → target</th></tr></thead><tbody id="kpiBody"></tbody></table></div>
+</section>
+
+<section id="checklist">
+  <h2>Readiness checklist</h2>
+  <div class="card"><div class="bar" style="margin-bottom:10px"><i id="ckBar" style="width:0"></i></div><div id="ckList"></div>
+  <button class="btn noprint" style="margin-top:10px" id="ckReset">Reset checklist</button></div>
+</section>
+
+<footer>Connected Lead-to-Cash Platform playbook · TaskPilot is a fictional example · Product capabilities vary by edition and licence: verify connector features with each vendor · Not legal, tax or accounting advice.</footer>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const sysPill=s=>({HubSpot:'sys-hs',Eloqua:'sys-el',Salesforce:'sys-sf',Zuora:'sys-zu',Stripe:'sys-st',iPaaS:'sys-ip',ERP:'sys-fin',Product:'sys-fin',Warehouse:'sys-fin'}[s]||'');
+const P=s=>`<span class="pill ${sysPill(s)}">${s}</span>`;
+
+/* Theme */
+const setTheme=t=>{document.documentElement.dataset.theme=t;localStorage.setItem('l2c-theme',t);document.querySelectorAll('.themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
+document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+setTheme(localStorage.getItem('l2c-theme')||'light');
+$('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
+document.querySelectorAll('nav.side a').forEach(a=>a.onclick=()=>$('#side').classList.remove('open'));
+
+/* Journey */
+const journey=[
+ ['START','Platform charter','Vision, scope, sponsors, north star'],
+ ['1','Current-state audit','Trace 20 deals, count manual touches'],
+ ['2','Canonical flows','8 flows with gates & events'],
+ ['3','Data model & IDs','16 entities, master-of-record, ID spine'],
+ ['4','Architecture','Integration layer, connectors, error queue'],
+ ['5','Marketing → Sales','Unified lifecycle, scoring, routing, SLA'],
+ ['6','Sales → Billing','Closed-won gate, auto-provisioning'],
+ ['7','Billing → Cash','Collections, dunning, cash application'],
+ ['8','Revenue & close','ASC 606 schedules, GL, reconciliation'],
+ ['9','Closed-loop reporting','Cash-based attribution to campaigns'],
+ ['END','Run & improve','Governance cadence, KPI reviews, next roadmap']];
+$('#journeyGrid').innerHTML=journey.map((j,i)=>`<div class="step ${i==0?'start':i==journey.length-1?'end':''}"><span class="n">${j[0]==='START'||j[0]==='END'?j[0]:'STEP '+j[0]}</span><b>${j[1]}</b><small>${j[2]}</small></div>`).join('');
+
+/* Maturity */
+const dims=['Data model & ID consistency','Marketing → Sales handoff','Quote & CPQ discipline','Sales → Billing automation','Collections & cash application','Revenue recognition integration','Integration monitoring','Governance & ownership'];
+const mat=JSON.parse(localStorage.getItem('l2c-mat')||'{}');
+$('#matGrid').innerHTML=dims.map((d,i)=>`<label class="small"><b>${d}</b> — <span id="mv${i}">${mat[i]||2}</span><input type="range" min="1" max="5" value="${mat[i]||2}" data-i="${i}" aria-label="${d}"></label>`).join('');
+function calcMat(){let s=0,low=[];document.querySelectorAll('#matGrid input').forEach(r=>{const v=+r.value;s+=v;mat[r.dataset.i]=v;$('#mv'+r.dataset.i).textContent=v;if(v<=2)low.push(dims[r.dataset.i])});localStorage.setItem('l2c-mat',JSON.stringify(mat));const a=(s/dims.length);$('#matScore').textContent=a.toFixed(1);$('#matBar').style.width=(a/5*100)+'%';$('#matLabel').textContent=a<2?'Fragmented':a<3?'Connected but manual':a<4?'Integrated':a<4.6?'Governed & automated':'Optimised';$('#matAdvice').textContent=low.length?'Start here: '+low.slice(0,3).join(' · '):'No critical gaps. Focus on optimisation and closed-loop reporting.'}
+document.querySelectorAll('#matGrid input').forEach(r=>r.oninput=calcMat);calcMat();
+
+/* Flows */
+const flows=[
+{id:'F1',name:'Lead → MQL → SQL',owner:'Marketing Ops + Sales Ops',trigger:'Form fill, event attendance, or score threshold crossed',start:'Anonymous or known visitor in HubSpot or Eloqua',end:'Accepted lead converted to an Opportunity in Salesforce with its primary campaign',
+ steps:[['HubSpot','Capture inbound/SMB lead; set map_of_record=HubSpot','lead.captured'],['Eloqua','Capture enterprise/ABM lead; set map_of_record=Eloqua','lead.captured'],['iPaaS','Mint/match person_id & party_id; consent check','person.resolved'],['HubSpot','Fit + engagement score ≥ threshold → MQL','lead.mql'],['Salesforce','Dedupe, attach to account, route by territory/named account','lead.routed'],['Salesforce','Rep accepts (SAL) or recycles with reason','lead.accepted'],['Salesforce','Convert to Contact + Opportunity; inherit primary campaign','opportunity.created']],
+ gates:['MQL gate: required fields + consent + map_of_record','SAL within 48 h or auto-recycle'],sla:'Owner assigned < 5 min; first touch < 4 business h',fail:['Duplicate lead in both MAPs','Opt-out not synced','Routing to an inactive user'],uc:'Northwind IT director: Eloqua webinar + 2 pricing visits → score 72 → routed to named AE → accepted in 2 h.',kpi:'MQL→SQL conversion, speed-to-lead, recycle rate'},
+{id:'F2',name:'Self-serve signup (PLG)',owner:'Growth + RevOps',trigger:'Free trial or paid checkout',start:'Visitor on pricing page',end:'Paying Stripe subscription mirrored to Salesforce; PQL routed if expansion signals appear',
+ steps:[['Stripe','Checkout session completed; customer + subscription created','checkout.completed'],['iPaaS','Resolve person/party; create xref Stripe cus_ ↔ party_id','person.resolved'],['Salesforce','Create/attach Account + Contact; create Closed-Won "Self-serve" Opportunity','opportunity.closed_won'],['Product','Provision workspace & entitlements','entitlement.granted'],['HubSpot','Enrol in onboarding nurture; product signals feed PQL score','lead.pql'],['Salesforce','PQL (e.g. 3+ seats, limit hit) → assisted-sales task','lead.routed']],
+ gates:['No enterprise terms in Stripe (card, monthly/annual list price only)','Domain matched to existing named account → notify AE'],sla:'Salesforce mirror < 15 min',fail:['Same company buys self-serve while in an enterprise deal','Missing tax address'],uc:'Priya at Northwind buys 5 Pro seats by card. Salesforce links her to the Northwind account and alerts the AE.',kpi:'Trial→paid, PQL→SQL, self-serve ARR'},
+{id:'F3',name:'Opportunity → Quote → Contract',owner:'Sales Ops / Deal Desk',trigger:'Opportunity reaches Proposal stage',start:'Qualified Opportunity in Salesforce',end:'Signed contract and approved primary quote ready for the closed-won gate',
+ steps:[['Salesforce','Configure quote from synced catalogue (SKU = Zuora rate plan)','quote.created'],['Salesforce','Discount approvals by threshold matrix','quote.approved'],['Salesforce','Generate order form; e-signature','contract.sent'],['Salesforce','Signed document attached; contract dates set','contract.signed']],
+ gates:['Quote lines must exist in canonical catalogue','Non-standard terms require Deal Desk + Finance approval'],sla:'Approval turnaround < 1 business day',fail:['Custom SKU not in Zuora','Payment terms not captured'],uc:'Northwind gets 200 Enterprise seats at a 12% discount, approved by the RVP in 3 hours and signed through e-signature.',kpi:'Quote cycle time, discount depth, approval SLA'},
+{id:'F4',name:'Closed-won → Subscription → Invoice',owner:'Billing Ops',trigger:'Opportunity set to Closed-Won (enterprise)',start:'Closed-Won Opportunity passing the gate',end:'Active Zuora subscription, entitlements granted, first invoice posted',
+ steps:[['Salesforce','Closed-won validation rules pass','opportunity.closed_won'],['iPaaS','Validate payload; create/link Zuora billing account (CrmId)','billing_account.created'],['Zuora','Orders API creates subscription from quote lines','subscription.activated'],['Product','Provision entitlements','entitlement.granted'],['Zuora','Bill run posts first invoice; email to bill-to','invoice.posted'],['Salesforce','Mirror subscription, invoice & status (read-only)','account.updated']],
+ gates:['Billing contact, tax ID, terms present','Billing route = Zuora'],sla:'Closed-won → subscription active < 24 h (target < 1 h)',fail:['Rate plan mismatch','Duplicate billing account','Start date in a closed period'],uc:'A $96k annual Northwind deal is activated 11 minutes after closed-won.',kpi:'Order-to-invoice lag, touchless rate, invoice accuracy'},
+{id:'F5',name:'Self-serve → Sales-assisted migration',owner:'RevOps + Billing Ops',trigger:'PLG customer signs an enterprise contract',start:'Active Stripe subscription',end:'Stripe subscription cancelled with proration; Zuora subscription active; one customer record',
+ steps:[['Salesforce','Enterprise Opportunity closed-won with "Migration" flag','opportunity.closed_won'],['Zuora','Create subscription with start = Stripe period end or co-term date','subscription.activated'],['Stripe','Cancel at period end or prorate credit','subscription.cancelled'],['iPaaS','Update xref: party_id billing_system=Zuora','party.updated'],['Salesforce','Retire self-serve asset; keep history','account.updated']],
+ gates:['No double billing window','Credit for unused Stripe period agreed'],sla:'Completed in the same billing period',fail:['Customer charged twice','Lost usage history'],uc:'Northwind moves its 5 Pro seats from Stripe into a 200-seat Zuora contract, with the credit applied to the first invoice.',kpi:'Migration error rate, double-bill incidents'},
+{id:'F6',name:'Amend / Upsell / Renewal',owner:'CS + Sales Ops + Billing Ops',trigger:'Seat add, upgrade, renewal date −120 days',start:'Active subscription',end:'Amended or renewed subscription, co-termed and invoiced',
+ steps:[['Zuora','Renewal or usage notification → Salesforce renewal opportunity','renewal.due'],['Salesforce','Amendment/renewal quote off the current subscription','quote.approved'],['Salesforce','Closed-won (expansion/renewal)','opportunity.closed_won'],['Zuora','Orders API amendment; proration calculated','subscription.amended'],['Zuora','Invoice prorated or renewal amount','invoice.posted']],
+ gates:['Quote must reference existing subscription_ref','Amendments, never cancel-and-recreate'],sla:'Renewal opp created ≥ 120 days before end',fail:['New subscription created instead of amendment (ARR double-count)'],uc:'Northwind adds 50 seats in month 5, co-termed to the original end date, with a prorated invoice.',kpi:'NRR, GRR, renewal on-time rate'},
+{id:'F7',name:'Invoice → Cash',owner:'AR / Finance',trigger:'Invoice posted',start:'Open invoice',end:'Payment applied, cash reconciled to bank, revenue recognised',
+ steps:[['Zuora','Invoice delivered; reminders scheduled','invoice.posted'],['Stripe','Card/ACH charge with smart retries (self-serve)','payment.succeeded'],['Zuora','Payment received/applied (ACH, wire, lockbox)','payment.applied'],['Salesforce','Payment & AR status visible to CS/AE','account.updated'],['ERP','Cash reconciled; GL journals posted','cash.reconciled'],['Zuora','Revenue schedule recognised per period','revenue.recognized']],
+ gates:['Unapplied cash > 5 days → AR queue','Past due 30 days → CSM + AE alert'],sla:'Cash application < 2 business days',fail:['Payment with no remittance reference','Payout not reconciled'],uc:'Northwind pays by wire on day 27. It is auto-matched by invoice number and revenue is recognised monthly.',kpi:'DSO, % past due, failed payment recovery'},
+{id:'F8',name:'Cancel / Refund / Credit / Win-back',owner:'CS + Billing Ops + Marketing Ops',trigger:'Cancellation request, non-renewal, dispute',start:'Active or past-due subscription',end:'Subscription ended correctly, credit/refund posted, churn reason captured, win-back nurture enrolled',
+ steps:[['Salesforce','Cancellation case with churn reason code','case.created'],['Zuora','Cancel subscription at term end; credit memo if owed','subscription.cancelled'],['Stripe','Refund or credit note (self-serve)','refund.issued'],['Product','Revoke entitlements at end date','entitlement.revoked'],['HubSpot','Enrol in win-back nurture (if consented)','lead.recycled']],
+ gates:['Refunds above threshold need Finance approval','Churn reason mandatory'],sla:'Refund processed < 5 business days',fail:['Access revoked early','Billing continues after cancel'],uc:'A customer cancels a monthly Pro plan. Access continues to the period end, the reason is "budget", and win-back starts after 60 days.',kpi:'Logo churn, refund rate, win-back rate'}];
+function showFlow(i){const f=flows[i];document.querySelectorAll('#flowTabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+$('#flowDetail').innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="margin:0">${f.id} · ${f.name}</h3><span class="pill">Owner: ${f.owner}</span></div>
+<div class="grid g3 small" style="margin:12px 0"><div><b>Trigger</b><br>${f.trigger}</div><div><b>Start state</b><br>${f.start}</div><div><b>End state</b><br>${f.end}</div></div>
+<ul class="flowsteps">${f.steps.map((s,k)=>`<li><span class="num">${k+1}</span><span>${P(s[0])}</span><span class="small">${s[1]}</span><span class="ev">${s[2]}</span></li>`).join('')}</ul>
+<div class="grid g3 small" style="margin-top:12px"><div class="callout" style="margin:0"><b>Gates</b><ul class="tight">${f.gates.map(g=>`<li>${g}</li>`).join('')}</ul><b>SLA:</b> ${f.sla}</div>
+<div class="callout warn" style="margin:0"><b>Failure modes to monitor</b><ul class="tight">${f.fail.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+<div class="callout ok" style="margin:0"><b>TaskPilot use case</b><br>${f.uc}<br><b>KPIs:</b> ${f.kpi}</div></div>`}
+$('#flowTabs').innerHTML=flows.map((f,i)=>`<button role="tab" onclick="showFlow(${i})">${f.id} ${f.name}</button>`).join('');showFlow(0);
+
+/* Data model */
+const dm=[
+['Party / Account','Party','Salesforce','Company','Account (company)','Account','Account (CrmId)','Customer (metadata)','party_id, legal_name, domain, segment, billing_system'],
+['Person','Party','MAP pre-MQL → Salesforce post-MQL','Contact','Contact','Lead / Contact','Contact (bill-to/sold-to)','Customer email','person_id, email, role, map_of_record'],
+['Consent','Party','Central consent ledger','Subscription types','Email groups / global subscribe','Consent fields / Individual','—','—','channel, purpose, status, source, timestamp'],
+['Campaign','Demand','MAP of origin → Salesforce Campaign','Campaign','Campaign','Campaign','—','—','campaign_id, type, channel, cost'],
+['Touch / Engagement','Demand','MAP','Activity / events','Activity','Campaign Member','—','—','touch_id, person_id, campaign_id, type, ts'],
+['Lifecycle & Score','Demand','MAP (score) / Salesforce (status)','Lifecycle stage, score','Lead score model','Lead Status, score fields','—','—','stage, fit_score, engagement_score, pql_flag'],
+['Opportunity','Commercial','Salesforce','Deal (read)','— (closed-loop)','Opportunity','—','—','deal_id, stage, amount, close_date, primary_campaign'],
+['Product / Plan / Price','Commercial','Zuora catalogue (billing master)','Product (reference)','—','Product2 / Pricebook Entry','Product / Rate Plan / Charge','Product / Price','sku, rate_plan_id, charge_model, list_price, currency'],
+['Quote & Lines','Commercial','Salesforce (CPQ)','Quote (optional)','—','Quote / Quote Line','Quote (via connector)','—','quote_id, deal_id, sku, qty, discount, term'],
+['Contract','Commercial','Salesforce','—','—','Contract','—','—','contract_id, start, end, terms, signed_doc'],
+['Order','Billing','Salesforce → Zuora','—','—','Order','Order','Checkout Session','order_id, deal_id, action (new/amend/renew)'],
+['Subscription','Billing','Zuora (enterprise) / Stripe (self-serve)','—','—','Asset / subscription mirror','Subscription','Subscription','subscription_ref, party_id, status, mrr, term_end'],
+['Usage','Billing','Product → Zuora/Stripe','—','—','— (summary)','Usage','Meter events','usage_id, metric, qty, period'],
+['Invoice','Cash & Revenue','Zuora / Stripe','—','—','Invoice mirror (read)','Invoice','Invoice','invoice_id, amount, due_date, status'],
+['Payment / Credit / Refund','Cash & Revenue','Zuora / Stripe','—','—','Payment status (read)','Payment / Credit Memo / Refund','PaymentIntent / Credit Note / Refund','payment_id, invoice_id, amount, method_token, status'],
+['Revenue Schedule','Cash & Revenue','Zuora revenue / ERP','—','—','—','Revenue schedule','Revenue reporting','rev_schedule_id, obligation, period, amount, gl_account']];
+function renderDM(){const q=$('#dmSearch').value.toLowerCase(),d=$('#dmDomain').value;$('#dmBody').innerHTML=dm.filter(r=>(!d||r[1]===d)&&(!q||r.join(' ').toLowerCase().includes(q))).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td class="mono">${r[8]}</td></tr>`).join('')||'<tr><td colspan="9" class="muted">No matches</td></tr>'}
+$('#dmSearch').oninput=renderDM;$('#dmDomain').onchange=renderDM;renderDM();
+
+/* Events */
+const ev=[['lead.captured','HubSpot / Eloqua','iPaaS','Known person entered a MAP'],['person.resolved','iPaaS','All','person_id/party_id assigned or matched'],['consent.changed','MAP / Salesforce','All','Opt-in/out to propagate'],['lead.mql','HubSpot / Eloqua','Salesforce','Marketing qualified'],['lead.pql','Product / HubSpot','Salesforce','Product qualified'],['lead.routed','Salesforce','MAP, Warehouse','Owner assigned'],['lead.accepted','Salesforce','MAP','SAL by rep'],['lead.recycled','Salesforce','MAP','Back to nurture with reason'],['opportunity.created','Salesforce','MAP, Warehouse','Pipeline created'],['quote.approved','Salesforce','iPaaS','Commercial terms agreed'],['opportunity.closed_won','Salesforce','iPaaS, Zuora, MAP','Deal won; start provisioning'],['checkout.completed','Stripe','iPaaS, Salesforce','Self-serve purchase'],['billing_account.created','Zuora','Salesforce','Billing customer exists'],['subscription.activated','Zuora / Stripe','Salesforce, Product','Service starts'],['subscription.amended','Zuora / Stripe','Salesforce, Warehouse','Upsell/downgrade'],['subscription.cancelled','Zuora / Stripe','Salesforce, Product, MAP','Churn'],['invoice.posted','Zuora / Stripe','Salesforce, ERP','Receivable created'],['payment.succeeded','Zuora / Stripe','Salesforce, ERP, Warehouse','Cash collected'],['payment.failed','Zuora / Stripe','Salesforce, CS','Dunning started'],['refund.issued','Zuora / Stripe','ERP, Salesforce','Money returned'],['revenue.recognized','Zuora / ERP','Warehouse','Revenue booked for period']];
+$('#evBody').innerHTML=ev.map(e=>`<tr><td class="ev">${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join('');
+
+/* Leakage */
+const fmt=n=>'$'+Math.round(n).toLocaleString();
+function leak(){const v=id=>+$('#'+id).value||0;const arr=v('lkArr');const err=arr*v('lkErr')/100*0.6;const failAmt=arr*v('lkFail')/100;const recGain=failAmt*(v('lkRecT')-v('lkRec'))/100;const unb=arr*v('lkUnb')/100;const labour=v('lkTouch')*v('lkDeals')*0.25*55;
+$('#lkOut').innerHTML=[['Billing error write-off',err],['Extra failed-payment recovery',recGain],['Unbilled revenue recovered',unb],['Manual effort cost',labour],['Total annual opportunity',err+recGain+unb+labour]].map((x,i)=>`<div class="kpi" ${i==4?'style="border-color:var(--accent)"':''}><div class="v">${fmt(x[1])}</div><div class="l">${x[0]}</div></div>`).join('')}
+document.querySelectorAll('#leakage input').forEach(i=>i.oninput=leak);leak();
+
+/* Roadmap */
+const rm=[['Q1 2027 · Foundation',['Platform charter and steering committee','Canonical data model v1 plus master-of-record sign-off','ID spine: party_id/person_id, xref registry','Integration layer, exception queue, monitoring dashboard','Catalogue alignment: Salesforce products = Zuora rate plans = Stripe prices'],'Exit: 100% of new accounts carry party_id; sync errors visible daily'],
+['Q2 2027 · Marketing → Sales',['Unified lifecycle and scoring across HubSpot and Eloqua','map_of_record rule and duplicate clean-up','Central consent ledger with propagation in under 1 hour','Routing and SLA automation; recycle reason feedback to the MAPs','PQL from product signals'],'Exit: speed-to-lead under 5 min; duplicate rate under 2%'],
+['Q3 2027 · Sales → Billing',['Closed-won gate rules','Automated Salesforce → Zuora subscription via the Orders API','Stripe → Salesforce mirror for self-serve','Self-serve → enterprise migration flow (F5)','Amendment and renewal automation (F6)'],'Exit: touchless rate ≥ 70%; closed-won → active under 1 hour'],
+['Q4 2027 · Cash, Revenue & Insight',['Collections and dunning playbooks in Zuora and Stripe','Cash application automation and reconciliation','Revenue schedules → GL; month-end close checks','Cash-based campaign attribution in the warehouse','AI assist: anomaly detection on sync and billing exceptions'],'Exit: touchless rate ≥ 85%; DSO down 8 days; cash-based ROI live']];
+function showRM(i){document.querySelectorAll('#rmTabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('#rmDetail').innerHTML=`<h3 style="margin-top:0">${rm[i][0]}</h3><ul class="tight">${rm[i][1].map(x=>`<li>${x}</li>`).join('')}</ul><div class="callout ok small"><b>${rm[i][2]}</b></div>`}
+$('#rmTabs').innerHTML=rm.map((r,i)=>`<button role="tab" onclick="showRM(${i})">${r[0]}</button>`).join('');showRM(0);
+
+/* KPIs */
+const kpis=[['Marketing','MQL volume by MAP','Count of lead.mql per period','1,100/mo → 1,300/mo'],['Marketing','Speed-to-lead','Median(lead.routed − lead.mql)','3.5 h → < 5 min'],['Marketing','MQL → SQL conversion','SQL ÷ MQL','14% → 22%'],['Marketing','Duplicate person rate','Duplicates ÷ total persons','7% → < 2%'],['Sales','Pipeline sourced by marketing','Σ opp amount with marketing primary campaign','$9M → $13M'],['Sales','Quote cycle time','Median(quote.approved − quote.created)','3.1 d → 1 d'],['Sales','Win rate','Won ÷ (won + lost)','21% → 25%'],['Billing','Touchless L2C rate (north star)','Deals with 0 manual touches ÷ closed-won','38% → 85%'],['Billing','Closed-won → active','Median(subscription.activated − closed_won)','2.6 d → < 1 h'],['Billing','Invoice accuracy','1 − (credited/rebilled ÷ invoices)','97.8% → 99.5%'],['Billing','Sync exception rate','Exceptions ÷ 1,000 events','9 → < 5'],['Cash','DSO','AR ÷ revenue × days','52 → 44'],['Cash','Failed payment recovery','Recovered ÷ failed','45% → 70%'],['Cash','Unapplied cash > 5 days','$ unapplied aged > 5d','$310k → < $50k'],['Revenue','Close cycle','Business days to close revenue','9 → 5'],['Revenue','NRR','(Start ARR + expansion − churn − contraction) ÷ start ARR','104% → 112%'],['Loop','Cash-based campaign ROI','Cash collected from attributed deals ÷ campaign cost','n/a → live'],['Loop','Data completeness','Required canonical fields populated ÷ total','81% → 98%']];
+$('#kpiBody').innerHTML=kpis.map(k=>`<tr><td><span class="pill">${k[0]}</span></td><td><b>${k[1]}</b></td><td class="mono">${k[2]}</td><td>${k[3]}</td></tr>`).join('');
+
+/* Checklist */
+const ck=['Platform charter signed by CRO, CMO and CFO sponsors','Current-state flows mapped and 20 deals traced end to end','Master-of-record agreed for every canonical attribute','party_id / person_id minted and stored in all five systems','map_of_record rule live across HubSpot and Eloqua','Central consent ledger propagating opt-outs','Unified lifecycle stages and scoring published','MQL gate and routing SLAs automated','Product catalogue aligned (Salesforce = Zuora = Stripe)','Closed-won gate validation rules enforced','Automated Salesforce → Zuora subscription creation','Stripe → Salesforce self-serve mirror','Migration flow (Stripe → Zuora) tested without double billing','Exception queue with owners and SLAs','Collections and dunning playbooks live','Cash application and reconciliation automated','Revenue schedules mapped to GL','SOX change control and access reviews in place','Cash-based attribution report live','Governance cadence running (weekly / monthly / quarterly)'];
+const ckS=JSON.parse(localStorage.getItem('l2c-ck')||'[]');
+function renderCK(){$('#ckList').innerHTML=ck.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${ckS.includes(i)?'checked':''}><span>${c}</span></label>`).join('');document.querySelectorAll('#ckList input').forEach(x=>x.onchange=()=>{const i=+x.dataset.i;x.checked?ckS.push(i):ckS.splice(ckS.indexOf(i),1);localStorage.setItem('l2c-ck',JSON.stringify(ckS));upd()});upd()}
+function upd(){const p=Math.round(ckS.length/ck.length*100);$('#ckBar').style.width=p+'%';$('#progText').textContent='Readiness '+p+'%'}
+$('#ckReset').onclick=()=>{ckS.length=0;localStorage.removeItem('l2c-ck');renderCK()};renderCK();
+
+/* Scrollspy */
+const links=[...document.querySelectorAll('nav.side a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
