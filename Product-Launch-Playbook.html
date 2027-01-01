@@ -41,7 +41,9 @@ a{color:var(--brand)}
 .layout{display:grid;grid-template-columns:265px 1fr;max-width:1340px;margin:0 auto}
 aside{position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:18px 14px;border-right:1px solid var(--line)}
 aside h6{margin:14px 10px 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-aside a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.9rem}
+aside a{display:flex;gap:10px;align-items:center;padding:5px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.86rem;line-height:1.3}
+aside a.qj{font-weight:600}
+aside::after{content:"";position:sticky;display:block;bottom:-18px;height:28px;margin:0 -14px -18px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 aside a:hover{background:var(--surface2)}
 aside a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
 aside a span{width:22px;text-align:center}
@@ -278,6 +280,11 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:.85rem;border
   <h6>Get started</h6>
   <a href="#overview"><span>👋</span>Overview</a>
   <a href="#journey"><span>🧭</span>Inception → Invoice</a>
+  <h6>Strategy quick jump</h6>
+  <a href="#stages" class="qj"><span>🪜</span>Awareness → Revenue</a>
+  <a href="#martech-strategy" class="qj"><span>🧩</span>MarTech Strategy</a>
+  <a href="#gtm-strategy" class="qj"><span>🧭</span>GTM Strategy</a>
+  <a href="#l2c-strategy" class="qj"><span>💵</span>Lead-to-Cash Strategy<em>NEW</em></a>
   <h6>Before launch</h6>
   <a href="#research"><span>📋</span>Research & Surveys</a>
   <a href="#segment"><span>🎯</span>Target Segment & ICP</a>
@@ -1938,7 +1945,7 @@ function calc(){const p=+$('cPlan').value,u=Math.max(1,+$('cUsers').value||1),y=
 ['cPlan','cUsers','cBill'].forEach(id=>$(id).oninput=calc);calc();
 
 const links=[...document.querySelectorAll('aside a')];
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-30% 0px -65% 0px'});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));const a=[...document.querySelectorAll('aside a.active')].pop(),sd=document.getElementById('side');if(a&&sd&&!sd.matches(':hover')){const ar=a.getBoundingClientRect(),sr=sd.getBoundingClientRect();if(ar.top<sr.top+40||ar.bottom>sr.bottom-40)sd.scrollTop+=ar.top-sr.top-sr.height/2;}}}),{rootMargin:'-30% 0px -65% 0px'});
 document.querySelectorAll('main section').forEach(s=>obs.observe(s));
 const side=$('side');$('menuBtn').onclick=()=>side.classList.toggle('open');
 links.forEach(l=>l.addEventListener('click',()=>side.classList.remove('open')));
