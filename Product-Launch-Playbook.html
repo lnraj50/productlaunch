@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Launch Playbook · Inception to Invoice</title>
+<style>
+:root,[data-theme="light"]{
+  --bg:#f6f7fb;--surface:#ffffff;--surface2:#f1f3f9;--ink:#0f172a;--muted:#5b6478;--line:#e3e7ef;
+  --brand:#4f46e5;--brand-soft:#eef0ff;--accent:#0ea5a4;--accent-soft:#e6f7f6;--warn:#d97706;--warn-soft:#fff7e6;
+  --rose:#e11d48;--rose-soft:#ffe8ee;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+}
+[data-theme="medium"]{
+  --bg:#e7eaf0;--surface:#f4f6f9;--surface2:#dfe3ea;--ink:#1e2533;--muted:#4c5566;--line:#cfd5df;
+  --brand:#4338ca;--brand-soft:#dfe1fb;--accent:#0f8b8a;--accent-soft:#d5eeee;--warn:#b26d0a;--warn-soft:#f6ead2;
+  --rose:#be123c;--rose-soft:#f6dbe2;--shadow:0 1px 2px rgba(30,37,51,.08),0 8px 22px rgba(30,37,51,.08);
+}
+[data-theme="dark"]{
+  --bg:#0b1020;--surface:#131a2e;--surface2:#1b2440;--ink:#e6e9f2;--muted:#9aa4bd;--line:#263152;
+  --brand:#8b8cff;--brand-soft:#232a52;--accent:#2dd4bf;--accent-soft:#12343a;--warn:#fbbf24;--warn-soft:#3a2e12;
+  --rose:#fb7185;--rose-soft:#3b1a26;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;transition:background .25s,color .25s}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px 24px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.grow{flex:1}
+.overall{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.overall .track{width:140px;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.overall .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--brand));transition:width .4s}
+.themes{display:flex;background:var(--surface2);padding:4px;border-radius:12px;gap:2px}
+.themes button{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:9px;font-weight:600;font-size:.85rem;cursor:pointer}
+.themes button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer}
+.btn:hover{border-color:var(--brand)}
+.menu-btn{display:none}
+.layout{display:grid;grid-template-columns:265px 1fr;max-width:1340px;margin:0 auto}
+aside{position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto;padding:18px 14px;border-right:1px solid var(--line)}
+aside h6{margin:14px 10px 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+aside a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.9rem}
+aside a:hover{background:var(--surface2)}
+aside a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+aside a span{width:22px;text-align:center}
+aside a em{margin-left:auto;font-style:normal;font-size:.62rem;font-weight:800;background:var(--accent);color:#fff;padding:1px 6px;border-radius:6px}
+main{padding:32px 40px 80px;min-width:0}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#0ea5a4);color:#fff;border-radius:22px;padding:44px;margin-bottom:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero .eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;opacity:.85;font-weight:700}
+.hero h1{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;margin:10px 0 12px;letter-spacing:-.02em}
+.hero p{max-width:720px;margin:0;opacity:.95;font-size:1.05rem}
+.hero .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.hero .stats b{display:block;font-size:1.5rem}
+.hero .stats small{opacity:.85}
+section{margin-bottom:56px}
+.sec-head{margin-bottom:16px}
+.sec-head h2{margin:0;font-size:1.55rem;letter-spacing:-.015em}
+.sec-head p{margin:4px 0 0;color:var(--muted)}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.new{display:inline-block;font-size:.65rem;font-weight:800;background:var(--accent);color:#fff;padding:2px 7px;border-radius:6px;vertical-align:middle;margin-left:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:1.08rem}
+.sub{margin:22px 0 10px;font-size:1.15rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid-2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.muted{color:var(--muted)}
+.usecase{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.94rem}
+.usecase b:first-child{color:var(--accent);display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.tip{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.94rem}
+.tip b:first-child{color:var(--warn)}
+.strat{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.94rem}
+.strat b:first-child{color:var(--brand);display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;margin:0 6px 6px 0;background:var(--brand-soft);color:var(--brand)}
+.tag.research{background:var(--rose-soft);color:var(--rose)}
+.tag.consideration{background:var(--accent-soft);color:var(--accent)}
+.tag.decision{background:var(--warn-soft);color:var(--warn)}
+.tag.loyalty{background:var(--surface2);color:var(--ink)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:var(--accent-soft)}
+.table-wrap{overflow-x:auto}
+.journey{position:relative;padding-left:34px}
+.journey::before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brand),var(--accent))}
+.jstep{position:relative;margin-bottom:14px}
+.jstep .dot{position:absolute;left:-34px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--surface);border:2px solid var(--brand);display:grid;place-items:center;font-size:.78rem;font-weight:800;color:var(--brand)}
+.jstep.start .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.jstep.end .dot{background:var(--brand);color:#fff}
+.jmeta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.jmeta span{font-size:.78rem;background:var(--surface2);padding:3px 9px;border-radius:8px;color:var(--muted)}
+.flag{font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;color:#fff}
+.flag.s{background:var(--accent)}.flag.e{background:var(--brand)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:99px;font-size:.86rem;font-weight:600;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.search{flex:1;min-width:200px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.92rem}
+.camp .num{font-size:.75rem;font-weight:800;color:var(--muted)}
+.camp p{margin:6px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line);cursor:pointer;font-size:.94rem}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.mini{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.mini div{height:100%;width:0;background:var(--accent);transition:width .35s}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.plan{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--surface);position:relative}
+.plan.pop{border:2px solid var(--brand)}
+.plan .badge{position:absolute;top:-11px;left:22px;background:var(--brand);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.plan .amt{font-size:2rem;font-weight:800}
+.plan ul{padding-left:18px;margin:10px 0 0}
+.calc{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.calc label{display:flex;flex-direction:column;font-size:.82rem;color:var(--muted);gap:4px}
+.calc input,.calc select,.scorer select{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.93rem;min-width:140px}
+.calc .out{font-size:1.4rem;font-weight:800;color:var(--brand)}
+.email{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.email .d{font-weight:800;color:var(--brand);font-size:.85rem}
+.bar{display:grid;grid-template-columns:200px 1fr 54px;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}
+.bar .t{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar .t div{height:100%;border-radius:99px;background:var(--brand)}
+.invoice{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--surface2);font-size:.92rem}
+.invoice .row{display:flex;justify-content:space-between;padding:4px 0}
+.invoice .tot{border-top:2px solid var(--ink);margin-top:8px;padding-top:8px;font-weight:800}
+.ds{border:2px dashed var(--brand);border-radius:16px;padding:22px}
+.persona .ph{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.avatar{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--brand-soft),var(--accent-soft))}
+.persona dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:.9rem}
+.persona dt{font-weight:700;color:var(--muted)}
+.persona dd{margin:0}
+.quote{font-style:italic;background:var(--surface2);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:.95rem}
+.scorer{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.scorer label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted);font-weight:600}
+.scoreout{display:flex;align-items:center;gap:18px;margin-top:16px;padding:16px;border-radius:14px;background:var(--surface2);flex-wrap:wrap}
+.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.4rem}
+.ring span{background:var(--surface);width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi small{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.kpi b{display:block;font-size:1.5rem;letter-spacing:-.02em;margin:2px 0}
+.kpi .up{color:var(--accent);font-size:.82rem;font-weight:700}
+.funnel .f{margin:6px auto;padding:10px 14px;border-radius:10px;color:#fff;font-weight:700;display:flex;justify-content:space-between;font-size:.92rem}
+/* Gap analysis */
+.gap{display:flex;gap:12px;align-items:flex-start}
+.gap .n{flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.gap p{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+/* Runbook */
+.run{display:grid;grid-template-columns:88px 1fr;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.run .tm{font-weight:800;color:var(--brand);font-size:.85rem;padding:10px 12px 10px 16px;position:relative}
+.run .tm::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--brand)}
+.run .ac{padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.run .ac small{color:var(--muted)}
+.week{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.day{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface2)}
+.day.big{background:var(--brand);color:#fff;border-color:var(--brand)}
+.day b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.day ul{padding-left:16px;margin:6px 0 0;font-size:.88rem}
+.phase3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.phase3 .card{border-top:4px solid var(--brand)}
+.phase3 .card:nth-child(2){border-top-color:var(--accent)}
+.phase3 .card:nth-child(3){border-top-color:var(--warn)}
+.risk-h{color:var(--rose);font-weight:700}.risk-m{color:var(--warn);font-weight:700}.risk-l{color:var(--accent);font-weight:700}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr}
+  aside{position:fixed;left:0;top:61px;width:285px;background:var(--surface);z-index:40;transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow)}
+  aside.open{transform:none}
+  .menu-btn{display:inline-block}
+  main{padding:22px 16px 60px}
+  .overall{display:none}
+  .hero{padding:30px 24px}
+  .bar{grid-template-columns:120px 1fr 50px}
+  .persona dl{grid-template-columns:1fr}
+  .run{grid-template-columns:70px 1fr}
+}
+@media print{.topbar,aside,.toolbar{display:none}.layout{display:block}main{padding:0}.card,.hero{box-shadow:none;break-inside:avoid}}
+
+/* ===== Diagrams & flowcharts ===== */
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 16px;box-shadow:var(--shadow)}
+.diagram h3{margin:0 0 12px;font-size:1.08rem}
+.dscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.diagram text{fill:var(--ink);font-family:inherit}
+.diagram .tb{font-size:13px;font-weight:700}
+.diagram .tm{font-size:11px;fill:var(--muted)}
+.diagram .tl{font-size:12px;font-weight:600}
+.diagram .lbl{font-size:11px;font-weight:700;fill:var(--brand)}
+.diagram .flagt{font-size:11px;font-weight:800;letter-spacing:.08em}
+.diagram .flagt.s{fill:var(--accent)}.diagram .flagt.e{fill:var(--brand)}
+.diagram .n{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.diagram .nb{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.5}
+.diagram .na{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.diagram .nw{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+.diagram .nr{fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.5}
+.diagram .dec{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+.diagram .phase-link{cursor:pointer;outline:none}
+.diagram .phase-link rect{transition:filter .15s,stroke-width .15s}
+.diagram .phase-link:hover rect,.diagram .phase-link:focus-visible rect{stroke-width:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.diagram .phase-link:focus-visible rect{stroke:var(--ink)}
+.diagram .golink{font-size:10.5px;font-weight:700;fill:var(--brand);opacity:.75}
+.diagram .phase-link:hover .golink,.diagram .phase-link:focus-visible .golink{opacity:1;text-decoration:underline}
+@media print{.diagram .golink{display:none}}
+.diagram .ln{fill:none;stroke:var(--muted);stroke-width:1.6;marker-end:url(#arrow)}
+.diagram .ln.nohead{marker-end:none}
+.diagram .ln.dash{stroke-dasharray:6 5}
+.diagram .launchline{stroke:var(--rose);stroke-width:2}
+.diagram .lane{fill:var(--surface2);stroke:var(--line)}.diagram .lane2{fill:var(--surface);stroke:var(--line)}
+.diagram .gcol{fill:var(--surface2);opacity:.6}.diagram .gcol2{fill:transparent}
+.diagram .gb{fill:var(--brand)}.diagram .ga{fill:var(--accent)}.diagram .gw{fill:var(--warn)}.diagram .gr{fill:var(--rose)}.diagram .gp{fill:#8b5cf6}
+#arrowHead{fill:var(--muted)}
+/* CSS step flow */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:14px}
+.flow .fn{flex:1;min-width:150px;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.flow .fn b{display:block;font-size:.95rem}.flow .fn small{color:var(--muted);font-size:.8rem;display:block}
+.flow .fn .v{font-weight:800;font-size:1.15rem;color:var(--brand);margin-top:4px}
+.flow .fa{display:grid;place-items:center;padding:0 6px;color:var(--muted);font-weight:800;font-size:1.2rem}
+.flow .fn.c1{border-color:var(--brand);background:var(--brand-soft)}.flow .fn.c2{border-color:var(--accent);background:var(--accent-soft)}
+.flow .fn.c3{border-color:var(--warn);background:var(--warn-soft)}.flow .fn.c4{border-color:var(--rose);background:var(--rose-soft)}
+.flow.tight .fn{min-width:112px;padding:10px 11px}.flow.tight .fa{padding:0 3px}
+.jmeta .ph{background:var(--brand-soft);color:var(--brand);font-weight:700}
+@media(max-width:960px){.flow{flex-direction:column}.flow .fa{transform:rotate(90deg);padding:4px 0}}
+@media print{.diagram{box-shadow:none;break-inside:avoid}.dscroll{overflow:visible}.diagram svg{min-width:0!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path id="arrowHead" d="M0 0 L10 5 L0 10 z"/></marker></defs></svg>
+<div class="topbar">
+  <button class="btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="logo"><i>🚀</i> Launch Playbook</div>
+  <div class="grow"></div>
+  <div class="overall" title="Checklist progress across the playbook">
+    <span>Overall progress</span><div class="track"><div class="fill" id="overallFill"></div></div><b id="overallPct">0%</b>
+  </div>
+  <div class="themes" role="group" aria-label="Theme">
+    <button data-theme-btn="light">☀️ Light</button>
+    <button data-theme-btn="medium">⛅ Medium</button>
+    <button data-theme-btn="dark">🌙 Dark</button>
+  </div>
+  <button class="btn" onclick="window.print()">🖨️ Print</button>
+</div>
+
+<div class="layout">
+<aside id="side">
+  <h6>Get started</h6>
+  <a href="#overview"><span>👋</span>Overview</a>
+  <a href="#journey"><span>🧭</span>Inception → Invoice</a>
+  <h6>Before launch</h6>
+  <a href="#research"><span>📋</span>Research & Surveys</a>
+  <a href="#segment"><span>🎯</span>Target Segment & ICP</a>
+  <a href="#feedback"><span>🔁</span>Feedback to Product</a>
+  <a href="#position"><span>💬</span>Positioning</a>
+  <a href="#kit"><span>📦</span>Pricing · Features · Data Sheet</a>
+  <a href="#martech"><span>🛠️</span>Martech Check</a>
+  <h6>Launch</h6>
+  <a href="#strategy"><span>♟️</span>Launch Strategy & GTM</a>
+  <a href="#plan"><span>🗓️</span>Timeline, Gantt & Budget</a>
+  <a href="#runbook"><span>⏱️</span>Launch Week & Day Runbook</a>
+  <a href="#internal"><span>🏢</span>Internal Launch & Enablement</a>
+  <a href="#paid"><span>💸</span>Paid Media Launch Plan</a>
+  <a href="#pr"><span>📰</span>PR, Analyst & Awards</a>
+  <a href="#community"><span>🐱</span>Community & Product Hunt</a>
+  <a href="#partner"><span>🤝</span>Partner & Channel Launch</a>
+  <a href="#customer"><span>💙</span>Customer & Beta Launch</a>
+  <a href="#event"><span>🎪</span>Launch Event</a>
+  <a href="#campaigns"><span>📣</span>All Campaign Types</a>
+  <a href="#search"><span>🔎</span>SEO · AEO · GEO</a>
+  <a href="#webinar"><span>🎤</span>Webinar & Nurture</a>
+  <a href="#gonogo"><span>🚦</span>Go/No-Go & Risk Plan</a>
+  <h6>After launch</h6>
+  <a href="#ninety"><span>📆</span>30-60-90 Day Plan</a>
+  <a href="#sales"><span>🧾</span>Sales to Invoice</a>
+  <a href="#report"><span>📊</span>Metrics Report</a>
+</aside>
+
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="hero">
+    <div class="eyebrow">Product Launch Marketing Strategy</div>
+    <h1>From the first idea to the first invoice, step by step.</h1>
+    <p>A friendly playbook for beginners, written like a senior strategist sitting next to you. Every idea comes with a real-life use case, so you can see exactly how it works.</p>
+    <div class="stats">
+      <div><b>15</b><small>journey steps</small></div>
+      <div><b>13</b><small>launch plays</small></div>
+      <div><b>22</b><small>campaign types</small></div>
+      <div><b>41</b><small>marketing metrics</small></div>
+      <div><b>13</b><small>diagrams & flowcharts</small></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <span class="kicker">Our sample product</span>
+      <h3>Meet TaskPilot</h3>
+      <p><b>TaskPilot</b> is an AI project management tool for <b>marketing agencies with 10–200 staff</b>. It predicts which client projects will run late or over budget, and warns the team early. Sample launch day: <b>Tuesday, April 13, 2027</b>.</p>
+      <div class="usecase"><b>How to use this</b>Read each use case, then swap "TaskPilot" for your own product. The thinking stays the same.</div>
+    </div>
+    <div class="card">
+      <span class="kicker">How to read this playbook</span>
+      <h3>Three simple rules</h3>
+      <ol style="margin:8px 0 0;padding-left:20px">
+        <li><b>Follow the journey in order.</b> Start at Step 1 (Inception) and finish at Step 15 (Learn & Repeat).</li>
+        <li><b>Know your buyer first.</b> A clear ICP and personas make every campaign cheaper and sharper.</li>
+        <li><b>Tick the checklists.</b> Your progress is saved in this browser and shown at the top.</li>
+      </ol>
+      <div class="tip"><b>Mentor tip:</b> A launch takes about 3–4 months and never really ends. Customer feedback always feeds the next version.</div>
+    </div>
+  </div>
+  <figure class="diagram"><h3>🗺️ The big picture: six phases, one loop</h3><div class="dscroll"><svg viewBox="0 0 1000 215" role="img" aria-label="Launch loop: Discover, Define, Build, Launch, Sell and bill, Grow and learn, then back to Discover" style="min-width:680px;max-width:1120px;margin:0 auto"><title>Launch loop: Discover, Define, Build, Launch, Sell and bill, Grow and learn, then back to Discover</title><a href="#research" class="phase-link" aria-label="Discover phase: go to Research & Surveys"><title>Go to Research & Surveys</title><rect x="20" y="50" width="144" height="92" rx="10" class="nb"/><text x="92.0" y="85.0" text-anchor="middle" class="tb">Discover</text><text x="92.0" y="99.0" text-anchor="middle" class="tm">Steps 1–2</text><text x="92.0" y="113.0" text-anchor="middle" class="tm">Idea · research</text><text x="92" y="134" text-anchor="middle" class="golink">Open section →</text></a><a href="#segment" class="phase-link" aria-label="Define phase: go to Target Segment & ICP"><title>Go to Target Segment & ICP</title><rect x="184" y="50" width="144" height="92" rx="10" class="na"/><text x="256.0" y="78.0" text-anchor="middle" class="tb">Define</text><text x="256.0" y="92.0" text-anchor="middle" class="tm">Steps 3–5</text><text x="256.0" y="106.0" text-anchor="middle" class="tm">ICP · product input</text><text x="256.0" y="120.0" text-anchor="middle" class="tm">· positioning</text><text x="256" y="134" text-anchor="middle" class="golink">Open section →</text></a><a href="#kit" class="phase-link" aria-label="Build phase: go to Pricing · Features · Data Sheet"><title>Go to Pricing · Features · Data Sheet</title><rect x="348" y="50" width="144" height="92" rx="10" class="nw"/><text x="420.0" y="85.0" text-anchor="middle" class="tb">Build</text><text x="420.0" y="99.0" text-anchor="middle" class="tm">Steps 6–8</text><text x="420.0" y="113.0" text-anchor="middle" class="tm">Pricing · kit · martech</text><text x="420" y="134" text-anchor="middle" class="golink">Open section →</text></a><a href="#strategy" class="phase-link" aria-label="Launch phase: go to Launch Strategy & GTM"><title>Go to Launch Strategy & GTM</title><rect x="512" y="50" width="144" height="92" rx="10" class="nr"/><text x="584.0" y="85.0" text-anchor="middle" class="tb">Launch</text><text x="584.0" y="99.0" text-anchor="middle" class="tm">Steps 9–11</text><text x="584.0" y="113.0" text-anchor="middle" class="tm">Beta · buzz · launch week</text><text x="584" y="134" text-anchor="middle" class="golink">Open section →</text></a><a href="#sales" class="phase-link" aria-label="Sell and bill phase: go to Sales to Invoice"><title>Go to Sales to Invoice</title><rect x="676" y="50" width="144" height="92" rx="10" class="nb"/><text x="748.0" y="85.0" text-anchor="middle" class="tb">Sell &amp; bill</text><text x="748.0" y="99.0" text-anchor="middle" class="tm">Steps 12–13</text><text x="748.0" y="113.0" text-anchor="middle" class="tm">Nurture · close · invoice</text><text x="748" y="134" text-anchor="middle" class="golink">Open section →</text></a><a href="#ninety" class="phase-link" aria-label="Grow and learn phase: go to 30-60-90 Day Plan"><title>Go to 30-60-90 Day Plan</title><rect x="840" y="50" width="144" height="92" rx="10" class="na"/><text x="912.0" y="85.0" text-anchor="middle" class="tb">Grow &amp; learn</text><text x="912.0" y="99.0" text-anchor="middle" class="tm">Steps 14–15</text><text x="912.0" y="113.0" text-anchor="middle" class="tm">Adopt · measure</text><text x="912" y="134" text-anchor="middle" class="golink">Open section →</text></a><path d="M164.0 96.0 L180.0 96.0" class="ln"/><path d="M328.0 96.0 L344.0 96.0" class="ln"/><path d="M492.0 96.0 L508.0 96.0" class="ln"/><path d="M656.0 96.0 L672.0 96.0" class="ln"/><path d="M820.0 96.0 L836.0 96.0" class="ln"/><text x="92" y="38" text-anchor="middle" class="flagt s">START</text><text x="912" y="38" text-anchor="middle" class="flagt e">END → LOOP</text><path d="M912 142 L912 196 L92 196 L92 148" class="ln dash"/><text x="502" y="188" class="lbl" text-anchor="middle">Results and customer feedback start the next launch</text></svg></div><figcaption>The 15 journey steps grouped into 6 phases. Click any phase to jump to its section. The dashed line is the feedback loop: every launch's results feed the next one.</figcaption></figure>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="sec-head"><span class="kicker">Where to start, where to end</span><h2>The Inception → Invoice Journey</h2><p>Each step has an owner, an output and a real use case.</p></div>
+  <div class="journey" id="journeyList"></div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="sec-head"><span class="kicker">Step 2 · Listen first</span><h2>Market Research & Surveys</h2><p>Before you shout, listen. Surveys tell you what buyers need and what they'll pay.</p></div>
+  <div class="grid" id="surveyGrid"></div>
+  <div class="card check" data-group="survey">
+    <h3>✅ Survey checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Clear goal: what decision will this survey help us make?</span></label>
+    <label><input type="checkbox"><span>10 questions or fewer (about 5 minutes)</span></label>
+    <label><input type="checkbox"><span>Mix of multiple-choice and 1–2 open questions</span></label>
+    <label><input type="checkbox"><span>Small reward offered (gift card, report, early access)</span></label>
+    <label><input type="checkbox"><span>At least 100 responses before drawing conclusions</span></label>
+    <label><input type="checkbox"><span>Results shared with product, sales and leadership</span></label>
+  </div>
+</section>
+
+<!-- SEGMENT -->
+<section id="segment">
+  <div class="sec-head"><span class="kicker">Step 3 · Know exactly who you serve</span><h2>Target Segment, ICP & Personas</h2><p>An <b>ICP</b> (Ideal Customer Profile) describes the <i>company</i> you want. A <b>persona</b> describes the <i>people</i> inside it. You need both.</p></div>
+  <div class="card">
+    <h3>🧱 The layers of targeting</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Layer</th><th>Question it answers</th><th>Example data</th></tr>
+      <tr><td><b>Firmographic</b></td><td>What kind of company?</td><td>Industry, size, revenue, location, tech stack</td></tr>
+      <tr><td><b>Demographic</b></td><td>What kind of person?</td><td>Job title, seniority, team size, age range, education</td></tr>
+      <tr><td><b>Psychographic</b></td><td>How do they think and feel?</td><td>Goals, fears, values, attitudes, motivations</td></tr>
+      <tr><td><b>Behavioural / intent</b></td><td>What are they doing right now?</td><td>Pricing visits, webinar sign-ups, competitor searches</td></tr>
+    </table></div>
+  </div>
+<figure class="diagram"><h3>🔻 From total market to target accounts</h3><div class="dscroll"><svg viewBox="0 0 960 334" role="img" aria-label="ICP funnel narrowing from total market to 350 target accounts" style="min-width:680px;max-width:1075px;margin:0 auto"><title>ICP funnel narrowing from total market to 350 target accounts</title><polygon points="20.0,10 940.0,10 860.0,68 100.0,68" class="nb"/><text x="480" y="35.0" text-anchor="middle" class="tb">Total market: agencies in US / UK / EU</text><text x="480" y="49.0" text-anchor="middle" class="tm">~60,000 companies</text><polygon points="100.0,74 860.0,74 780.0,132 180.0,132" class="na"/><text x="480" y="99.0" text-anchor="middle" class="tb">Firmographic fit: 25–200 staff, $2M–$30M, 15+ projects</text><text x="480" y="113.0" text-anchor="middle" class="tm">~8,000</text><polygon points="180.0,138 780.0,138 700.0,196 260.0,196" class="nw"/><text x="480" y="163.0" text-anchor="middle" class="tb">Tech &amp; behaviour fit: Asana / Monday / spreadsheets, growing 15%+</text><text x="480" y="177.0" text-anchor="middle" class="tm">~3,500</text><polygon points="260.0,202 700.0,202 630.0,260 330.0,260" class="nr"/><text x="480" y="227.0" text-anchor="middle" class="tb">Showing intent: pricing visits, webinar, competitor searches</text><text x="480" y="241.0" text-anchor="middle" class="tm">~900</text><polygon points="330.0,266 630.0,266 600.0,324 360.0,324" class="nb"/><text x="480" y="291.0" text-anchor="middle" class="tb">Scored ≥ 50: Tier B (300) + Tier A (50)</text><text x="480" y="305.0" text-anchor="middle" class="tm">350 target accounts</text></svg></div><figcaption>Each layer of targeting narrows the list. Figures are illustrative: size your own market with enrichment data (e.g. Apollo, ZoomInfo).</figcaption></figure>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🏢 Firmographic ICP (the company)</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Attribute</th><th>TaskPilot ICP</th></tr>
+        <tr><td>Industry</td><td>Marketing, creative & digital agencies</td></tr>
+        <tr><td>Company size</td><td>25–200 employees (sweet spot), 10–24 secondary</td></tr>
+        <tr><td>Annual revenue</td><td>$2M – $30M</td></tr>
+        <tr><td>Geography</td><td>US, UK, EU</td></tr>
+        <tr><td>Business model</td><td>Project-based client work, retainers</td></tr>
+        <tr><td>Workload</td><td>15+ active client projects at a time</td></tr>
+        <tr><td>Tech stack</td><td>HubSpot, Slack, Google Workspace; using Asana, Monday or spreadsheets today</td></tr>
+        <tr><td>Growth stage</td><td>Growing 15%+ per year and hiring</td></tr>
+      </table></div>
+      <div class="usecase"><b>Use case</b>Bright Pixel Agency: 42 staff, $6M revenue, London, 30 client projects, uses Asana + HubSpot, hiring 8 people. This is a perfect fit.</div>
+    </div>
+    <div class="card">
+      <h3>👤 Demographic profile (the people)</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Attribute</th><th>TaskPilot buyers</th></tr>
+        <tr><td>Job titles</td><td>Agency Owner, CEO, COO, Head of Operations, Head of Delivery, Senior PM</td></tr>
+        <tr><td>Seniority</td><td>Manager to C-level</td></tr>
+        <tr><td>Department</td><td>Operations, Delivery, Leadership</td></tr>
+        <tr><td>Team managed</td><td>5–60 people</td></tr>
+        <tr><td>Age range</td><td>28–50</td></tr>
+        <tr><td>Experience</td><td>5–20 years in agencies</td></tr>
+        <tr><td>Education</td><td>Marketing, business or design degree; often PMP or Scrum certified</td></tr>
+      </table></div>
+      <div class="usecase"><b>Use case</b>LinkedIn ads targeted to these titles in agencies of 25–200 staff cut cost per lead from $45 to $28.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🧠 Psychographic profile (how they think and feel)</h3>
+    <div class="grid">
+      <div><span class="tag">Goals</span><p>Deliver on time, keep clients happy, protect margins, grow without chaos.</p></div>
+      <div><span class="tag research">Fears</span><p>Losing a big client, surprise overruns, team burnout, looking bad to the CEO.</p></div>
+      <div><span class="tag consideration">Values</span><p>Transparency, creativity, work-life balance, being a reliable partner.</p></div>
+      <div><span class="tag decision">Motivations</span><p>Recognition, fewer late nights, data-backed decisions, a calmer team.</p></div>
+      <div><span class="tag loyalty">Buying attitude</span><p>Wary of "yet another tool". Wants peer proof, a quick trial and easy setup.</p></div>
+      <div><span class="tag">Content habits</span><p>LinkedIn, agency podcasts, newsletters, peer Slack groups, G2 reviews.</p></div>
+    </div>
+    <div class="usecase"><b>Use case</b>The biggest fear was "losing a client because of a late project", so the ad headline became "Never tell a client 'we're running late' again". Click-through rate doubled.</div>
+  </div>
+  <div class="card">
+    <h3>📡 Behavioural & intent signals</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Signal</th><th>What it tells you</th><th>Action</th></tr>
+      <tr><td>Visited pricing page 2+ times</td><td>Actively comparing</td><td>Sales call within 24 hours</td></tr>
+      <tr><td>Attended the webinar</td><td>Interested, wants to learn</td><td>Send replay + demo offer</td></tr>
+      <tr><td>Searching "Asana alternative"</td><td>Unhappy with current tool</td><td>Show a comparison page ad</td></tr>
+      <tr><td>Job posting for "Project Manager"</td><td>Team growing, pain increasing</td><td>Add to ABM list</td></tr>
+      <tr><td>Downloaded the data sheet</td><td>Building a business case</td><td>Send ROI calculator</td></tr>
+    </table></div>
+  </div>
+  <h3 class="sub">✅ Account qualification</h3>
+  <div class="card">
+    <p class="muted" style="margin-top:0">Score each account so sales and marketing focus on the best ones. Try it:</p>
+    <div class="scorer" id="scorer">
+      <label>Industry<select><option value="20">Marketing / creative agency (20)</option><option value="10">Consulting / other services (10)</option><option value="0">Other (0)</option></select></label>
+      <label>Employees<select><option value="20">25–200 (20)</option><option value="12">10–24 (12)</option><option value="0">Under 10 or over 200 (0)</option></select></label>
+      <label>Active client projects<select><option value="15">15+ (15)</option><option value="8">5–14 (8)</option><option value="0">Under 5 (0)</option></select></label>
+      <label>Current tool<select><option value="15">Spreadsheets / Asana / Monday (15)</option><option value="8">Other PM tool (8)</option><option value="0">Built in-house (0)</option></select></label>
+      <label>Intent<select><option value="20">Pricing visit or webinar (20)</option><option value="10">Read blog / opened emails (10)</option><option value="0">No activity (0)</option></select></label>
+      <label>Geography<select><option value="10">US / UK / EU (10)</option><option value="5">Other (5)</option></select></label>
+    </div>
+    <div class="scoreout">
+      <div class="ring" id="ring"><span id="scoreNum">100</span></div>
+      <div><b id="tierName" style="font-size:1.15rem">Tier A</b><div class="muted" id="tierText"></div></div>
+    </div>
+    <div class="table-wrap" style="margin-top:16px"><table>
+      <tr><th>Tier</th><th>Score</th><th>How to market</th><th>Use case</th></tr>
+      <tr><td><b>Tier A</b></td><td>75–100</td><td>1:1 ABM, personal outreach, custom demo</td><td>50 agencies got personal pages + gift boxes</td></tr>
+      <tr><td><b>Tier B</b></td><td>50–74</td><td>1:few, SDR outreach + industry nurture</td><td>300 agencies got a "digital agencies" track</td></tr>
+      <tr><td><b>Tier C</b></td><td>25–49</td><td>1:many, automated nurture + ads</td><td>Standard nurture and retargeting</td></tr>
+      <tr><td><b>Not a fit</b></td><td>0–24</td><td>Self-serve only</td><td>Freelancers sent to the Starter page</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Qualification methods (for sales conversations)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Method</th><th>Checks</th><th>Best for</th><th>TaskPilot question</th></tr>
+      <tr><td><b>BANT</b></td><td>Budget · Authority · Need · Timeline</td><td>Smaller, faster deals</td><td>"Do you have budget for a new tool this quarter?"</td></tr>
+      <tr><td><b>MEDDIC</b></td><td>Metrics · Economic buyer · Decision criteria · Decision process · Identify pain · Champion</td><td>Larger deals (Enterprise)</td><td>"How much did late projects cost you last year, and who signs off on tools?"</td></tr>
+    </table></div>
+  </div>
+  <h3 class="sub">👥 The buying committee</h3>
+  <div class="card">
+    <div class="table-wrap"><table>
+      <tr><th>Role</th><th>Who (at an agency)</th><th>Cares about</th><th>Worries about</th><th>Give them</th></tr>
+      <tr><td><b>Economic buyer</b></td><td>Agency Owner / CEO</td><td>Profit, retention, growth</td><td>Cost, disruption</td><td>ROI calculator, case study</td></tr>
+      <tr><td><b>Champion</b></td><td>Head of Operations</td><td>On-time delivery</td><td>Team won't adopt it</td><td>Demo, rollout plan, internal pitch deck</td></tr>
+      <tr><td><b>End users</b></td><td>Project & Account Managers</td><td>Less admin</td><td>Another tool to learn</td><td>Free trial, templates, tutorials</td></tr>
+      <tr><td><b>Technical evaluator</b></td><td>IT / Ops admin</td><td>Security, integrations</td><td>Data safety</td><td>Security pack, SOC 2 report</td></tr>
+      <tr><td><b>Financial approver</b></td><td>Finance Director / CFO</td><td>Budget, payback</td><td>Hidden costs</td><td>Pricing sheet, invoice terms</td></tr>
+      <tr><td><b>Influencer</b></td><td>Creative Director</td><td>Team workload</td><td>Micromanagement</td><td>Resource planner demo</td></tr>
+      <tr><td><b>Gatekeeper</b></td><td>Legal / Procurement</td><td>Contract terms</td><td>Risk</td><td>Standard contract (MSA), DPA</td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>At Bright Pixel, the Head of Ops found TaskPilot through the webinar. The PMs trialled it, IT checked the SOC 2 report, Finance approved the annual plan and the CEO signed. The deal closed in 12 days.</div>
+  </div>
+<figure class="diagram"><h3>👥 Who touches the deal, and in what order</h3><div class="dscroll"><svg viewBox="0 0 840 430" role="img" aria-label="Buying committee: seven roles around the Bright Pixel deal, numbered in the order they got involved" style="min-width:620px;max-width:940px;margin:0 auto"><title>Buying committee: seven roles around the Bright Pixel deal, numbered in the order they got involved</title><path d="M420 215 L420 50" class="ln dash nohead"/><path d="M420 215 L670 112" class="ln dash nohead"/><path d="M420 215 L732 252" class="ln dash nohead"/><path d="M420 215 L559 364" class="ln dash nohead"/><path d="M420 215 L281 364" class="ln dash nohead"/><path d="M420 215 L108 252" class="ln dash nohead"/><path d="M420 215 L170 112" class="ln dash nohead"/><rect x="330" y="181" width="180" height="68" rx="34" class="nb"/><text x="420.0" y="211.0" text-anchor="middle" class="tb">Bright Pixel deal</text><text x="420.0" y="225.0" text-anchor="middle" class="tm">$7,250 · closed in 12 days</text><rect x="335" y="23" width="170" height="54" rx="10" class="na"/><text x="420.0" y="46.0" text-anchor="middle" class="tb">1 · Champion</text><text x="420.0" y="60.0" text-anchor="middle" class="tm">Head of Ops · webinar</text><rect x="585" y="85" width="170" height="54" rx="10" class="n"/><text x="670.0" y="108.0" text-anchor="middle" class="tb">2 · End users</text><text x="670.0" y="122.0" text-anchor="middle" class="tm">PMs trial (days 3–8)</text><rect x="647" y="225" width="170" height="54" rx="10" class="n"/><text x="732.0" y="248.0" text-anchor="middle" class="tb">3 · Tech evaluator</text><text x="732.0" y="262.0" text-anchor="middle" class="tm">IT checks SOC 2</text><rect x="474" y="337" width="170" height="54" rx="10" class="n"/><text x="559.0" y="360.0" text-anchor="middle" class="tb">4 · Influencer</text><text x="559.0" y="374.0" text-anchor="middle" class="tm">Creative Director</text><rect x="196" y="337" width="170" height="54" rx="10" class="n"/><text x="281.0" y="360.0" text-anchor="middle" class="tb">5 · Financial approver</text><text x="281.0" y="374.0" text-anchor="middle" class="tm">Finance · annual plan</text><rect x="23" y="225" width="170" height="54" rx="10" class="n"/><text x="108.0" y="248.0" text-anchor="middle" class="tb">6 · Gatekeeper</text><text x="108.0" y="262.0" text-anchor="middle" class="tm">Legal · MSA &amp; DPA</text><rect x="85" y="85" width="170" height="54" rx="10" class="nr"/><text x="170.0" y="108.0" text-anchor="middle" class="tb">7 · Economic buyer</text><text x="170.0" y="122.0" text-anchor="middle" class="tm">CEO signs (day 12)</text></svg></div><figcaption>Numbers show the order each role got involved in the Bright Pixel deal. Plan content for every role, not just the champion.</figcaption></figure>
+  <h3 class="sub">🧑‍💼 Buyer personas</h3>
+  <div class="grid" id="personaGrid"></div>
+  <div class="card check" data-group="segment">
+    <h3>✅ Target segment checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Firmographic ICP written and agreed with sales</span></label>
+    <label><input type="checkbox"><span>Demographic and psychographic profiles built from survey data</span></label>
+    <label><input type="checkbox"><span>Intent signals defined and tracked in CRM</span></label>
+    <label><input type="checkbox"><span>Account scoring live, with Tier A/B/C lists</span></label>
+    <label><input type="checkbox"><span>Buying committee mapped, with content for each role</span></label>
+    <label><input type="checkbox"><span>3 personas shared with every team</span></label>
+    <label><input type="checkbox"><span>ICP reviewed every quarter using won/lost data</span></label>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <div class="sec-head"><span class="kicker">Step 4 · Close the loop</span><h2>Giving Inputs to the Product Team</h2></div>
+  <figure class="diagram"><h3>🔁 The feedback loop to product</h3><div class="dscroll"><svg viewBox="0 0 640 390" role="img" aria-label="Feedback loop: collect, centralise, analyse, prioritise, build, close the loop" style="min-width:560px;max-width:716px;margin:0 auto"><title>Feedback loop: collect, centralise, analyse, prioritise, build, close the loop</title><path d="M401.6 83.0 L436.7 95.1" class="ln"/><path d="M524.0 153.0 L524.0 231.0" class="ln"/><path d="M442.4 293.0 L407.3 305.1" class="ln"/><path d="M238.4 307.0 L203.3 294.9" class="ln"/><path d="M116.0 237.0 L116.0 159.0" class="ln"/><path d="M197.6 97.0 L232.7 84.9" class="ln"/><rect x="232" y="27" width="176" height="56" rx="10" class="nb"/><text x="320.0" y="51.0" text-anchor="middle" class="tb">1 · Collect</text><text x="320.0" y="65.0" text-anchor="middle" class="tm">Surveys, calls, tickets</text><rect x="436" y="97" width="176" height="56" rx="10" class="na"/><text x="524.0" y="121.0" text-anchor="middle" class="tb">2 · Centralise</text><text x="524.0" y="135.0" text-anchor="middle" class="tm">One shared feedback hub</text><rect x="436" y="237" width="176" height="56" rx="10" class="nw"/><text x="524.0" y="261.0" text-anchor="middle" class="tb">3 · Analyse</text><text x="524.0" y="275.0" text-anchor="middle" class="tm">Themes · frequency · $ impact</text><rect x="232" y="307" width="176" height="56" rx="10" class="nr"/><text x="320.0" y="331.0" text-anchor="middle" class="tb">4 · Prioritise</text><text x="320.0" y="345.0" text-anchor="middle" class="tm">Monthly review with product</text><rect x="28" y="237" width="176" height="56" rx="10" class="nb"/><text x="116.0" y="261.0" text-anchor="middle" class="tb">5 · Build &amp; ship</text><text x="116.0" y="275.0" text-anchor="middle" class="tm">Added to the roadmap</text><rect x="28" y="97" width="176" height="56" rx="10" class="na"/><text x="116.0" y="121.0" text-anchor="middle" class="tb">6 · Close the loop</text><text x="116.0" y="135.0" text-anchor="middle" class="tm">“You asked, we built it”</text><text x="320" y="191.0" text-anchor="middle" class="tb">Voice of the customer</text><text x="320" y="206.0" text-anchor="middle" class="tm">feeds the product roadmap</text></svg></div><figcaption>Use case: time tracking went round this loop in about 6 weeks, and the “You asked, we built it” email won back 4 of 9 lost deals.</figcaption></figure>
+  <div class="card">
+    <h3>The feedback report template</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Insight</th><th>Evidence</th><th>How often</th><th>Business impact</th><th>Suggested action</th><th>Priority</th></tr>
+      <tr><td>Agencies want time tracking</td><td>Survey Q7 + 14 sales calls</td><td>58% of respondents</td><td>Blocking 9 deals ($48k/yr)</td><td>Add to Growth plan</td><td><span class="tag decision">High</span></td></tr>
+      <tr><td>Setup feels long</td><td>Beta survey + trial data</td><td>41% quit on day 1</td><td>Lower trial-to-paid</td><td>One-click Asana import</td><td><span class="tag decision">High</span></td></tr>
+      <tr><td>Clients want a view-only portal</td><td>Webinar poll + 6 tickets</td><td>32% of attendees</td><td>Upsell opportunity</td><td>Paid add-on</td><td><span class="tag">Medium</span></td></tr>
+      <tr><td>Dark mode requests</td><td>Community Slack</td><td>11 mentions</td><td>Nice to have</td><td>Backlog</td><td><span class="tag loyalty">Low</span></td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>Time tracking shipped in v1.1. A "You asked, we built it" email then won back 4 of the 9 lost deals.</div>
+  </div>
+  <div class="card check" data-group="feedback">
+    <h3>✅ Feedback loop checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>One shared place for all feedback</span></label>
+    <label><input type="checkbox"><span>Sales, support and marketing all log feedback there</span></label>
+    <label><input type="checkbox"><span>Monthly feedback meeting with product</span></label>
+    <label><input type="checkbox"><span>Customers told when their idea is built</span></label>
+    <label><input type="checkbox"><span>At least 5 win/loss interviews per month</span></label>
+  </div>
+</section>
+
+<!-- POSITIONING -->
+<section id="position">
+  <div class="sec-head"><span class="kicker">Step 5 · Find your words</span><h2>Positioning & Messaging</h2></div>
+  <div class="grid">
+    <div class="card"><span class="tag">PAIN</span><h3>The problem</h3><div class="usecase"><b>Use case</b>"We only find out a project is over budget when the client complains."</div></div>
+    <div class="card"><span class="tag">WHY US</span><h3>Value proposition</h3><div class="usecase"><b>Use case</b>"TaskPilot warns you 2 weeks before a project goes off track."</div></div>
+    <div class="card"><span class="tag">PROOF</span><h3>Reasons to believe</h3><div class="usecase"><b>Use case</b>"Beta agencies cut project overruns by 31% in 60 days."</div></div>
+    <div class="card"><span class="tag">PER PERSONA</span><h3>Tailored messages</h3><div class="usecase"><b>Use case</b>Owner: "Protect your margins." Ops: "End the firefighting." PM: "Know what to do next."</div></div>
+  </div>
+  <div class="card">
+    <h3>Your one-paragraph message</h3>
+    <p style="font-size:1.05rem;background:var(--surface2);padding:16px;border-radius:12px;margin:10px 0 0">"For <b>[who]</b> who struggle with <b>[problem]</b>, <b>[product]</b> is a <b>[category]</b> that <b>[key benefit]</b>. Unlike <b>[alternative]</b>, we <b>[difference]</b>."</p>
+    <div class="usecase"><b>Use case</b>"For agency leaders who keep losing money on late projects, TaskPilot is an AI project manager that spots trouble two weeks early. Unlike Asana or spreadsheets, it tells you what will go wrong, not just what already did."</div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section id="kit">
+  <div class="sec-head"><span class="kicker">Steps 6–7 · Your launch kit</span><h2>Pricing, Features & Data Sheet</h2></div>
+  <div class="card">
+    <h3>💲 Pricing plans</h3>
+    <div class="plans" style="margin-top:18px">
+      <div class="plan"><h3>Starter</h3><div class="amt">$15<small class="muted" style="font-size:.9rem">/user/mo</small></div><p class="muted">Small teams trying it out</p><ul><li>Up to 10 projects</li><li>Risk alerts</li><li>Email support</li></ul><div class="usecase"><b>Use case</b>A 6-person boutique agency (self-serve).</div></div>
+      <div class="plan pop"><span class="badge">Most popular</span><h3>Growth</h3><div class="amt">$29<small class="muted" style="font-size:.9rem">/user/mo</small></div><p class="muted">Growing agencies</p><ul><li>Unlimited projects</li><li>AI forecasts + budget tracking</li><li>HubSpot & Slack integration</li><li>Priority support</li></ul><div class="usecase"><b>Use case</b>A 25-person agency with 30 client projects.</div></div>
+      <div class="plan"><h3>Enterprise</h3><div class="amt">Custom</div><p class="muted">Large & multi-office agencies</p><ul><li>Everything in Growth</li><li>SSO & audit logs</li><li>Client portal</li><li>Dedicated success manager</li></ul><div class="usecase"><b>Use case</b>A 180-person agency group (ABM).</div></div>
+    </div>
+    <div class="card" style="margin-top:18px;background:var(--surface2);box-shadow:none">
+      <h3>🧮 Quick pricing calculator</h3>
+      <div class="calc">
+        <label>Plan<select id="cPlan"><option value="15">Starter · $15</option><option value="29" selected>Growth · $29</option></select></label>
+        <label>Users<input id="cUsers" type="number" min="1" value="25"></label>
+        <label>Billing<select id="cBill"><option value="m">Monthly</option><option value="y" selected>Annual (2 months free)</option></select></label>
+        <div><div class="muted" style="font-size:.82rem">Total</div><div class="out" id="cOut">—</div></div>
+      </div>
+    </div>
+    <div class="tip"><b>Launch offer ideas:</b> "Founding customer" price locked for life, 20% off the first 3 months, or an extra free month on annual plans. Always add a deadline.</div>
+  </div>
+  <div class="card">
+    <h3>⭐ Features → Benefits → Use case</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Feature</th><th>Benefit</th><th>Persona</th><th>Use case</th></tr>
+      <tr><td>AI risk forecast</td><td>Fix problems before clients notice</td><td>Ops Omar</td><td>Flags on day 10 that a project will miss its deadline by 4 days</td></tr>
+      <tr><td>Budget burn tracker</td><td>Stop losing money on projects</td><td>Owner Olivia</td><td>Shows 80% of budget used at 50% done</td></tr>
+      <tr><td>Smart resource planner</td><td>No more overworked designers</td><td>Ops Omar</td><td>Moves tasks from a fully booked designer</td></tr>
+      <tr><td>HubSpot & Slack integration</td><td>Works with existing tools</td><td>PM Priya</td><td>New HubSpot deal creates a project</td></tr>
+      <tr><td>Client portal</td><td>Fewer "any update?" emails</td><td>PM Priya</td><td>Clients see live progress</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>📄 Data sheet (1-page template)</h3>
+    <div class="ds">
+      <p><b>Headline:</b> TaskPilot: Deliver every client project on time and on budget.</p>
+      <p><b>Overview:</b> An AI project manager for agencies that predicts delays and overspend 2 weeks early.</p>
+      <p><b>Who it's for:</b> Marketing & creative agencies with 10–200 staff.</p>
+      <p><b>The challenge:</b> 62% of agency projects run over budget (TaskPilot Agency Survey, 2026).</p>
+      <p><b>Key features:</b> Risk forecast · Budget tracker · Resource planner · Integrations · Client portal</p>
+      <p><b>How it works:</b> 1. Connect your tools → 2. TaskPilot learns your projects → 3. Get early warnings</p>
+      <p><b>Proof:</b> "We cut overruns by 31% in two months." (Ops Director, Bright Pixel Agency)</p>
+      <p><b>Specs:</b> Web, iOS, Android · SOC 2 Type II · GDPR · 99.9% uptime · 24/5 support</p>
+      <p><b>Pricing:</b> From $15/user/month · 14-day free trial</p>
+      <p style="margin-bottom:0"><b>Call to action:</b> Start free at taskpilot.example · Book a demo</p>
+    </div>
+    <div class="usecase"><b>Use case</b>Sales sends it after every first call, and the website offers it as a gated download. It brought 210 downloads in launch month.</div>
+  </div>
+</section>
+
+<!-- MARTECH -->
+<section id="martech">
+  <div class="sec-head"><span class="kicker">Step 8 · The engine room</span><h2>Martech Stack & Check</h2></div>
+  <div class="card table-wrap">
+    <table>
+      <tr><th>Job</th><th>Example tools</th><th>Use case</th></tr>
+      <tr><td>CRM</td><td>Salesforce, HubSpot, Zoho</td><td>Leads, account scores, deals</td></tr>
+      <tr><td>Marketing automation</td><td>HubSpot, Marketo, Eloqua, Mailchimp</td><td>Persona nurture tracks, lead scoring</td></tr>
+      <tr><td>Data enrichment & intent</td><td>Apollo, ZoomInfo, Clearbit, 6sense, Bombora</td><td>Fills company data; flags "Asana alternative" research</td></tr>
+      <tr><td>Surveys</td><td>Typeform, SurveyMonkey, Google Forms</td><td>Market survey and NPS</td></tr>
+      <tr><td>Webinars & events</td><td>Zoom Webinars, ON24, Livestorm, Eventbrite</td><td>Registrants sync to CRM</td></tr>
+      <tr><td>PR & social listening</td><td>Cision, Muck Rack, Brand24</td><td>Media list, mention tracking on launch day</td></tr>
+      <tr><td>Analytics & reporting</td><td>Google Analytics 4, Looker Studio, Power BI</td><td>Launch-day live dashboard</td></tr>
+      <tr><td>SEO / AEO / GEO</td><td>Search Console, Semrush, Ahrefs</td><td>Rankings and AI mentions</td></tr>
+      <tr><td>Ads</td><td>Google, LinkedIn, Meta Ads</td><td>Paid search, social, retargeting</td></tr>
+      <tr><td>Billing & invoicing</td><td>Stripe, Chargebee, QuickBooks</td><td>Invoice when a deal closes</td></tr>
+    </table>
+  </div>
+  <div class="card check" data-group="martech">
+    <h3>✅ Pre-launch martech checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Website forms create leads in the CRM (test with a fake lead)</span></label>
+    <label><input type="checkbox"><span>Enrichment fills ICP fields</span></label>
+    <label><input type="checkbox"><span>Account score and tier fields in CRM</span></label>
+    <label><input type="checkbox"><span>UTM links on every campaign link</span></label>
+    <label><input type="checkbox"><span>Analytics conversions set: sign-up, demo, trial, purchase</span></label>
+    <label><input type="checkbox"><span>Ad pixels installed</span></label>
+    <label><input type="checkbox"><span>Email domain authenticated (SPF, DKIM, DMARC)</span></label>
+    <label><input type="checkbox"><span>Nurture flows tested end to end</span></label>
+    <label><input type="checkbox"><span>CRM connected to billing</span></label>
+    <label><input type="checkbox"><span>Cookie consent and privacy policy updated</span></label>
+  </div>
+</section>
+
+<!-- ===== NEW: LAUNCH STRATEGY ===== -->
+<section id="strategy">
+  <div class="sec-head"><span class="kicker">Launch · Strategist analysis</span><h2>Launch Strategy & Go-to-Market</h2><p>Before you pick campaigns, decide <i>what kind</i> of launch this is and <i>how</i> customers will buy.</p></div>
+
+  <div class="card">
+    <h3>🔍 Gap analysis: what a complete launch needs</h3>
+    <p class="muted" style="margin-top:0">Webinars and nurture help you convert, but a full launch also needs these plays. Each one has its own section in the Launch menu.</p>
+    <div class="grid" id="gapGrid" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h3>🏷️ Launch tiers: match the effort to the news</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Tier</th><th>When to use it</th><th>What you do</th><th>Budget & time</th><th>TaskPilot example</th></tr>
+      <tr class="hl"><td><b>Tier 1 · Major launch</b></td><td>New product, new market, big pricing change</td><td>All channels: PR, event, paid, webinar, partners, community</td><td>High · 10–12 weeks</td><td>TaskPilot v1.0 launch</td></tr>
+      <tr><td><b>Tier 2 · Feature launch</b></td><td>Important new feature or integration</td><td>Email, blog, in-app message, social, sales update, small webinar</td><td>Medium · 3–4 weeks</td><td>Time tracking in v1.1</td></tr>
+      <tr><td><b>Tier 3 · Minor update</b></td><td>Small improvements, fixes</td><td>Release notes, in-app tooltip, changelog</td><td>Low · 1 week</td><td>Dark mode</td></tr>
+    </table></div>
+  </div>
+
+<figure class="diagram"><h3>🌳 Which launch tier is this?</h3><div class="dscroll"><svg viewBox="0 0 960 410" role="img" aria-label="Decision tree for choosing a launch tier" style="min-width:680px;max-width:1075px;margin:0 auto"><title>Decision tree for choosing a launch tier</title><rect x="15" y="150" width="130" height="60" rx="10" class="n"/><text x="80.0" y="176.0" text-anchor="middle" class="tb">New release</text><text x="80.0" y="190.0" text-anchor="middle" class="tm">ready to ship</text><polygon points="300.0,120 415,180.0 300.0,240 185,180.0" class="dec"/><text x="300.0" y="175.5" text-anchor="middle" class="tb">New product, new market</text><text x="300.0" y="189.5" text-anchor="middle" class="tm">or big pricing change?</text><rect x="480" y="25" width="230" height="72" rx="10" class="nr"/><text x="595.0" y="50.0" text-anchor="middle" class="tb">Tier 1 · Major launch</text><text x="595.0" y="64.0" text-anchor="middle" class="tm">All channels · 10–12 weeks</text><text x="595.0" y="78.0" text-anchor="middle" class="tm">e.g. TaskPilot v1.0</text><polygon points="575.0,175 690,235.0 575.0,295 460,235.0" class="dec"/><text x="575.0" y="230.5" text-anchor="middle" class="tb">Key feature or integration</text><text x="575.0" y="244.5" text-anchor="middle" class="tm">that changes buying or use?</text><rect x="745" y="199" width="200" height="72" rx="10" class="nw"/><text x="845.0" y="224.0" text-anchor="middle" class="tb">Tier 2 · Feature launch</text><text x="845.0" y="238.0" text-anchor="middle" class="tm">Email, blog, in-app · 3–4 wks</text><text x="845.0" y="252.0" text-anchor="middle" class="tm">e.g. Time tracking (v1.1)</text><rect x="475" y="330" width="200" height="66" rx="10" class="na"/><text x="575.0" y="352.0" text-anchor="middle" class="tb">Tier 3 · Minor update</text><text x="575.0" y="366.0" text-anchor="middle" class="tm">Release notes · 1 week</text><text x="575.0" y="380.0" text-anchor="middle" class="tm">e.g. Dark mode</text><path d="M145 180 L181 180" class="ln"/><path d="M300 120 L300 61 L476 61" class="ln"/><text x="322" y="92" class="lbl" text-anchor="middle">Yes</text><path d="M415 180 L440 180 L440 235 L456 235" class="ln"/><text x="430" y="172" class="lbl" text-anchor="middle">No</text><path d="M690 235 L741 235" class="ln"/><text x="715" y="227" class="lbl" text-anchor="middle">Yes</text><path d="M575 295 L575 326" class="ln"/><text x="592" y="315" class="lbl" text-anchor="middle">No</text></svg></div><figcaption>Ask two questions to pick the tier, then match budget and effort to it.</figcaption></figure>
+  <div class="card">
+    <h3>🚀 Launch types: how you release it</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Type</th><th>What it means</th><th>Good for</th><th>Risk</th></tr>
+      <tr><td><b>Closed beta</b></td><td>Small, invited group tests it privately</td><td>Finding bugs, collecting testimonials</td><td>Low</td></tr>
+      <tr><td><b>Soft launch / early access</b></td><td>Quietly open to the waitlist</td><td>Testing pricing, onboarding and support load</td><td>Low</td></tr>
+      <tr><td><b>Hard launch</b></td><td>Big public announcement on one day</td><td>Maximum attention and press</td><td>High (everything must work)</td></tr>
+      <tr><td><b>Phased / regional rollout</b></td><td>Launch market by market</td><td>Different languages, laws or sales teams</td><td>Medium</td></tr>
+      <tr><td><b>Relaunch</b></td><td>Re-introduce an existing product with a new story</td><td>A rebrand or major change of direction</td><td>Medium</td></tr>
+    </table></div>
+    <div class="strat"><b>Strategist recommendation for TaskPilot</b>Use all four in sequence: <b>closed beta</b> with 15 agencies (weeks 1–4), then a <b>soft launch</b> to the 1,200 waitlist (week 5–6), then a <b>hard launch</b> on Tuesday, April 13, 2027 (week 7), then a <b>phased</b> push into the EU in month 3. Each step lowers the risk of the next.</div>
+  </div>
+
+  <figure class="diagram"><h3>🪜 The TaskPilot release sequence</h3>
+    <div class="flow">
+      <div class="fn c1"><b>1 · Closed beta</b><small>Weeks 1–4 · 15 invited agencies</small><small>Goal: bugs fixed, testimonials</small></div><div class="fa">→</div>
+      <div class="fn c2"><b>2 · Soft launch</b><small>Weeks 5–6 · 1,200 waitlist</small><small>Goal: test pricing & onboarding</small></div><div class="fa">→</div>
+      <div class="fn c4"><b>3 · Hard launch</b><small>Week 7 · Tue, April 13, 2027</small><small>Goal: maximum attention</small></div><div class="fa">→</div>
+      <div class="fn c3"><b>4 · Phased EU rollout</b><small>Month 3 · EU languages & VAT</small><small>Goal: new market</small></div>
+    </div>
+    <figcaption>Each stage lowers the risk of the next one: problems found in the beta never reach the press.</figcaption></figure>
+  <div class="card">
+    <h3>🧭 Go-to-market (GTM) motion: how customers buy</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Motion</th><th>How it works</th><th>Best when</th><th>Main KPI</th></tr>
+      <tr><td><b>Product-led (PLG)</b></td><td>Users sign up, try and buy on their own</td><td>Low price, easy setup</td><td>Trial-to-paid rate</td></tr>
+      <tr><td><b>Sales-led</b></td><td>Sales team runs demos and closes deals</td><td>High price, complex buying committee</td><td>Win rate, pipeline</td></tr>
+      <tr class="hl"><td><b>Hybrid (product-led sales)</b></td><td>Self-serve for small buyers; sales steps in when signals are strong</td><td>Mixed customer sizes</td><td>Product-qualified leads (PQLs)</td></tr>
+      <tr><td><b>Partner-led</b></td><td>Partners, resellers or marketplaces sell for you</td><td>Partners already own your buyers</td><td>Partner-sourced revenue</td></tr>
+    </table></div>
+    <div class="strat"><b>Strategist recommendation for TaskPilot</b>Use a <b>hybrid</b> motion. Starter is fully self-serve. Growth is trial-first, and sales calls a team once 5+ users join or someone visits pricing. Enterprise is sales-led with ABM. HubSpot Marketplace adds a partner-led lane.</div>
+  </div>
+
+<figure class="diagram"><h3>🧭 Hybrid GTM: how each buyer gets routed</h3><div class="dscroll"><svg viewBox="0 0 950 352" role="img" aria-label="Hybrid go-to-market routing by company size" style="min-width:680px;max-width:1064px;margin:0 auto"><title>Hybrid go-to-market routing by company size</title><rect x="10" y="135" width="140" height="64" rx="10" class="n"/><text x="80.0" y="163.0" text-anchor="middle" class="tb">New sign-up</text><text x="80.0" y="177.0" text-anchor="middle" class="tm">or inbound lead</text><polygon points="285.0,112 385,167.0 285.0,222 185,167.0" class="dec"/><text x="285.0" y="162.5" text-anchor="middle" class="tb">Company size</text><text x="285.0" y="176.5" text-anchor="middle" class="tm">and plan?</text><rect x="460" y="20" width="210" height="64" rx="10" class="na"/><text x="565.0" y="48.0" text-anchor="middle" class="tb">Self-serve (Starter)</text><text x="565.0" y="62.0" text-anchor="middle" class="tm">Trial → checkout</text><rect x="735" y="20" width="200" height="64" rx="10" class="na"/><text x="835.0" y="48.0" text-anchor="middle" class="tb">Buys by card</text><text x="835.0" y="62.0" text-anchor="middle" class="tm">No sales touch</text><rect x="460" y="135" width="210" height="64" rx="10" class="nb"/><text x="565.0" y="163.0" text-anchor="middle" class="tb">Trial-first (Growth)</text><text x="565.0" y="177.0" text-anchor="middle" class="tm">PQL: 5+ users or pricing visit</text><rect x="735" y="135" width="200" height="64" rx="10" class="nb"/><text x="835.0" y="163.0" text-anchor="middle" class="tb">Sales-assisted close</text><text x="835.0" y="177.0" text-anchor="middle" class="tm">SDR call within 24 h</text><rect x="460" y="250" width="210" height="64" rx="10" class="nw"/><text x="565.0" y="278.0" text-anchor="middle" class="tb">Sales-led + ABM</text><text x="565.0" y="292.0" text-anchor="middle" class="tm">Enterprise · 200+ staff</text><rect x="735" y="250" width="200" height="64" rx="10" class="nw"/><text x="835.0" y="278.0" text-anchor="middle" class="tb">AE demo → proposal</text><text x="835.0" y="292.0" text-anchor="middle" class="tm">Qualify with MEDDIC</text><path d="M150 167 L181 167" class="ln"/><path d="M285 112 L285 52 L456 52" class="ln"/><text x="372" y="44" class="lbl" text-anchor="middle">Under 10 staff</text><path d="M385 167 L456 167" class="ln"/><text x="420" y="159" class="lbl" text-anchor="middle">10–200 staff</text><path d="M285 222 L285 282 L456 282" class="ln"/><text x="372" y="274" class="lbl" text-anchor="middle">200+ / multi-office</text><path d="M670.0 52.0 L731.0 52.0" class="ln"/><path d="M670.0 167.0 L731.0 167.0" class="ln"/><path d="M670.0 282.0 L731.0 282.0" class="ln"/><text x="480" y="340" text-anchor="middle" class="tm">Partner lane: HubSpot Marketplace installs follow the Growth path, with partner-sourced tracking.</text></svg></div><figcaption>One front door, three lanes. Product signals decide when sales steps in.</figcaption></figure>
+  <div class="card">
+    <h3>🗺️ Launch messaging matrix</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Audience</th><th>Main message</th><th>Top channels</th><th>Call to action</th></tr>
+      <tr><td>Owner Olivia</td><td>"Protect your margins: catch overspend 2 weeks early."</td><td>LinkedIn, PR, launch event, ABM</td><td>See the ROI calculator</td></tr>
+      <tr><td>Ops Omar</td><td>"End the firefighting."</td><td>Webinar, Slack communities, G2</td><td>Book a demo</td></tr>
+      <tr><td>PM Priya</td><td>"Set up in 10 minutes. Know what to do next."</td><td>Product Hunt, YouTube, Reddit</td><td>Start free trial</td></tr>
+      <tr><td>Press & analysts</td><td>"62% of agency projects run over budget. AI can fix it."</td><td>Embargoed briefings, newswire</td><td>Interview the founder</td></tr>
+      <tr><td>Existing / beta users</td><td>"You helped build it. Here's your founding price."</td><td>Email, in-app, customer call</td><td>Upgrade now</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <div class="sec-head"><span class="kicker">Launch</span><h2>Launch Timeline & Budget</h2></div>
+  <figure class="diagram"><h3>📊 12-week launch plan (Gantt)</h3><div class="dscroll"><svg viewBox="0 0 952 438" role="img" aria-label="Twelve-week launch Gantt chart, from March 1 to May 21, 2027" style="min-width:680px;max-width:1066px;margin:0 auto"><title>Twelve-week launch Gantt chart, from March 1 to May 21, 2027</title><rect x="210" y="40" width="61" height="366" class="gcol"/><text x="240.5" y="18" text-anchor="middle" class="tb">W1</text><text x="240.5" y="33" text-anchor="middle" class="tm">Mar 1</text><rect x="271" y="40" width="61" height="366" class="gcol2"/><text x="301.5" y="18" text-anchor="middle" class="tb">W2</text><text x="301.5" y="33" text-anchor="middle" class="tm">Mar 8</text><rect x="332" y="40" width="61" height="366" class="gcol"/><text x="362.5" y="18" text-anchor="middle" class="tb">W3</text><text x="362.5" y="33" text-anchor="middle" class="tm">Mar 15</text><rect x="393" y="40" width="61" height="366" class="gcol2"/><text x="423.5" y="18" text-anchor="middle" class="tb">W4</text><text x="423.5" y="33" text-anchor="middle" class="tm">Mar 22</text><rect x="454" y="40" width="61" height="366" class="gcol"/><text x="484.5" y="18" text-anchor="middle" class="tb">W5</text><text x="484.5" y="33" text-anchor="middle" class="tm">Mar 29</text><rect x="515" y="40" width="61" height="366" class="gcol2"/><text x="545.5" y="18" text-anchor="middle" class="tb">W6</text><text x="545.5" y="33" text-anchor="middle" class="tm">Apr 5</text><rect x="576" y="40" width="61" height="366" class="gcol"/><text x="606.5" y="18" text-anchor="middle" class="tb">W7</text><text x="606.5" y="33" text-anchor="middle" class="tm">Apr 12</text><rect x="637" y="40" width="61" height="366" class="gcol2"/><text x="667.5" y="18" text-anchor="middle" class="tb">W8</text><text x="667.5" y="33" text-anchor="middle" class="tm">Apr 19</text><rect x="698" y="40" width="61" height="366" class="gcol"/><text x="728.5" y="18" text-anchor="middle" class="tb">W9</text><text x="728.5" y="33" text-anchor="middle" class="tm">Apr 26</text><rect x="759" y="40" width="61" height="366" class="gcol2"/><text x="789.5" y="18" text-anchor="middle" class="tb">W10</text><text x="789.5" y="33" text-anchor="middle" class="tm">May 3</text><rect x="820" y="40" width="61" height="366" class="gcol"/><text x="850.5" y="18" text-anchor="middle" class="tb">W11</text><text x="850.5" y="33" text-anchor="middle" class="tm">May 10</text><rect x="881" y="40" width="61" height="366" class="gcol2"/><text x="911.5" y="18" text-anchor="middle" class="tb">W12</text><text x="911.5" y="33" text-anchor="middle" class="tm">May 17</text><text x="200" y="65" text-anchor="end" class="tl">Research &amp; build</text><rect x="213" y="46" width="177" height="26" rx="7" class="gb"/><text x="200" y="101" text-anchor="end" class="tl">Closed beta (15 agencies)</text><rect x="213" y="82" width="238" height="26" rx="7" class="ga"/><text x="200" y="137" text-anchor="end" class="tl">Pre-launch buzz + soft launch</text><rect x="396" y="118" width="177" height="26" rx="7" class="gw"/><text x="200" y="173" text-anchor="end" class="tl">Internal launch &amp; enablement</text><rect x="457" y="154" width="116" height="26" rx="7" class="gw"/><text x="200" y="209" text-anchor="end" class="tl">Paid · pre-launch wave (20%)</text><rect x="396" y="190" width="177" height="26" rx="7" class="gp"/><text x="200" y="245" text-anchor="end" class="tl">Hard launch week</text><rect x="579" y="226" width="55" height="26" rx="7" class="gr"/><text x="200" y="281" text-anchor="end" class="tl">Paid · launch wave (40%)</text><rect x="579" y="262" width="116" height="26" rx="7" class="gp"/><text x="200" y="317" text-anchor="end" class="tl">Nurture, ABM, retargeting</text><rect x="640" y="298" width="177" height="26" rx="7" class="gb"/><text x="200" y="353" text-anchor="end" class="tl">Paid · sustain wave (40%)</text><rect x="701" y="334" width="238" height="26" rx="7" class="gp"/><text x="200" y="389" text-anchor="end" class="tl">Review, report &amp; grow</text><rect x="823" y="370" width="116" height="26" rx="7" class="ga"/><path d="M576 40 L576 410" class="ln dash nohead launchline"/><text x="580" y="426" class="lbl">◆ Go/No-Go Mon Apr 12 · Launch Tue Apr 13, 2027</text></svg></div><figcaption>Weeks start on Mondays. Purple bars are the three paid waves from the $18k paid budget (20 / 40 / 40).</figcaption></figure>
+  <div class="card table-wrap">
+    <table>
+      <tr><th>When</th><th>Phase</th><th>What happens</th><th>Use case</th></tr>
+      <tr><td>Weeks 1–3</td><td>Research & build</td><td>Surveys, ICP, personas, positioning, pricing, launch kit, martech</td><td>240 survey answers; ICP and personas signed off</td></tr>
+      <tr><td>Weeks 1–4</td><td>Closed beta</td><td>15 invited agencies use the product</td><td>15 testimonials, 1 case study, 22 bugs fixed</td></tr>
+      <tr><td>Weeks 4–6</td><td>Pre-launch buzz + soft launch</td><td>Teasers, waitlist access, internal launch, press briefings under embargo</td><td>1,200 waitlist; 6 journalists briefed</td></tr>
+      <tr><td>Week 7</td><td>Hard launch week</td><td>Runbook, PR, Product Hunt, event, webinar, ads, partners</td><td>340 trials on day one</td></tr>
+      <tr><td>Weeks 8–10</td><td>Momentum</td><td>Nurture, retargeting, ABM, case studies</td><td>Webinar replay drives 90 demos</td></tr>
+      <tr><td>Weeks 11–12</td><td>Review & grow</td><td>Metrics report, 30-60-90 plan, feedback to product</td><td>Cut TikTok, doubled LinkedIn, launched referrals</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>💰 Suggested budget split ($60,000 example)</h3>
+    <div id="budget"></div>
+    <div class="usecase"><b>Use case</b>The $6k backup paid for an extra conference booth when demand spiked in week 9.</div>
+  </div>
+</section>
+
+<!-- ===== NEW: RUNBOOK ===== -->
+<section id="runbook">
+  <div class="sec-head"><span class="kicker">Launch · Execution</span><h2>Launch Week & Launch Day Runbook</h2><p>Most launches fail on execution, not on ideas. Plan launch week by day and launch day by hour.</p></div>
+  <div class="card">
+    <h3>📅 Launch week (April 12–16, 2027)</h3>
+    <div class="week" style="margin-top:10px">
+      <div class="day"><b>Mon · Apr 12</b><ul><li>Go/No-Go meeting 3 pm</li><li>Final QA of site, pricing, billing</li><li>Teaser: "Tomorrow."</li><li>Employee launch kit sent</li></ul></div>
+      <div class="day big"><b>Tue · Apr 13 · LAUNCH</b><ul><li>Product Hunt live</li><li>Press embargo lifts</li><li>Launch email & social</li><li>Ads on · Launch event</li></ul></div>
+      <div class="day"><b>Wed · Apr 14</b><ul><li>Launch webinar</li><li>Partner co-announcements</li><li>Sales outreach to Tier A</li></ul></div>
+      <div class="day"><b>Thu · Apr 15</b><ul><li>Customer story blog + video</li><li>Reddit / community AMA</li><li>Retargeting starts</li></ul></div>
+      <div class="day"><b>Fri · Apr 16</b><ul><li>Week-1 results to team</li><li>Thank-you posts</li><li>Plan week 2 fixes</li></ul></div>
+    </div>
+    <div class="tip"><b>Why Tuesday?</b> Monday is busy with inboxes and meetings, and Friday attention is low. Tuesday to Thursday usually works best for B2B announcements.</div>
+  </div>
+  <div class="card">
+    <h3>⏱️ Launch day hour by hour (Eastern Time)</h3>
+    <div class="run" id="runList" style="margin-top:12px"></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🛡️ The launch "war room"</h3>
+      <p>A live Slack channel and video room open all day, with one owner per area:</p>
+      <div class="table-wrap"><table>
+        <tr><th>Area</th><th>Owner</th><th>Watches</th></tr>
+        <tr><td>Launch captain</td><td>Head of Marketing</td><td>Overall timeline, decisions</td></tr>
+        <tr><td>Website & product</td><td>Engineering lead</td><td>Uptime, sign-up errors</td></tr>
+        <tr><td>Billing</td><td>Finance / RevOps</td><td>Payments, invoices</td></tr>
+        <tr><td>Social & community</td><td>Community manager</td><td>Product Hunt comments, mentions</td></tr>
+        <tr><td>Press</td><td>PR lead</td><td>Coverage, journalist questions</td></tr>
+        <tr><td>Sales & support</td><td>Sales & support leads</td><td>Inbound demos, tickets</td></tr>
+      </table></div>
+    </div>
+    <div class="card check" data-group="runbook">
+      <h3>✅ Runbook checklist</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>Every task has an owner and a time</span></label>
+      <label><input type="checkbox"><span>All emails, posts and ads scheduled the day before</span></label>
+      <label><input type="checkbox"><span>War room channel and backup contacts shared</span></label>
+      <label><input type="checkbox"><span>Live dashboard ready (sign-ups, trials, uptime, mentions)</span></label>
+      <label><input type="checkbox"><span>Pre-written replies for common questions</span></label>
+      <label><input type="checkbox"><span>Rollback plan for site or pricing problems</span></label>
+      <div class="usecase"><b>Use case</b>At 10:40 am the sign-up form broke on Safari. The war room spotted it from the dashboard and engineering fixed it in 18 minutes, before most US traffic arrived.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW: INTERNAL ===== -->
+<section id="internal">
+  <div class="sec-head"><span class="kicker">Launch · Inside out</span><h2>Internal Launch & Enablement</h2><p>Your employees should never learn about the launch from a customer. Launch inside first, about 2 weeks before the public launch.</p></div>
+  <div class="card">
+    <div class="table-wrap"><table>
+      <tr><th>Team</th><th>What they need</th><th>Format</th><th>When</th></tr>
+      <tr><td><b>Sales & SDRs</b></td><td>Pitch deck, demo script, battle cards, pricing rules, objection guide, persona cheat sheet</td><td>2 training sessions + certification quiz + role-play</td><td>T-14 days</td></tr>
+      <tr><td><b>Customer support</b></td><td>Product FAQ, known issues, help articles, escalation path</td><td>Hands-on session + help center ready</td><td>T-10 days</td></tr>
+      <tr><td><b>Customer success</b></td><td>Onboarding playbook, upgrade offer for existing customers</td><td>Workshop</td><td>T-10 days</td></tr>
+      <tr><td><b>Leadership</b></td><td>Launch goals, key messages, press talking points</td><td>Briefing + media training</td><td>T-14 days</td></tr>
+      <tr><td><b>All employees</b></td><td>Why it matters, 1-line pitch, ready-to-share social posts</td><td>All-hands + "employee launch kit"</td><td>T-7 days</td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>TaskPilot ran a "Sales Certification" quiz. Reps needed 80% to get launch leads. A launch-month bonus (an extra $200 per Growth deal closed) helped close 160 deals in 90 days.</div>
+  </div>
+  <div class="card check" data-group="internal">
+    <h3>✅ Internal launch checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Internal launch announcement and all-hands done</span></label>
+    <label><input type="checkbox"><span>Sales trained, certified and role-played</span></label>
+    <label><input type="checkbox"><span>Support has FAQ, help articles and escalation path</span></label>
+    <label><input type="checkbox"><span>Employee launch kit with ready-to-post social copy</span></label>
+    <label><input type="checkbox"><span>Spokespeople media-trained</span></label>
+    <label><input type="checkbox"><span>Internal Slack channel #launch for questions</span></label>
+  </div>
+</section>
+
+<!-- ===== NEW: PAID ===== -->
+<section id="paid">
+  <div class="sec-head"><span class="kicker">Launch · Amplify</span><h2>Paid Media Launch Plan</h2><p>Paid media adds reach to your launch. Spend in three waves, not all at once.</p></div>
+  <div class="card">
+    <h3>💸 Three spending waves ($18,000 paid budget)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Wave</th><th>Share</th><th>Goal</th><th>What runs</th></tr>
+      <tr><td><b>Pre-launch</b> (weeks 4–6)</td><td>20% · $3.6k</td><td>Build waitlist + retargeting audiences</td><td>Teaser videos, waitlist ads</td></tr>
+      <tr class="hl"><td><b>Launch</b> (week 7–8)</td><td>40% · $7.2k</td><td>Maximum reach and trials</td><td>Launch video, search ads, webinar promotion</td></tr>
+      <tr><td><b>Sustain</b> (weeks 9–12)</td><td>40% · $7.2k</td><td>Convert and scale winners</td><td>Retargeting, case study ads, comparison ads</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>📺 Channel plan</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Channel</th><th>Budget</th><th>Audience</th><th>Creative</th><th>KPI target</th></tr>
+      <tr><td>LinkedIn prospecting</td><td>$7.5k</td><td>Agency Owners, Heads of Ops, 25–200 staff</td><td>15-sec video, carousel of survey stats</td><td>CPL under $35</td></tr>
+      <tr><td>LinkedIn retargeting</td><td>$2.5k</td><td>Site visitors, video viewers</td><td>Case study, "founding price ends Friday"</td><td>Demo rate 5%+</td></tr>
+      <tr><td>Google Search</td><td>$4.5k</td><td>"agency project management software", "Asana alternative"</td><td>Text ads → comparison page</td><td>CPL under $45</td></tr>
+      <tr><td>Google display retargeting</td><td>$1.5k</td><td>Pricing-page visitors</td><td>Offer banners</td><td>Trial conversion 3%+</td></tr>
+      <tr><td>TikTok test</td><td>$2k</td><td>Young PMs (Priya)</td><td>Creator-style demo</td><td>Test only. Stop if CPL is over $80</td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>The TikTok test reached a CPL of $143, so it was stopped on day 10 as planned. That money moved to LinkedIn retargeting, which booked demos at a 6.2% rate.</div>
+    <div class="tip"><b>Mentor tip:</b> Set a "kill rule" for every test before it starts. It removes emotion from the decision.</div>
+  </div>
+</section>
+
+<!-- ===== NEW: PR ===== -->
+<section id="pr">
+  <div class="sec-head"><span class="kicker">Launch · Credibility</span><h2>PR, Analyst Relations & Awards</h2><p>Ads buy attention. Press coverage, analyst opinions and awards earn trust.</p></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>📰 Press kit contents</h3>
+      <ul style="padding-left:18px;margin:6px 0">
+        <li>Press release (who, what, why now, quote, availability, price)</li>
+        <li>Founder bio and photos</li>
+        <li>Product screenshots and 90-sec demo video</li>
+        <li>Survey report with headline stats</li>
+        <li>Customer quote and contact for interviews</li>
+        <li>Logo pack and brand guidelines</li>
+        <li>Media contact details</li>
+      </ul>
+      <div class="usecase"><b>Use case</b>The "62% of agency projects run over budget" survey stat was the headline hook. Journalists covered the data first and the product second.</div>
+    </div>
+    <div class="card">
+      <h3>🗞️ Media tiers & embargo</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Tier</th><th>Who</th><th>Approach</th></tr>
+        <tr><td>Tier 1</td><td>Top trade and business press</td><td>Exclusive or embargoed briefing, T-10 days</td></tr>
+        <tr><td>Tier 2</td><td>Marketing & agency blogs, newsletters</td><td>Embargoed press kit, T-5 days</td></tr>
+        <tr><td>Tier 3</td><td>Podcasts, niche sites, local press</td><td>Launch-day release + interview offers</td></tr>
+      </table></div>
+      <p class="muted" style="font-size:.88rem">An <b>embargo</b> means a journalist gets the news early and agrees not to publish before a set time, here 7:00 am ET on launch day.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🔬 Analyst relations & review sites</h3>
+      <p>Analysts (Gartner, Forrester, IDC) and review sites (G2, Capterra) shape what buyers shortlist.</p>
+      <ul style="padding-left:18px;margin:6px 0">
+        <li>Brief relevant analysts 2–4 weeks before launch</li>
+        <li>Launch with 20+ G2 reviews from beta users</li>
+        <li>Apply for G2 category badges each quarter</li>
+      </ul>
+      <div class="usecase"><b>Use case</b>15 beta agencies left G2 reviews before launch, so TaskPilot appeared with 4.8 stars on day one. That made the product easier for buyers and AI tools to trust.</div>
+    </div>
+    <div class="card check" data-group="pr">
+      <h3>✅ PR & awards checklist</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>Press kit and release approved</span></label>
+      <label><input type="checkbox"><span>Media list built by tier</span></label>
+      <label><input type="checkbox"><span>Embargo time agreed and shared</span></label>
+      <label><input type="checkbox"><span>Spokespeople media-trained</span></label>
+      <label><input type="checkbox"><span>Analyst briefings booked</span></label>
+      <label><input type="checkbox"><span>20+ reviews live on G2 / Capterra</span></label>
+      <label><input type="checkbox"><span>2–3 award entries planned (industry & startup awards)</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW: COMMUNITY ===== -->
+<section id="community">
+  <div class="sec-head"><span class="kicker">Launch · Grassroots</span><h2>Community & Product Hunt Launch</h2><p>Communities give free, trusted attention, but only if you are genuinely helpful and follow their rules.</p></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🐱 Product Hunt plan</h3>
+      <ol style="padding-left:20px;margin:6px 0">
+        <li><b>4 weeks before:</b> create a "coming soon" page and build a supporter list from your waitlist and community.</li>
+        <li><b>1 week before:</b> prepare the gallery (5 images + video), tagline (60 characters), first comment from the maker.</li>
+        <li><b>Launch day, 12:01 am Pacific:</b> go live (Product Hunt days run on Pacific Time).</li>
+        <li><b>All day:</b> reply to every comment within 30 minutes and offer a special deal for Product Hunt users.</li>
+        <li><b>Tell supporters you've launched.</b> Don't ask them for upvotes. That breaks Product Hunt's rules.</li>
+      </ol>
+      <div class="usecase"><b>Use case</b>TaskPilot finished #3 Product of the Day. The "Product Hunt: 3 months 50% off" deal brought 410 trials.</div>
+    </div>
+    <div class="card">
+      <h3>🌐 Other communities</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Community</th><th>Play</th><th>Use case</th></tr>
+        <tr><td>Reddit (r/agency, r/projectmanagement)</td><td>Share the survey report, host an AMA</td><td>AMA "We surveyed 240 agencies" reached 38k views</td></tr>
+        <tr><td>Agency Slack & LinkedIn groups</td><td>Share helpful templates, not ads</td><td>Free "Project Health Checklist" shared in 9 groups</td></tr>
+        <tr><td>Own community (Agency Ops Club)</td><td>Early access, office hours</td><td>Beta users became launch-day supporters</td></tr>
+        <tr><td>Hacker News / Indie Hackers</td><td>"How we built it" story</td><td>Founder post drove 2,100 visits</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="card check" data-group="community">
+    <h3>✅ Community launch checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Read and follow each community's self-promotion rules</span></label>
+    <label><input type="checkbox"><span>Product Hunt page, gallery and maker comment ready</span></label>
+    <label><input type="checkbox"><span>Supporter list notified (no vote asking)</span></label>
+    <label><input type="checkbox"><span>Team assigned to reply to comments all day</span></label>
+    <label><input type="checkbox"><span>Community-only offer with tracking link</span></label>
+  </div>
+</section>
+
+<!-- ===== NEW: PARTNER ===== -->
+<section id="partner">
+  <div class="sec-head"><span class="kicker">Launch · Borrowed reach</span><h2>Partner & Channel Launch</h2><p>Partners already have your buyers' trust. Launch with them, not just next to them.</p></div>
+  <div class="card">
+    <div class="table-wrap"><table>
+      <tr><th>Partner type</th><th>Launch play</th><th>TaskPilot use case</th></tr>
+      <tr><td><b>Integration partners</b></td><td>Co-announcement, joint blog, marketplace listing</td><td>Listed on HubSpot and Slack marketplaces on launch day</td></tr>
+      <tr><td><b>Complementary tools</b></td><td>Co-webinar, bundle offer, newsletter swap</td><td>Invoicing tool partner featured TaskPilot to 20k agency users</td></tr>
+      <tr><td><b>Associations & communities</b></td><td>Member discount, sponsored report</td><td>Agency association members got 25% off</td></tr>
+      <tr><td><b>Consultants & resellers</b></td><td>Referral commission, partner certification</td><td>12 agency consultants earn 20% first-year commission</td></tr>
+      <tr><td><b>Affiliates & creators</b></td><td>Tracked links, launch bonus</td><td>Creators earned $50 per paid sign-up</td></tr>
+    </table></div>
+    <div class="usecase"><b>Use case</b>Partners sourced 14% of launch-quarter revenue at almost no ad cost.</div>
+  </div>
+  <div class="card check" data-group="partner">
+    <h3>✅ Partner launch checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Partner kit: one-pager, demo, logos, ready-made emails and posts</span></label>
+    <label><input type="checkbox"><span>Marketplace listings approved before launch day</span></label>
+    <label><input type="checkbox"><span>Co-announcement timing agreed</span></label>
+    <label><input type="checkbox"><span>Referral tracking and commission terms signed</span></label>
+    <label><input type="checkbox"><span>Partner leads route into the CRM correctly</span></label>
+  </div>
+</section>
+
+<!-- ===== NEW: CUSTOMER ===== -->
+<section id="customer">
+  <div class="sec-head"><span class="kicker">Launch · Your first fans</span><h2>Customer & Beta Launch</h2><p>Your beta users, waitlist and existing customers should hear first and feel special. They become your proof.</p></div>
+  <div class="grid">
+    <div class="card"><span class="tag">Beta users</span><h3>Turn testers into advocates</h3><p>Thank them publicly, give founding pricing, ask for reviews and quotes.</p><div class="usecase"><b>Use case</b>All 15 beta agencies got "Founding Member" badges and lifetime pricing; 12 gave quotes.</div></div>
+    <div class="card"><span class="tag consideration">Waitlist</span><h3>Early access 48 hours before</h3><p>A private link before the public launch makes them feel like insiders.</p><div class="usecase"><b>Use case</b>Waitlisters got access on Sunday; 260 started trials before launch day.</div></div>
+    <div class="card"><span class="tag decision">Existing customers</span><h3>Upgrade and cross-sell</h3><p>In-app announcement, personal email from CS, upgrade offer.</p><div class="usecase"><b>Use case</b>Beta customers upgraded to Growth at the founding price; 9 added more seats.</div></div>
+    <div class="card"><span class="tag loyalty">Advisory board</span><h3>Customer advisory board</h3><p>5–8 customers meet quarterly to shape the roadmap.</p><div class="usecase"><b>Use case</b>The board voted time tracking as the top v1.1 priority.</div></div>
+  </div>
+  <div class="card check" data-group="customer">
+    <h3>✅ Customer launch checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>Beta users thanked, given founding pricing and asked for reviews</span></label>
+    <label><input type="checkbox"><span>Waitlist early access email scheduled</span></label>
+    <label><input type="checkbox"><span>In-app announcement and help article live</span></label>
+    <label><input type="checkbox"><span>At least 1 case study and 5 quotes ready</span></label>
+    <label><input type="checkbox"><span>Customer advisory board formed</span></label>
+  </div>
+</section>
+
+<!-- ===== NEW: EVENT ===== -->
+<section id="event">
+  <div class="sec-head"><span class="kicker">Launch · The big moment</span><h2>Launch Event</h2><p>An event turns a press release into a moment people remember.</p></div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Format options</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Format</th><th>Best for</th><th>Cost</th></tr>
+        <tr><td>Virtual keynote (30 min, livestream)</td><td>Global reach, recordable</td><td>Low</td></tr>
+        <tr><td>In-person launch breakfast / dinner</td><td>Tier A accounts, press</td><td>Medium</td></tr>
+        <tr><td>Hybrid (live stage + stream)</td><td>Big Tier 1 launches</td><td>High</td></tr>
+        <tr><td>Launch at an industry conference</td><td>Instant crowd of buyers</td><td>Medium–high</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>🎬 "TaskPilot Live" virtual keynote agenda (30 min)</h3>
+      <div class="email"><span class="d">0–3</span><div>Welcome and the "62% over budget" story</div></div>
+      <div class="email"><span class="d">3–12</span><div>Founder unveils TaskPilot with a live demo</div></div>
+      <div class="email"><span class="d">12–20</span><div>Bright Pixel customer story on stage</div></div>
+      <div class="email"><span class="d">20–26</span><div>Live Q&A</div></div>
+      <div class="email" style="border:0"><span class="d">26–30</span><div>Launch offer, roadmap teaser, call to action</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="usecase"><b>Use case</b>"TaskPilot Live" streamed at 1 pm ET on launch day with 1,050 live viewers. The next morning, launch breakfasts in New York and London hosted 30 Tier A agency owners, and 11 became Enterprise or Growth customers.</div>
+    <div class="tip"><b>Mentor tip:</b> Keep a virtual keynote to 30 minutes. Cut the recording into 6–8 short clips for social and ads the same week.</div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns">
+  <div class="sec-head"><span class="kicker">Pick 5–6 that fit</span><h2>All Campaign Types</h2><p>What it is, a TaskPilot use case and a mentor tip for each.</p></div>
+  <div class="toolbar" id="campChips">
+    <button class="chip on" data-f="all">All</button>
+    <button class="chip" data-f="research">Research</button>
+    <button class="chip" data-f="awareness">Awareness</button>
+    <button class="chip" data-f="consideration">Consideration</button>
+    <button class="chip" data-f="decision">Decision</button>
+    <button class="chip" data-f="loyalty">Loyalty</button>
+    <input class="search" id="campSearch" placeholder="Search campaigns, e.g. webinar, ads, referral…">
+  </div>
+  <div class="grid-2" id="campGrid"></div>
+</section>
+
+<!-- SEARCH -->
+<section id="search">
+  <div class="sec-head"><span class="kicker">Get found everywhere</span><h2>SEO · AEO · GEO</h2></div>
+  <div class="card table-wrap">
+    <table>
+      <tr><th></th><th>SEO</th><th>AEO</th><th>GEO</th></tr>
+      <tr><td><b>Stands for</b></td><td>Search Engine Optimisation</td><td>Answer Engine Optimisation</td><td>Generative Engine Optimisation</td></tr>
+      <tr><td><b>Goal</b></td><td>Rank high on Google and Bing</td><td>Be the direct answer</td><td>Be named in AI answers</td></tr>
+      <tr><td><b>Simple picture</b></td><td>Your shop is on the main street</td><td>You're the shopkeeper who answers best</td><td>The AI assistant recommends your shop by name</td></tr>
+      <tr><td><b>Use case</b></td><td>Ranks #4 for "project management software for agencies"</td><td>Google shows TaskPilot's answer for "how to stop agency projects going over budget"</td><td>ChatGPT lists TaskPilot for "best AI tool for agency project delays"</td></tr>
+    </table>
+  </div>
+  <div class="grid">
+    <div class="card check" data-group="seo"><h3>✅ SEO</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>Keyword research by persona</span></label>
+      <label><input type="checkbox"><span>Clear titles and meta descriptions</span></label>
+      <label><input type="checkbox"><span>Product, pricing, feature pages optimised</span></label>
+      <label><input type="checkbox"><span>Fast, mobile-friendly site</span></label>
+      <label><input type="checkbox"><span>Backlinks from launch PR and partners</span></label>
+      <div class="usecase"><b>Use case</b>Launch coverage earned 30 backlinks in two weeks.</div>
+    </div>
+    <div class="card check" data-group="aeo"><h3>✅ AEO</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>FAQ on product and pricing pages</span></label>
+      <label><input type="checkbox"><span>Questions as headings</span></label>
+      <label><input type="checkbox"><span>Direct answer in the first 40–60 words</span></label>
+      <label><input type="checkbox"><span>FAQ and Product schema markup</span></label>
+      <div class="usecase"><b>Use case</b>"How much does TaskPilot cost?" won the featured snippet.</div>
+    </div>
+    <div class="card check" data-group="geo"><h3>✅ GEO</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>Clear "what we are and who it's for" statement</span></label>
+      <label><input type="checkbox"><span>Original data AI can quote</span></label>
+      <label><input type="checkbox"><span>Comparison pages</span></label>
+      <label><input type="checkbox"><span>Reviews on G2, Capterra, Trustpilot</span></label>
+      <label><input type="checkbox"><span>Monthly AI prompt test</span></label>
+      <div class="usecase"><b>Use case</b>Perplexity began citing the "62% over budget" stat after launch PR.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WEBINAR -->
+<section id="webinar">
+  <div class="sec-head"><span class="kicker">Teach, show, convert</span><h2>Webinar & Nurture</h2></div>
+  <div class="card">
+    <h3>🎤 Launch webinar (Wed, April 14): "How Top Agencies Deliver Every Project On Time"</h3>
+    <div class="table-wrap" style="margin-top:12px"><table>
+      <tr><th>When</th><th>Action</th><th>Use case</th></tr>
+      <tr><td>3 weeks before</td><td>Topic, speakers, registration page, CRM sync</td><td>Co-hosted with a well-known agency founder</td></tr>
+      <tr><td>2–3 weeks before</td><td>Promote by email, LinkedIn, partners, ads</td><td>820 registrations</td></tr>
+      <tr><td>1 week / 1 day / 1 hour before</td><td>Reminder emails</td><td>The 1-hour reminder added 60 attendees</td></tr>
+      <tr><td>Live, 45 min</td><td>Welcome 5 · Problem 10 · Demo 15 · Story 10 · Q&A + offer 5</td><td>310 attended live (38%)</td></tr>
+      <tr><td>Within 24 hours</td><td>Replay, slides, offer, hot leads to sales</td><td>280 replay views; 90 demos booked</td></tr>
+    </table></div>
+  </div>
+<figure class="diagram"><h3>💌 Nurture & hand-off flowchart</h3><div class="dscroll"><svg viewBox="0 0 1110 290" role="img" aria-label="Nurture flowchart: persona tracks, scoring and sales hand-off" style="min-width:680px;max-width:1243px;margin:0 auto"><title>Nurture flowchart: persona tracks, scoring and sales hand-off</title><rect x="10" y="120" width="140" height="64" rx="10" class="n"/><text x="80.0" y="148.0" text-anchor="middle" class="tb">Lead enters</text><text x="80.0" y="162.0" text-anchor="middle" class="tm">eBook · webinar · trial</text><polygon points="245.0,102 310,152.0 245.0,202 180,152.0" class="dec"/><text x="245.0" y="147.5" text-anchor="middle" class="tb">Which</text><text x="245.0" y="161.5" text-anchor="middle" class="tm">persona?</text><rect x="345" y="30" width="150" height="50" rx="10" class="nb"/><text x="420.0" y="51.0" text-anchor="middle" class="tb">Owner track</text><text x="420.0" y="65.0" text-anchor="middle" class="tm">ROI · margins</text><rect x="345" y="127" width="150" height="50" rx="10" class="na"/><text x="420.0" y="148.0" text-anchor="middle" class="tb">Ops track</text><text x="420.0" y="162.0" text-anchor="middle" class="tm">End firefighting</text><rect x="345" y="224" width="150" height="50" rx="10" class="nw"/><text x="420.0" y="245.0" text-anchor="middle" class="tb">PM track</text><text x="420.0" y="259.0" text-anchor="middle" class="tm">Setup in 10 min</text><rect x="545" y="120" width="160" height="64" rx="10" class="n"/><text x="625.0" y="148.0" text-anchor="middle" class="tb">6 emails · Day 0–15</text><text x="625.0" y="162.0" text-anchor="middle" class="tm">One CTA per email</text><polygon points="820.0,92 900,152.0 820.0,212 740,152.0" class="dec"/><text x="820.0" y="147.5" text-anchor="middle" class="tb">Score ≥ 50 or</text><text x="820.0" y="161.5" text-anchor="middle" class="tm">demo request?</text><rect x="935" y="30" width="160" height="64" rx="10" class="na"/><text x="1015.0" y="58.0" text-anchor="middle" class="tb">Hand-off to sales</text><text x="1015.0" y="72.0" text-anchor="middle" class="tm">SQL call same day</text><rect x="935" y="210" width="160" height="64" rx="10" class="nr"/><text x="1015.0" y="238.0" text-anchor="middle" class="tb">Long-term nurture</text><text x="1015.0" y="252.0" text-anchor="middle" class="tm">Monthly newsletter</text><path d="M150 152 L176 152" class="ln"/><path d="M310 152 L326 152 L326 55.0 L341 55.0" class="ln"/><path d="M310 152 L326 152 L326 152.0 L341 152.0" class="ln"/><path d="M310 152 L326 152 L326 249.0 L341 249.0" class="ln"/><path d="M495 55.0 L520 55.0 L520 152 L541 152" class="ln"/><path d="M495 152.0 L520 152.0 L520 152 L541 152" class="ln"/><path d="M495 249.0 L520 249.0 L520 152 L541 152" class="ln"/><path d="M705 152 L736 152" class="ln"/><path d="M820 92 L820 62 L931 62" class="ln"/><text x="842" y="82" class="lbl" text-anchor="middle">Yes</text><path d="M820 212 L820 242 L931 242" class="ln"/><text x="880" y="234" class="lbl" text-anchor="middle">No, after day 15</text><path d="M1015 210 L1015 152 L900 152" class="ln dash"/><text x="1040" y="186" class="lbl" text-anchor="middle">Re-scores on new activity</text></svg></div><figcaption>Anyone who buys or books a demo exits the nurture at once and moves to onboarding or sales. Long-term nurture leads re-enter when their score rises.</figcaption></figure>
+  <div class="grid-2">
+    <div class="card">
+      <h3>💌 6-email nurture sequence</h3>
+      <div class="email"><span class="d">Day 0</span><div><b>Welcome:</b> "Here's your Agency Project Health Checklist."</div></div>
+      <div class="email"><span class="d">Day 2</span><div><b>The problem:</b> "Why 62% of agency projects go over budget."</div></div>
+      <div class="email"><span class="d">Day 5</span><div><b>The solution:</b> 60-sec video + data sheet.</div></div>
+      <div class="email"><span class="d">Day 8</span><div><b>Proof:</b> Bright Pixel case study.</div></div>
+      <div class="email"><span class="d">Day 12</span><div><b>Doubts:</b> FAQ, vs Asana, pricing.</div></div>
+      <div class="email" style="border:0"><span class="d">Day 15</span><div><b>Gentle push:</b> "Founding price ends Friday."</div></div>
+      <div class="usecase"><b>Use case</b>Separate Owner and PM tracks lifted CTR from 2.9% to 4.1%.</div>
+    </div>
+    <div class="card check" data-group="nurture">
+      <h3>✅ Nurture & lead scoring check</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span>Separate tracks per persona</span></label>
+      <label><input type="checkbox"><span>Leads exit once they buy or book a demo</span></label>
+      <label><input type="checkbox"><span>Lead score = fit (ICP) + engagement</span></label>
+      <label><input type="checkbox"><span>Hand-off to sales at 50 points</span></label>
+      <label><input type="checkbox"><span>One call to action per email</span></label>
+      <label><input type="checkbox"><span>GDPR/CAN-SPAM compliant</span></label>
+      <div class="usecase"><b>Use case</b>A Tier A Ops Head hit 60 points (eBook +10, webinar +20, 2 pricing visits +30), and sales called the same day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW: GO/NO-GO ===== -->
+<section id="gonogo">
+  <div class="sec-head"><span class="kicker">Launch · Final gate</span><h2>Go/No-Go Readiness & Risk Plan</h2><p>The day before launch, leaders meet and decide together: go, or delay. It's better to delay 3 days than launch broken.</p></div>
+  <figure class="diagram"><h3>🚦 Go/No-Go decision flow</h3><div class="dscroll"><svg viewBox="0 0 960 335" role="img" aria-label="Go/No-Go decision flowchart" style="min-width:680px;max-width:1075px;margin:0 auto"><title>Go/No-Go decision flowchart</title><rect x="10" y="118" width="165" height="64" rx="10" class="n"/><text x="92.5" y="146.0" text-anchor="middle" class="tb">Go/No-Go meeting</text><text x="92.5" y="160.0" text-anchor="middle" class="tm">Mon Apr 12 · 3 pm</text><polygon points="290.0,95 375,150.0 290.0,205 205,150.0" class="dec"/><text x="290.0" y="145.5" text-anchor="middle" class="tb">All 9 checks</text><text x="290.0" y="159.5" text-anchor="middle" class="tm">green?</text><rect x="205" y="245" width="170" height="56" rx="10" class="na"/><text x="290.0" y="269.0" text-anchor="middle" class="tb">GO</text><text x="290.0" y="283.0" text-anchor="middle" class="tm">Launch Tue Apr 13</text><polygon points="530.0,90 630,150.0 530.0,210 430,150.0" class="dec"/><text x="530.0" y="145.5" text-anchor="middle" class="tb">Only non-critical</text><text x="530.0" y="159.5" text-anchor="middle" class="tm">items open?</text><rect x="690" y="20" width="255" height="64" rx="10" class="na"/><text x="817.5" y="48.0" text-anchor="middle" class="tb">GO with owners</text><text x="817.5" y="62.0" text-anchor="middle" class="tm">Each fix done before 7 am</text><rect x="690" y="196" width="255" height="76" rx="10" class="nr"/><text x="817.5" y="223.0" text-anchor="middle" class="tb">DELAY up to 3 days</text><text x="817.5" y="237.0" text-anchor="middle" class="tm">Critical fail: product, billing, legal</text><text x="817.5" y="251.0" text-anchor="middle" class="tm">Tell press &amp; partners; re-test</text><path d="M175 150 L201 150" class="ln"/><path d="M290 205 L290 241" class="ln"/><text x="306" y="228" class="lbl" text-anchor="middle">Yes</text><path d="M375 150 L426 150" class="ln"/><text x="400" y="142" class="lbl" text-anchor="middle">No</text><path d="M530 90 L530 52 L686 52" class="ln"/><text x="552" y="72" class="lbl" text-anchor="middle">Yes</text><path d="M530 210 L530 234 L686 234" class="ln"/><text x="552" y="226" class="lbl" text-anchor="middle">No</text><path d="M817 272 L817 320 L92 320 L92 186" class="ln dash"/><text x="455" y="312" class="lbl" text-anchor="middle">Re-run the Go/No-Go meeting after fixes</text></svg></div><figcaption>Decide together, in one meeting, with named owners. Delaying 3 days is cheaper than launching broken.</figcaption></figure>
+  <div class="grid-2">
+    <div class="card check" data-group="gonogo">
+      <h3>🚦 Go/No-Go checklist (Mon, April 12 · 3 pm)</h3><div class="mini"><div></div></div>
+      <label><input type="checkbox"><span><b>Product:</b> no critical bugs; load-tested for 5× normal traffic</span></label>
+      <label><input type="checkbox"><span><b>Website:</b> pages, pricing, sign-up and trial flow live and tested</span></label>
+      <label><input type="checkbox"><span><b>Billing:</b> test purchase and invoice completed</span></label>
+      <label><input type="checkbox"><span><b>Tracking:</b> analytics, pixels, UTMs and dashboard working</span></label>
+      <label><input type="checkbox"><span><b>Sales & support:</b> trained and staffed for launch week</span></label>
+      <label><input type="checkbox"><span><b>PR:</b> embargo confirmed; press kit live</span></label>
+      <label><input type="checkbox"><span><b>Legal:</b> terms, privacy and claims approved</span></label>
+      <label><input type="checkbox"><span><b>Partners:</b> listings and co-posts confirmed</span></label>
+      <label><input type="checkbox"><span><b>Rollback plan</b> documented and owner named</span></label>
+    </div>
+    <div class="card">
+      <h3>⚠️ Risk & response plan</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Risk</th><th>Level</th><th>Prevention</th><th>If it happens</th></tr>
+        <tr><td>Site crashes</td><td class="risk-h">High</td><td>Load test, CDN</td><td>Status page, waitlist fallback, apology offer</td></tr>
+        <tr><td>Payment bug</td><td class="risk-h">High</td><td>Test purchases</td><td>Manual invoicing, honour launch price</td></tr>
+        <tr><td>Negative review or press</td><td class="risk-m">Medium</td><td>Beta feedback, honest claims</td><td>Reply fast, publicly and kindly; fix and follow up</td></tr>
+        <tr><td>Competitor counter-launch</td><td class="risk-m">Medium</td><td>Battle cards ready</td><td>Comparison page + sales talking points</td></tr>
+        <tr><td>Low sign-ups</td><td class="risk-m">Medium</td><td>Waitlist, soft launch test</td><td>Use backup budget; adjust offer and message</td></tr>
+        <tr><td>Security incident</td><td class="risk-l">Low</td><td>SOC 2, security review</td><td>Incident plan, notify within legal timelines</td></tr>
+      </table></div>
+      <div class="usecase"><b>Use case</b>In the Go/No-Go meeting, billing failed one test for UK VAT. Finance fixed it that evening and the launch stayed on time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW: 30-60-90 ===== -->
+<section id="ninety">
+  <div class="sec-head"><span class="kicker">After launch · Keep momentum</span><h2>30-60-90 Day Post-Launch Plan</h2><p>Interest usually drops after launch week. A clear 90-day plan keeps the growth going.</p></div>
+  <div class="phase3">
+    <div class="card"><span class="tag">Days 1–30</span><h3>Stabilise & capture</h3><ul style="padding-left:18px;margin:6px 0"><li>Fix launch bugs fast</li><li>Follow up every lead and trial</li><li>Publish launch results and customer stories</li><li>Weekly metrics review</li></ul><div class="usecase"><b>Use case</b>Daily stand-ups fixed 31 issues; 90 demos were booked from the webinar.</div></div>
+    <div class="card"><span class="tag consideration">Days 31–60</span><h3>Optimise & scale</h3><ul style="padding-left:18px;margin:6px 0"><li>Double down on the best channels</li><li>A/B test landing pages and emails</li><li>Expand ABM to more Tier A accounts</li><li>First feedback report to product</li></ul><div class="usecase"><b>Use case</b>The LinkedIn budget doubled; a new landing page lifted conversion from 5.1% to 6.8%.</div></div>
+    <div class="card"><span class="tag decision">Days 61–90</span><h3>Expand & retain</h3><ul style="padding-left:18px;margin:6px 0"><li>Referral and customer programs</li><li>New market phase (EU)</li><li>Plan the Tier 2 feature launch</li><li>90-day report to leadership</li></ul><div class="usecase"><b>Use case</b>The referral program brought 38 agencies, and the v1.1 time tracking launch was planned for month 4.</div></div>
+  </div>
+</section>
+
+<!-- SALES -->
+<section id="sales">
+  <div class="sec-head"><span class="kicker">The finish line</span><h2>From Sales Hand-off to Invoice</h2></div>
+  <figure class="diagram"><h3>🏊 Sales-to-invoice swimlane</h3><div class="dscroll"><svg viewBox="0 0 1084 372" role="img" aria-label="Swimlane flowchart from MQL hand-off to payment received" style="min-width:680px;max-width:1214px;margin:0 auto"><title>Swimlane flowchart from MQL hand-off to payment received</title><rect x="4" y="8" width="1076" height="68" rx="10" class="lane"/><text x="79.0" y="46.0" text-anchor="middle" class="tb">Marketing</text><rect x="4" y="80" width="1076" height="68" rx="10" class="lane2"/><text x="79.0" y="118.0" text-anchor="middle" class="tb">Sales</text><rect x="4" y="152" width="1076" height="68" rx="10" class="lane"/><text x="79.0" y="190.0" text-anchor="middle" class="tb">Buying committee</text><rect x="4" y="224" width="1076" height="68" rx="10" class="lane2"/><text x="79.0" y="262.0" text-anchor="middle" class="tb">Finance / RevOps</text><rect x="4" y="296" width="1076" height="68" rx="10" class="lane"/><text x="79.0" y="334.0" text-anchor="middle" class="tb">Customer success</text><path d="M262 42.0 L267.5 42.0 L267.5 114.0 L269 114.0" class="ln"/><path d="M377 114.0 L384 114.0" class="ln"/><path d="M492 114.0 L497.5 114.0 L497.5 186.0 L499 186.0" class="ln"/><path d="M607 186.0 L614 186.0" class="ln"/><path d="M722 186.0 L727.5 186.0 L727.5 258.0 L729 258.0" class="ln"/><path d="M837 258.0 L842.5 258.0 L842.5 330.0 L844 330.0" class="ln"/><path d="M952 330.0 L957.5 330.0 L957.5 258.0 L959 258.0" class="ln"/><rect x="158" y="18" width="104" height="48" rx="10" class="nb"/><text x="210.0" y="38.0" text-anchor="middle" class="tb">1 · Hand-off</text><text x="210.0" y="52.0" text-anchor="middle" class="tm">MQL · Day 0</text><rect x="273" y="90" width="104" height="48" rx="10" class="nb"/><text x="325.0" y="110.0" text-anchor="middle" class="tb">2 · Demo</text><text x="325.0" y="124.0" text-anchor="middle" class="tm">BANT · Day 3</text><rect x="388" y="90" width="104" height="48" rx="10" class="nb"/><text x="440.0" y="110.0" text-anchor="middle" class="tb">3 · Quote</text><text x="440.0" y="124.0" text-anchor="middle" class="tm">Day 5</text><rect x="503" y="162" width="104" height="48" rx="10" class="nw"/><text x="555.0" y="182.0" text-anchor="middle" class="tb">4 · Sign-off</text><text x="555.0" y="196.0" text-anchor="middle" class="tm">Day 10</text><rect x="618" y="162" width="104" height="48" rx="10" class="nw"/><text x="670.0" y="182.0" text-anchor="middle" class="tb">5 · E-sign</text><text x="670.0" y="196.0" text-anchor="middle" class="tm">Day 12</text><rect x="733" y="234" width="104" height="48" rx="10" class="na"/><text x="785.0" y="254.0" text-anchor="middle" class="tb">6 · Invoice</text><text x="785.0" y="268.0" text-anchor="middle" class="tm">Day 12</text><rect x="848" y="306" width="104" height="48" rx="10" class="nr"/><text x="900.0" y="326.0" text-anchor="middle" class="tb">7 · Onboard</text><text x="900.0" y="340.0" text-anchor="middle" class="tm">Day 13</text><rect x="963" y="234" width="104" height="48" rx="10" class="na"/><text x="1015.0" y="254.0" text-anchor="middle" class="tb">8 · Paid</text><text x="1015.0" y="268.0" text-anchor="middle" class="tm">Day 21</text><path d="M1015.0 234 L1015.0 38 L975.0 38" class="ln dash"/><text x="900" y="32" class="lbl" text-anchor="middle">Won deal tagged to its campaign</text></svg></div><figcaption>Bright Pixel's real timeline: webinar on day 0, signed on day 12, invoice the same day, paid on day 21. The dashed line tags the won deal to its source campaign for the metrics report.</figcaption></figure>
+  <div class="grid-2">
+    <div class="card">
+      <h3>The closing steps</h3>
+      <ol style="padding-left:20px;margin:8px 0 0">
+        <li><b>Hand-off (MQL → SQL):</b> lead passed with history and account tier.</li>
+        <li><b>Discovery & demo:</b> qualify with BANT or MEDDIC.</li>
+        <li><b>Proposal / quote:</b> plan, seats, price, terms.</li>
+        <li><b>Buying committee sign-off.</b></li>
+        <li><b>Contract signed</b> by e-signature.</li>
+        <li><b>Invoice raised</b> automatically from the CRM deal, on the day of signature.</li>
+        <li><b>Onboarding kick-off</b> the next day. Don't make the customer wait for payment to start.</li>
+        <li><b>Payment received</b> and matched to the invoice; the won deal is tagged with its source campaign.</li>
+      </ol>
+      <div class="usecase"><b>Use case</b>Bright Pixel: webinar (day 0) → demo (day 3) → quote (day 5) → committee sign-off (day 10) → signed (day 12) → invoice the same day → onboarding (day 13) → paid on day 21 (9 days after the invoice).</div>
+    </div>
+    <div class="card">
+      <h3>🧾 Sample invoice</h3>
+      <div class="invoice">
+        <div class="row"><b>TaskPilot Inc.</b><span>INV-1042</span></div>
+        <div class="row muted"><span>Bill to: Bright Pixel Agency</span><span>Terms: Net 30</span></div>
+        <hr style="border:0;border-top:1px solid var(--line)">
+        <div class="row"><span>Growth · 25 users × $29 × 12 months</span><span>$8,700</span></div>
+        <div class="row"><span>Annual discount (2 months free)</span><span>−$1,450</span></div>
+        <div class="row"><span>Onboarding package</span><span>$0 (launch offer)</span></div>
+        <div class="row tot"><span>Total due</span><span>$7,250</span></div>
+      </div>
+      <div class="tip"><b>Mentor tip:</b> Make sure the invoice matches what marketing promised.</div>
+    </div>
+  </div>
+  <div class="card check" data-group="sales">
+    <h3>✅ Sales-to-invoice checklist</h3><div class="mini"><div></div></div>
+    <label><input type="checkbox"><span>MQL and SQL definitions agreed</span></label>
+    <label><input type="checkbox"><span>Assets ready for every buying committee role</span></label>
+    <label><input type="checkbox"><span>Quote template includes launch-offer pricing</span></label>
+    <label><input type="checkbox"><span>CRM deal creates the invoice automatically</span></label>
+    <label><input type="checkbox"><span>Payment reminders set (day 7, day 25)</span></label>
+    <label><input type="checkbox"><span>Won deals tagged with source campaign</span></label>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="sec-head"><span class="kicker">Learn and repeat</span><h2>Product Marketing Metrics Report</h2><p>What to measure, how to calculate it and what "good" roughly looks like. Sample numbers are from TaskPilot's first 90 days.</p></div>
+  <figure class="diagram"><h3>🧭 Metrics map: one key number per stage</h3>
+    <div class="flow tight">
+      <div class="fn c1"><b>📢 Awareness</b><small>Website visitors</small><div class="v">48,000</div></div><div class="fa">→</div>
+      <div class="fn c2"><b>💬 Engagement</b><small>Webinar attendance</small><div class="v">38%</div></div><div class="fa">→</div>
+      <div class="fn c3"><b>🎯 Conversion</b><small>MQLs → customers</small><div class="v">1,900 → 160</div></div><div class="fa">→</div>
+      <div class="fn c1"><b>⚙️ Adoption</b><small>Activated in week 1</small><div class="v">85%</div></div><div class="fa">→</div>
+      <div class="fn c2"><b>🤝 Retention</b><small>Net revenue retention</small><div class="v">104%</div></div><div class="fa">→</div>
+      <div class="fn c4"><b>💰 Revenue</b><small>New ARR · ROI</small><div class="v">$576k · 572%</div></div>
+    </div>
+    <figcaption>Read left to right: if a later number is weak, check the stage just before it first. The metrics library below has the full list for each stage.</figcaption></figure>
+  <div class="card">
+    <h3>📈 Headline KPIs</h3>
+    <div class="kpis" style="margin-top:12px">
+      <div class="kpi"><small>Visitors</small><b>48,000</b><span class="up">▲ 320% branded search</span></div>
+      <div class="kpi"><small>MQLs</small><b>1,900</b><span class="up">$32 cost per lead</span></div>
+      <div class="kpi"><small>Pipeline</small><b>$1.2M</b><span class="up">400 opportunities</span></div>
+      <div class="kpi"><small>New customers</small><b>160</b><span class="up">40% win rate</span></div>
+      <div class="kpi"><small>New ARR</small><b>$576k</b><span class="up">$300 ARPA / month</span></div>
+      <div class="kpi"><small>NRR</small><b>104%</b><span class="up">NPS 52</span></div>
+      <div class="kpi"><small>LTV : CAC</small><b>6.7 : 1</b><span class="up">5-month payback</span></div>
+      <div class="kpi"><small>Marketing ROI</small><b>572%</b><span class="up">on $60k spend</span></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🔻 Funnel</h3>
+      <div class="funnel" id="funnel"></div>
+      <p class="muted" style="font-size:.88rem">Visitor → MQL 4.0% · MQL → SQL 27% · SQL → Opp 77% · Opp → Won 40%</p>
+    </div>
+    <div class="card">
+      <h3>📣 Channel performance</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Channel</th><th>Spend</th><th>Leads</th><th>CPL</th><th>Won</th></tr>
+        <tr><td>Content + SEO/AEO/GEO</td><td>$12k</td><td>820</td><td>$15</td><td>52</td></tr>
+        <tr><td>Webinars + events</td><td>$9k</td><td>410</td><td>$22</td><td>44</td></tr>
+        <tr><td>LinkedIn ads</td><td>$10k</td><td>357</td><td>$28</td><td>30</td></tr>
+        <tr><td>Google Ads</td><td>$6k</td><td>146</td><td>$41</td><td>18</td></tr>
+        <tr><td>PR + influencers</td><td>$9k</td><td>153</td><td>$59</td><td>16</td></tr>
+        <tr><td>TikTok ads</td><td>$2k</td><td>14</td><td>$143</td><td>0</td></tr>
+      </table></div>
+      <div class="usecase"><b>Use case</b>Content and webinars gave the cheapest leads and the most customers, so they got 30% more budget. TikTok was paused.</div>
+    </div>
+  </div>
+<figure class="diagram"><h3>💵 Cost per lead by channel</h3><div class="dscroll"><svg viewBox="0 0 820 262" role="img" aria-label="Bar chart of cost per lead by channel" style="min-width:560px;max-width:918px;margin:0 auto"><title>Bar chart of cost per lead by channel</title><text x="190" y="29" text-anchor="end" class="tl">Content + SEO/AEO/GEO</text><rect x="200" y="10" width="56" height="26" rx="6" class="ga"/><text x="264" y="29" class="tb">$15</text><text x="190" y="67" text-anchor="end" class="tl">Webinars + events</text><rect x="200" y="48" width="82" height="26" rx="6" class="ga"/><text x="290" y="67" class="tb">$22</text><text x="190" y="105" text-anchor="end" class="tl">LinkedIn ads</text><rect x="200" y="86" width="105" height="26" rx="6" class="gb"/><text x="313" y="105" class="tb">$28</text><text x="190" y="143" text-anchor="end" class="tl">Google Ads</text><rect x="200" y="124" width="153" height="26" rx="6" class="gb"/><text x="361" y="143" class="tb">$41</text><text x="190" y="181" text-anchor="end" class="tl">PR + influencers</text><rect x="200" y="162" width="220" height="26" rx="6" class="gb"/><text x="428" y="181" class="tb">$59</text><text x="190" y="219" text-anchor="end" class="tl">TikTok ads</text><rect x="200" y="200" width="534" height="26" rx="6" class="gr"/><text x="742" y="219" class="tb">$143</text><path d="M331 4 L331 238" class="ln dash nohead"/><text x="337" y="252" class="lbl">$35 CPL target</text></svg></div><figcaption>Green = cheapest, red = cut. TikTok's $143 CPL led to it being paused.</figcaption></figure>
+  <h3 class="sub">📚 The metrics library</h3>
+  <div class="toolbar" id="metricChips"></div>
+  <div class="card" id="metricBox"></div>
+  <div class="card">
+    <h3>📝 Monthly report structure</h3>
+    <ol style="padding-left:20px;margin:8px 0 0">
+      <li><b>Executive summary:</b> what went well, what didn't, what we'll change.</li>
+      <li><b>Headline KPIs</b> vs target and last month.</li>
+      <li><b>Funnel</b> with conversion rates.</li>
+      <li><b>Channel performance:</b> spend, leads, CPL, customers, CAC.</li>
+      <li><b>Segment view:</b> results by ICP tier and persona.</li>
+      <li><b>Launch plays review:</b> PR, Product Hunt, partners, event results.</li>
+      <li><b>Product adoption & retention.</b></li>
+      <li><b>Insights for product</b> and <b>next month's actions</b> with owners.</li>
+    </ol>
+    <div class="usecase"><b>Use case</b>Tier A accounts closed at 58% versus 22% for Tier C, so sales moved two reps onto ABM.</div>
+    <div class="tip"><b>Final word from your mentor:</b> Numbers tell you <i>what</i> happened, and customers tell you <i>why</i>. Use both, and every launch will be better than the last. You've got this. 💪</div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>Product Launch Playbook · Inception → Invoice · "TaskPilot" and all figures are fictional samples. Benchmarks are rough guides and vary by industry. Diagrams adapt to the Light, Medium and Dark themes.</footer>
+
+<script>
+const gaps=[
+ ["Launch strategy, types & tiers","Match effort to the size of the news"],
+ ["Go-to-market motion","Decide how customers buy: self-serve, sales, hybrid or partner"],
+ ["Launch week & day runbook","Hour-by-hour plan and a war room"],
+ ["Internal launch & enablement","Teams ready before customers"],
+ ["Paid media launch plan","Spend in pre, launch and sustain waves"],
+ ["PR, analyst & awards","Earned trust and credibility"],
+ ["Community & Product Hunt","Free, trusted grassroots attention"],
+ ["Partner & channel launch","Borrow partners' audiences"],
+ ["Customer & beta launch","First fans become first proof"],
+ ["Launch event","A moment people remember"],
+ ["Go/No-Go, risk & 30-60-90","Launch safely and keep momentum"]
+];
+const runbook=[
+ ["T-1 day","<b>Go/No-Go meeting</b> at 3 pm; schedule all emails, posts and ads. <small>Owner: Launch captain</small>"],
+ ["3:01 am","<b>Product Hunt goes live</b> (12:01 am Pacific); maker comment posted. <small>Owner: Community</small>"],
+ ["6:00 am","<b>War room opens</b>; new website, pricing and sign-up switched on; smoke test. <small>Owner: Engineering</small>"],
+ ["7:00 am","<b>Press embargo lifts</b>; press release on newswire; coverage tracking starts. <small>Owner: PR</small>"],
+ ["8:00 am","<b>Launch email</b> to customers, waitlist and leads; in-app banner live. <small>Owner: Email marketing</small>"],
+ ["8:30 am","<b>Founder LinkedIn post</b> + employee advocacy posts. <small>Owner: Social</small>"],
+ ["9:00 am","<b>Paid ads switched on</b> (LinkedIn, Google). <small>Owner: Paid media</small>"],
+ ["10:00 am","<b>Sales outreach</b> to Tier A accounts with personalised video. <small>Owner: Sales</small>"],
+ ["12:00 pm","<b>Midday check:</b> sign-ups, uptime, bugs, mentions; adjust ads. <small>Owner: Launch captain</small>"],
+ ["1:00 pm","<b>“TaskPilot Live” virtual keynote</b> (30 min). <small>Owner: Events</small>"],
+ ["3:00 pm","<b>Partner co-announcements</b> + marketplace listings promoted. <small>Owner: Partnerships</small>"],
+ ["5:00 pm","<b>Thank-you posts</b>; reply to every comment and review. <small>Owner: Community</small>"],
+ ["6:00 pm","<b>Day-1 report</b> to the whole company: wins, issues, tomorrow's fixes. <small>Owner: Marketing ops</small>"]
+];
+const journey=[
+ {t:"Inception: the idea & business goal",o:"Founder / Product + Marketing lead",out:"One-page launch brief with goals",u:"Goal: 150 paying agencies and $1M pipeline within 90 days of launch.",c:"start"},
+ {t:"Market research & surveys",o:"Marketing",out:"Survey report, competitor map",u:"240 agency leaders surveyed; 62% say projects go over budget."},
+ {t:"Define target segment, ICP & personas",o:"Product marketing + Sales",out:"ICP, scoring, buying committee, 3 personas",u:"ICP: agencies with 25–200 staff and 15+ projects."},
+ {t:"Input to the product team",o:"Marketing → Product",out:"Feedback report",u:"One-click Asana import added before launch."},
+ {t:"Positioning & messaging",o:"Product marketing",out:"Message house, persona messages",u:"\"Spot project trouble two weeks early\" wins the headline test."},
+ {t:"Pricing & packaging",o:"Product + Finance + Marketing",out:"3 plans, launch offer",u:"Growth set at $29/user based on survey."},
+ {t:"Launch kit: features, data sheet, website",o:"Marketing + Design",out:"Feature pages, data sheet, demo video, press kit",u:"Ready 3 weeks before launch."},
+ {t:"Martech setup & testing",o:"Marketing Ops",out:"CRM, scoring, tracking, billing",u:"A test lead flows from form to invoice with no errors."},
+ {t:"Launch strategy, beta & internal launch",o:"Marketing + all teams",out:"Tier 1 plan, hybrid GTM, trained teams",u:"15-agency closed beta; sales certified at T-14 days."},
+ {t:"Pre-launch buzz & soft launch",o:"Marketing + PR",out:"Waitlist, embargoed briefings, partner kit",u:"1,200 waitlist; 6 journalists briefed."},
+ {t:"Launch week (runbook)",o:"Everyone (war room)",out:"PR, Product Hunt, event, webinar, ads, partners",u:"340 trials on April 13, 2027; #3 on Product Hunt."},
+ {t:"Nurture, ABM & sales closing",o:"Marketing + Sales",out:"Persona nurture, ABM, deals",u:"160 deals closed in 90 days."},
+ {t:"Contract & invoice",o:"Sales Ops + Finance",out:"Invoice sent, payment collected",u:"INV-1042 for $7,250 paid in 9 days."},
+ {t:"Onboarding, adoption & 30-60-90",o:"Customer Success + Marketing",out:"Activated customers, referrals",u:"85% reach their first forecast in week 1."},
+ {t:"Measure, report & loop back to product",o:"Marketing + Product",out:"Metrics report, next roadmap",u:"Time tracking goes into v1.1 as a Tier 2 launch, and the cycle starts again.",c:"end"}
+];
+const surveys=[
+ {n:"Market research survey",w:"Before building / pricing",q:["What's your biggest project-management headache?","How much does a late project cost you?","What tools do you use today?","What would you pay per user per month?"],u:"The 62% overspend stat became the headline for PR, ads and the data sheet."},
+ {n:"ICP & persona interviews",w:"Weeks 1–2",q:["Walk me through a typical week.","Who else is involved when you buy software?","What would make you look great to your boss?","Where do you learn about new tools?"],u:"15 interviews showed the CFO always signs off, so a finance asset was added."},
+ {n:"Beta user feedback survey",w:"During beta",q:["How easy was setup (1–10)?","Which feature did you use most?","What almost made you quit?"],u:"41% said setup was slow, so product built one-click import."},
+ {n:"Webinar poll",w:"Live during the webinar",q:["How many projects run late each month?","Which feature interests you most?","Want a 1:1 demo?"],u:"74 'Yes, demo' leads went straight to sales."},
+ {n:"Win/loss survey",w:"After every deal",q:["Why did you choose us (or not)?","Who else did you consider?","What nearly stopped you?"],u:"Lost deals named 'no time tracking', which became the top product request."},
+ {n:"NPS & satisfaction",w:"30 and 90 days after purchase",q:["How likely are you to recommend us (0–10)?","One thing we should improve?"],u:"Promoters joined referrals; detractors got a call from customer success."}
+];
+const personas=[
+ {a:"👩‍💼",n:"Owner Olivia",r:"Agency Owner / CEO · Economic buyer",age:"44 · 18 yrs in agencies",goals:"Grow profit, keep big clients, scale without chaos",pains:"Margins shrinking from overruns",q:"I don't need more dashboards. I need to stop losing money on projects.",ch:"LinkedIn, CEO peer groups, podcasts, launch events",obj:"\"Is this worth the cost and disruption?\"",msg:"Protect your margins: catch overspend 2 weeks early.",u:"Olivia attended the New York launch breakfast and approved after one ROI meeting."},
+ {a:"🧑‍🔧",n:"Ops Omar",r:"Head of Operations · Champion",age:"36 · 10 yrs in agencies",goals:"On-time delivery, balanced workloads",pains:"Firefighting every week",q:"I spend Fridays rebuilding the resource plan by hand.",ch:"Webinars, Ops Slack communities, G2",obj:"\"Will my team use it?\"",msg:"End the firefighting.",u:"Omar found TaskPilot through the webinar and used the internal pitch deck."},
+ {a:"👩‍💻",n:"PM Priya",r:"Senior Project Manager · End user",age:"29 · 6 yrs in agencies",goals:"Clear priorities, less admin",pains:"Status emails, tool overload",q:"Please don't give me another tool that takes a week to learn.",ch:"Product Hunt, YouTube, Reddit",obj:"\"Is setup painful?\"",msg:"Set up in 10 minutes.",u:"Priya found it on Product Hunt, imported from Asana in one click and became an advocate."}
+];
+const campaigns=[
+ {s:"research",n:"Market Research & Survey Campaign",w:"Ask target buyers about pains, tools and budgets.",u:"240 answers became the \"2026 Agency Project Report\".",t:"Survey data feeds PR, SEO, GEO and sales at once."},
+ {s:"awareness",n:"Teaser / Pre-launch Campaign",w:"Build curiosity with hints, countdowns and a waitlist.",u:"\"Your agency's projects are about to stop running late. April 13.\" brought 1,200 waitlist sign-ups.",t:"Make waitlisters feel like VIPs."},
+ {s:"awareness",n:"Product Launch Announcement",w:"The big 'it's here!' moment on all channels, on the same day.",u:"The founder video went to 8,000 contacts and brought 340 trials on day one.",t:"Tell a story: problem, why, who it helps."},
+ {s:"awareness",n:"Content Marketing Campaign",w:"Helpful content for each persona.",u:"The eBook \"Agency Project Health Checklist\" brought 600 leads.",t:"80% helpful, 20% product."},
+ {s:"awareness",n:"SEO · AEO · GEO Campaign",w:"Get found on Google, answer boxes and AI.",u:"Ranks #4 and is cited by Perplexity.",t:"Answer real questions clearly."},
+ {s:"consideration",n:"Paid Search (Google Ads / PPC)",w:"Appear for buying keywords.",u:"\"Asana alternative\" ads → comparison page, at $41 per lead.",t:"Never send ads to your homepage."},
+ {s:"awareness",n:"Paid Social Ads",w:"Targeted ads using ICP filters.",u:"LinkedIn video at a $28 CPL.",t:"Show the problem solved in 3 seconds."},
+ {s:"awareness",n:"Organic Social Media",w:"Posts from company and employee profiles.",u:"Founder + 12 employee posts reached 90k people.",t:"People trust people more than logos."},
+ {s:"awareness",n:"Video & Podcast Campaign",w:"Demos, tutorials, podcast guest spots.",u:"YouTube demo + 4 podcasts brought 1,400 visits.",t:"Cut the keynote into short clips."},
+ {s:"awareness",n:"Community & Product Hunt Launch",w:"Grassroots launch in trusted communities.",u:"#3 Product of the Day; 410 trials.",t:"Follow each community's rules."},
+ {s:"consideration",n:"Email Nurture Campaign",w:"Persona-based email sequences.",u:"CTR rose to 4.1%.",t:"One email, one goal."},
+ {s:"consideration",n:"Webinar Campaign",w:"Live teaching + demo + Q&A.",u:"820 registered, 310 attended live, 90 demos.",t:"The replay converts too."},
+ {s:"consideration",n:"Launch Event / Keynote",w:"A virtual or in-person launch moment.",u:"1,050 live viewers; 30 owners at the breakfasts.",t:"Keep it to 30 minutes."},
+ {s:"decision",n:"Account-Based Marketing (ABM)",w:"Personalised plays for Tier A accounts.",u:"50 Tier A agencies targeted; 11 became customers.",t:"Target the whole buying committee."},
+ {s:"awareness",n:"PR & Analyst Relations",w:"Embargoed press, analyst briefings, awards.",u:"12 articles; 4.8★ on G2 at launch.",t:"Lead with data, not adverts."},
+ {s:"awareness",n:"Influencer & Thought Leader Campaign",w:"Trusted voices review or mention you.",u:"3 creators brought 260 trials.",t:"Fit beats fame."},
+ {s:"consideration",n:"Partner & Channel Launch",w:"Co-launch with partners and marketplaces.",u:"Partners sourced 14% of revenue.",t:"Give partners a ready-made kit."},
+ {s:"decision",n:"Free Trial / Product-Led Campaign",w:"Try before you buy.",u:"Day 1/3/7 emails push users to the first forecast.",t:"Shorten the path to 'aha'."},
+ {s:"decision",n:"Retargeting / Remarketing",w:"Ads to visitors who didn't convert.",u:"LinkedIn retargeting booked demos at a 6.2% rate.",t:"Match the ad to the page visited."},
+ {s:"consideration",n:"Events & Trade Shows",w:"Booths, talks, VIP dinners.",u:"25 pre-booked meetings at a conference.",t:"Book meetings before the event."},
+ {s:"decision",n:"Sales Enablement & Internal Launch",w:"Equip and certify teams before launch.",u:"Certified reps closed 160 deals in 90 days.",t:"Launch inside first."},
+ {s:"loyalty",n:"Customer & Beta Launch / Upsell",w:"Existing users hear first and upgrade.",u:"15 Founding Members; 9 added seats.",t:"Happy customers are your best marketers."},
+ {s:"loyalty",n:"Referral & Advocacy",w:"Reward customers who bring others.",u:"38 referred agencies in 60 days.",t:"Ask right after a happy moment."},
+ {s:"loyalty",n:"Community Campaign (own community)",w:"A space where users help each other.",u:"Agency Ops Club: 900 members.",t:"Be helpful, not salesy."}
+];
+const budget=[["Paid ads (search + social)",30],["Content + SEO/AEO/GEO",20],["Webinars + events",15],["Martech + tools",10],["PR + influencers + partners",15],["Testing / backup",10]];
+const metrics={
+ "Awareness":{i:"📢",u:"Branded searches grew 320% after PR and Product Hunt, which showed the launch was noticed.",m:[
+  ["Website traffic","People visiting your site","Unique visitors in a period","48,000 in 90 days","Growing month on month"],
+  ["Impressions & reach","How often / how many saw you","From ad and social platforms","2.1M · 640k reach","Depends on budget"],
+  ["Share of voice","Your share of the conversation","Your mentions ÷ all category mentions × 100","14%","Rising each quarter"],
+  ["Branded search volume","People searching your name","Monthly brand searches","+320%","Steady growth"],
+  ["AI answer mention rate (GEO)","How often AI tools name you","Prompts mentioning you ÷ prompts tested × 100","30% (6 of 20)","Rising monthly"],
+  ["Earned media mentions","Free press coverage","Count of articles / episodes","12 articles · 4 podcasts","—"],
+  ["Social follower growth","New followers","New ÷ starting followers × 100","+2,400 (+38%)","5–10% / month at launch"]]},
+ "Engagement":{i:"💬",u:"Demo video completion showed a drop at minute 2, so the video was cut to 60 seconds.",m:[
+  ["Email open rate","People who open emails","Opens ÷ delivered × 100","38%","20–40%"],
+  ["Email click-through rate","People who click","Clicks ÷ delivered × 100","4.1%","2–5%"],
+  ["Webinar attendance rate","Registrants who attend","Attendees ÷ registrants × 100","38%","35–45%"],
+  ["Event live viewers","People watching the keynote","Peak concurrent viewers","1,050","—"],
+  ["Content downloads","Gated assets downloaded","Count","810","—"],
+  ["Average engagement time","Time visitors stay engaged","From Google Analytics 4","2 min 40 sec","Above 1 min"],
+  ["Social engagement rate","Interactions per view","Engagements ÷ impressions × 100","3.2%","1–3% on LinkedIn"],
+  ["Demo video completion","Viewers who watch to the end","Completions ÷ plays × 100","62%","Above 50%"]]},
+ "Conversion":{i:"🎯",u:"MQL → SQL rose from 18% to 27% after adding ICP fit to lead scoring.",m:[
+  ["Landing page conversion","Visitors who sign up or request a demo","Conversions ÷ visitors × 100","6.8%","3–10%"],
+  ["Marketing qualified leads (MQLs)","Leads that fit the ICP and show interest","Leads reaching score threshold","1,900","Meets plan"],
+  ["Product qualified leads (PQLs)","Trial users showing buying signals","Trials meeting usage rules","210","—"],
+  ["MQL → SQL rate","Leads sales accepts","SQLs ÷ MQLs × 100","27% (520)","15–30%"],
+  ["SQL → Opportunity rate","Leads that become deals","Opportunities ÷ SQLs × 100","77% (400)","50–80%"],
+  ["Win rate","Deals won","Won ÷ opportunities × 100","40% (160)","20–30% typical"],
+  ["Trial-to-paid rate","Trial users who pay","Paid ÷ trials × 100","12% (132 / 1,100)","10–25%"],
+  ["Cost per lead (CPL)","What one lead costs","Marketing spend ÷ leads","$32","Below target"],
+  ["Sales cycle length","Days to signed deal","Avg (close date − create date)","18 days","Shorter for SMB"]]},
+ "Product adoption":{i:"⚙️",u:"Customers using the budget tracker in week 1 churned half as often, so onboarding now pushes it on day 2.",m:[
+  ["Activation rate","New customers reaching the 'aha' moment","Activated ÷ new customers × 100","85% in week 1","Above 60%"],
+  ["Time to value","How fast customers get value","Avg days to first forecast","2 days","As short as possible"],
+  ["Feature adoption rate","Users of a key feature","Feature users ÷ active users × 100","58%","—"],
+  ["Stickiness (DAU/MAU)","How often people return","Daily active ÷ monthly active","41%","Above 20% for B2B"]]},
+ "Retention":{i:"🤝",u:"NPS detractors mentioned slow support, so live chat was added and churn fell from 4% to 3%.",m:[
+  ["Customer churn rate","Customers who leave","Lost ÷ starting customers × 100 (monthly)","3% / month","Under 3–5% for SMB"],
+  ["Net revenue retention (NRR)","Revenue kept and grown","(Start MRR + expansion − churn − downgrades) ÷ start MRR × 100","104%","Above 100%"],
+  ["Renewal rate","Customers who renew","Renewed ÷ due × 100","From month 12","Above 85%"],
+  ["Net Promoter Score (NPS)","Likelihood to recommend","% promoters − % detractors","52","Above 30 is good"],
+  ["Customer satisfaction (CSAT)","Happiness after support","Satisfied ÷ all × 100","92%","Above 80%"],
+  ["Referral rate","New customers from referrals","Referred ÷ new customers × 100","24% (38 / 160)","—"]]},
+ "Revenue & ROI":{i:"💰",u:"LTV:CAC of 6.7:1 showed room to invest, so the board approved a 40% budget increase.",m:[
+  ["New MRR / ARR","New recurring revenue","Sum of new subscriptions (× 12 for ARR)","$48k MRR · $576k ARR","Meets plan"],
+  ["Average revenue per account (ARPA)","Avg monthly spend per customer","MRR ÷ customers","$300 / month","Growing"],
+  ["Pipeline generated","Value of open deals","Sum of opportunity values","$1.2M","3–4× revenue target"],
+  ["Marketing-sourced revenue","Revenue from deals marketing started","Sum of won deals with marketing source","$403k (70%)","—"],
+  ["Partner-sourced revenue","Revenue from partner deals","Sum of won partner deals","$81k (14%)","—"],
+  ["Customer acquisition cost (CAC)","Cost to win one customer","(Sales + marketing cost) ÷ new customers","$1,200","Below first-year value"],
+  ["Customer lifetime value (LTV)","Gross profit over a customer's life","ARPA × gross margin ÷ monthly churn","$8,000","—"],
+  ["LTV : CAC ratio","Is each customer worth it?","LTV ÷ CAC","6.7 : 1","3 : 1 or better"],
+  ["CAC payback period","Months to earn back CAC","CAC ÷ (ARPA × gross margin)","5 months","Under 12 months"],
+  ["Marketing ROI","Return on marketing spend","(Marketing-sourced revenue − marketing cost) ÷ marketing cost × 100","572%","Above 400% is strong"],
+  ["Days sales outstanding (DSO)","How fast invoices get paid","Avg days invoice → payment","11 days","Under 30 days"],
+  ["Collection rate","Invoices fully paid","Paid ÷ sent × 100","98%","Above 95%"]]}
+};
+
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const $=id=>document.getElementById(id);
+
+$('gapGrid').innerHTML=gaps.map((g,i)=>`<div class="gap"><div class="n">${i+1}</div><div><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div></div>`).join('');
+$('runList').innerHTML=runbook.map(r=>`<div class="tm">${r[0]}</div><div class="ac">${r[1]}</div>`).join('');
+$('journeyList').innerHTML=journey.map((j,i)=>`<div class="jstep ${j.c||''}"><div class="dot">${i+1}</div><div class="card"><h3>${esc(j.t)}${j.c==='start'?'<span class="flag s">START HERE</span>':''}${j.c==='end'?'<span class="flag e">END → LOOP BACK</span>':''}</h3><div class="jmeta"><span class="ph">${['Discover','Discover','Define','Define','Define','Build','Build','Build','Launch','Launch','Launch','Sell & bill','Sell & bill','Grow & learn','Grow & learn'][i]}</span><span>👤 ${esc(j.o)}</span><span>📦 ${esc(j.out)}</span></div><div class="usecase"><b>Use case</b>${esc(j.u)}</div></div></div>`).join('');
+$('surveyGrid').innerHTML=surveys.map(s=>`<div class="card"><span class="tag research">${esc(s.w)}</span><h3>${esc(s.n)}</h3><ul style="padding-left:18px;margin:8px 0">${s.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul><div class="usecase"><b>Use case</b>${esc(s.u)}</div></div>`).join('');
+$('personaGrid').innerHTML=personas.map(p=>`<div class="card persona"><div class="ph"><div class="avatar">${p.a}</div><div><h3 style="margin:0">${esc(p.n)}</h3><div class="muted" style="font-size:.86rem">${esc(p.r)}</div></div></div><div class="quote">"${esc(p.q)}"</div><dl><dt>Profile</dt><dd>${esc(p.age)}</dd><dt>Goals</dt><dd>${esc(p.goals)}</dd><dt>Pains</dt><dd>${esc(p.pains)}</dd><dt>Channels</dt><dd>${esc(p.ch)}</dd><dt>Objection</dt><dd>${esc(p.obj)}</dd><dt>Message</dt><dd><b>${esc(p.msg)}</b></dd></dl><div class="usecase"><b>Use case</b>${esc(p.u)}</div></div>`).join('');
+$('budget').innerHTML=budget.map((b,i)=>`<div class="bar"><span>${b[0]}</span><div class="t"><div style="width:${b[1]*3}%;opacity:${1-i*0.11}"></div></div><b>$${b[1]*0.6}k</b></div>`).join('');
+
+let filter='all';
+function renderCamps(){
+  const q=$('campSearch').value.toLowerCase();
+  const list=campaigns.map((c,i)=>({...c,i:i+1})).filter(c=>(filter==='all'||c.s===filter)&&(c.n+c.w+c.u).toLowerCase().includes(q));
+  $('campGrid').innerHTML=list.length?list.map(c=>`<div class="card camp"><span class="num">CAMPAIGN ${String(c.i).padStart(2,'0')}</span><h3>${esc(c.n)}</h3><div><span class="tag ${c.s}">${c.s[0].toUpperCase()+c.s.slice(1)}</span></div><p><b>What it is:</b> ${esc(c.w)}</p><div class="usecase"><b>Use case</b>${esc(c.u)}</div><div class="tip"><b>Tip:</b> ${esc(c.t)}</div></div>`).join(''):'<p class="muted">No campaigns match. Try another word.</p>';
+}
+document.querySelectorAll('#campChips .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#campChips .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');filter=ch.dataset.f;renderCamps();});
+$('campSearch').oninput=renderCamps;renderCamps();
+
+const cats=Object.keys(metrics);
+$('metricChips').innerHTML=cats.map((c,i)=>`<button class="chip${i===0?' on':''}" data-c="${c}">${metrics[c].i} ${c}</button>`).join('');
+function renderMetrics(c){const d=metrics[c];$('metricBox').innerHTML=`<h3>${d.i} ${c} metrics</h3><div class="table-wrap" style="margin-top:10px"><table><tr><th>Metric</th><th>What it means</th><th>Formula</th><th>TaskPilot sample</th><th>Good (rough guide)</th></tr>${d.m.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><code style="font-size:.85rem">${esc(r[2])}</code></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')}</table></div><div class="usecase"><b>Use case</b>${esc(d.u)}</div>`;}
+document.querySelectorAll('#metricChips .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#metricChips .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');renderMetrics(ch.dataset.c);});
+renderMetrics(cats[0]);
+
+const fn=[["Visitors","48,000",100],["MQLs","1,900",82],["SQLs","520",64],["Opportunities","400",50],["Customers","160",38]];
+$('funnel').innerHTML=fn.map((f,i)=>`<div class="f" style="width:${f[2]}%;background:color-mix(in srgb,var(--brand) ${100-i*12}%,var(--accent))"><span>${f[0]}</span><span>${f[1]}</span></div>`).join('');
+
+function score(){
+  const s=[...document.querySelectorAll('#scorer select')].reduce((a,b)=>a+ +b.value,0);
+  $('scoreNum').textContent=s;let n,t,col;
+  if(s>=75){n="Tier A · Top priority";t="1:1 ABM, personal outreach and a custom demo for the whole buying committee.";col="var(--accent)";}
+  else if(s>=50){n="Tier B · Good fit";t="1:few campaigns: SDR outreach and an industry-specific nurture.";col="var(--brand)";}
+  else if(s>=25){n="Tier C · Possible fit";t="1:many automation: standard nurture and retargeting ads.";col="var(--warn)";}
+  else{n="Not a fit";t="Don't chase this account. Point it to self-serve.";col="var(--rose)";}
+  $('tierName').textContent=n;$('tierText').textContent=t;$('ring').style.background=`conic-gradient(${col} ${s*3.6}deg,var(--line) 0)`;
+}
+document.querySelectorAll('#scorer select').forEach(s=>s.onchange=score);score();
+
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('lp-theme',t);document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('on',b.dataset.themeBtn===t));}
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeBtn));
+setTheme(localStorage.getItem('lp-theme')||'light');
+
+function updateProgress(){
+  let all=0,done=0;
+  document.querySelectorAll('.check').forEach(g=>{const b=g.querySelectorAll('input[type=checkbox]'),d=g.querySelectorAll('input:checked').length;all+=b.length;done+=d;const m=g.querySelector('.mini div');if(m)m.style.width=(d/b.length*100)+'%';});
+  const p=all?Math.round(done/all*100):0;$('overallFill').style.width=p+'%';$('overallPct').textContent=p+'%';
+}
+document.querySelectorAll('.check').forEach(g=>{
+  const key='lp-'+g.dataset.group,saved=JSON.parse(localStorage.getItem(key)||'[]'),boxes=g.querySelectorAll('input[type=checkbox]');
+  boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=()=>{localStorage.setItem(key,JSON.stringify([...boxes].map(x=>x.checked)));updateProgress();};});
+});
+updateProgress();
+
+function calc(){const p=+$('cPlan').value,u=Math.max(1,+$('cUsers').value||1),y=$('cBill').value==='y';$('cOut').textContent='$'+(y?p*u*10:p*u).toLocaleString()+(y?' / year':' / month');}
+['cPlan','cUsers','cBill'].forEach(id=>$(id).oninput=calc);calc();
+
+const links=[...document.querySelectorAll('aside a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+const side=$('side');$('menuBtn').onclick=()=>side.classList.toggle('open');
+links.forEach(l=>l.addEventListener('click',()=>side.classList.remove('open')));
+</script>
+</body>
+</html>
